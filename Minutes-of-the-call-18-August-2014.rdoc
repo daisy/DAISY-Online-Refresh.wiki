@@ -1,0 +1,93 @@
+= DAISY Online Delivery Protocol (DODP) Refresh call
+Monday 18 August 2014 11am UTC
+
+Attendees: Dave Gunn (chair/scribe), Keith Creasy, Fredrik Schill, Dominic Labbé, Claudio Montalban, Per Sennels, Geoff Gilmour-Taylor, Rodger Beatty, Ole Holst Anderson, Jelle Martijn Kok, Dave Andrews.
+
+Regrets: Johan Abbors
+
+== Actions:
+Rolled Action All: please review the latest Wiki document (https://code.google.com/p/daisy-online-delivery-refresh/wiki/DODPRequirementsAnalysis) to ensure your original requirements have been recorded, and if they are missing please let us know on list or via comments.
+Rolled Action Dominic – provide feedback on areas of documentation which would benefit from clarifications to address differences in service implementations.
+Rolled Action all – be aware we may need to hold a face to face meeting later in the process, which will have budgetary implications you may need to consider now.
+
+
+== Items Requiring Clarification
+The following items have been selected by the Editors as they remain on the “Requiring Clarification” page (https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification) and need further information to be resolved into the current update candidate list, removed or for consideration for later updates.
+
+#23. Other thoughts on bookmarks - Today, fetching regular bookmarks or hilites, one at a time, cannot be done unless the client is already familiar with the individual bookmark/hilite.
+This because ”ID” and position are identical. What is needed, then, is some form of position-independent ID. This, however, is not something that we advocate since it would turn DODP into a mess while the usefulness is uncertain in most cases.
+For completeness sake, we would like to point out that today’s bookmark handling does not support simultaneous reading with multiple clients; synchronization of lastmark, bookmark and hilite would require some form of version control to make simultaneous reading possible.
+One should, however, consider the increase in complexity that is implied by such an extension of usability. (Just give the bookmark a number for a position independent ID.
+Option of a device prompting the user to name a bookmark, but wouldn’t you use ‘hilite’ for this? Complexity for everyone that simply want a ‘mark’ to come back to in the content)Time stamp (This whole section requires further analysis – is it possible to achieve? E.g. device must have the time synced)
+
+#24. Add timestamp to a bookmarkSet (Is this to eliminate conflicts in bookmarks set when offline/online?)
+
+#25. Add timestamp to individual bookmarks. That way, when reading on multiple devices online and offline, lastmarks and bookmarks can be synchronised more correctly. (Example?)
+
+#26. Add timestamp information to servers for synchronization of resources (Example why? At best this could be optional – not all devices have synchronised clocks)
+
+Fredrik - Items 23-26 all relate to bookmarks and the ability to use timestamps on them. This will have implications on synchronised clocks between clients and servers. Some of these items come from Bert who is not on the call today, is there anyone else who would like to comment on these and guide them in or out?
+
+Per - I think this is an important issue and mentioned frequently among our user group, not necessarily about bookmarks but more importantly about last reading position or lastmark. In practice what people want is to be able to stop reading and restart with the same device but under different conditions (online/offline) or another device and be sure that the continue reading at the same position. If this can be narrowed into lastmark I am happy with that, if complete bookmark sets I’m not so sure. But lastmark is important reading position for our users at least.
+
+Fredrik - I can also see a big difference here, to me it sounds like it can more easily be implemented for lastmark.
+
+Claudio - I also believe it would be a lot easier and make more sense to implement for lastmark as that is important for all our users. The only problem I can see is a lot of the devices are not time aware, so I’m not sure how this will work in practice for (list of devices).
+
+Dominic - to clarify the Stratus range have a clock.
+
+Keith - so do the Bookport and BookportDT at APH, and I think it’s important because, Audible for example does that between devices and it’s very nice. If you implement lastmark, I think going from there to bookmark is trivial because it will be the same data, just a set of it rather than one instance.
+
+Dominic - I think the fact there is no clock in some players shouldn’t be a problem because if you are connected there will always be a way to find out the time by query a server.
+
+Per - wouldn’t it be the server which decides which is the lastmark, I presume when the user finishes reading the book and closes, it would send where it was last to the server.
+
+Dominic - there is a problem if you have units which are not online all the time, 
+
+Fredrik - I think our main question today is to keep this issue in or out, it sounds like this should be in.
+General agreement.
+
+Claudio - given that Bert is not here, it is perhaps best to include it, and at least attempt to resolve it.
+
+Dominic - I think that makes sense. It’s worth looking at it, and see what kind of complexity we have in the solution.
+
+Dave - any objections to putting this through for further investigation?
+No objections recorded.
+
+*Decision* – Items #23-#26 to be combined into one requirement.
+
+Dave - we have a little more time if we want to probe this in more detail?
+
+Claudio - I think the complexity here will come from the example quoted before where problems arise from online and offline devices. Not only do we need to ensure players are time aware, but that they are reasonably synchronised with server time if there is to be any offline reading. That would imply that there is some synchronisation process where dedicated devices take the time from the server and register it internally. The method of time detection used across reading systems could become important.
+
+Dominic - we have a factory date which we setup and try to maintain, but in this case part of the solution could be to synchronise with a specific server so all the devices are using the same time reference.
+
+Keith - would it make sense to add a time function to the service.
+
+Jell - I think there’s a NTP protocol on which is standardised for synchronising clocks (http://www.ntp.org/). So I guess players that should have the time should use NTP to synchronise their clocks. This is also right for HTTPS because certificates might be rendered outdated so I think that any online player should really synchronise their clocks.
+
+Dominic - what you propose is a good solution, we just need to agree on something like this with the same mechanism so there is no discrepancy, so the solution you mentioned is the one that makes the most sense.
+
+Fredrik - I also think that NTP would be best here because, if you synchronise from a certain server perhaps I can be connected to more than one server they also may have different clocks, so it would be better to just use NTP.
+
+Dominic - we’ve heard of NTP using UTC instead of local time on some servers which would help in countries with more than one time zone. 
+
+Fredrik - I think that when we add timestamps to bookmarks we should always use UTC.
+
+Dave - anything else?
+
+Keith - as we talk about things to require or make optional, it’s going to be important that the services pretty much support the full range of features, a player will support or not support, but the service itself should really support the full set.
+
+Dave - I suspect that’s going to be an interesting discussion to hold when we’ve got more detail to pick over. 
+
+== Next steps
+Dave - I’ve mentioned before that we were planning to migrate the requirements across to Issues to allow discussion and collate information about that requirement, updating as we go until we have fully fleshed out detail.
+
+The Google Code site didn’t support the use of Issues as we had envisaged, so we are now in the process of migrating across to GitHub which does support the functionality we require. This means people will need a GitHub account if they want to contribute to the Issue comment process.
+I’ll be sending round details as soon as it is established.
+
+== AOB
+No AOB this week.
+
+== Next meeting
+Meeting on 25 August will include a presentation from Kolibre.
