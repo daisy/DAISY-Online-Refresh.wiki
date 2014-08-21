@@ -1,0 +1,1247 @@
+== Use Case Actors ==
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Actor'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Descrition'''
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Device
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A Device that is capable of connecting to and consuming content from an instance of the DAISY Online Delivery Protocol
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| DAISY Online / Service
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A Instance of the DAISY Online Delivery Protocol
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| User
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The External controller of the Device (normally a Person)
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Content
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The collection of Media offered by an instance of a DAISY Online Service
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Content Item
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| An individual piece of Content - eg. DAISY Audio book
+
+|}
+'''Template'''
+
+'''Requirement X: Short name or description'''
+
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| copy-text-here
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#X
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+== User Setup ==
+=== Requirement 1: Setup of user credentials ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently there is no method to support the automatic configuration of device user credentials. We require the ability for a device, based on the device unique ID, to obtain the user ID and password
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A device containing a known unique identifier (e.g. serial number) attempts to connect to DAISY Online for the first time and receives configuration information including user name and password. (In this case the device has been pre configured with the DAISY Online URL)
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The service provider has no standard means to implement reading system setup without manual steps. This is a significant factor slowing down delivery and adoption of the online service. Currently the hardware players requires manual configuration by technical staff.&nbsp;A standard-based, interoperable (manufacturer-independent) way of registering a reading system to a service would eliminate the manual steps. For example: Setting up ID, password, server address via network
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 2: Setup of service URLs ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently there is no method to support configuring the DAISY Online URL for a device. We require the ability for a unique device ID to be used to return the service URL to the device.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| User turns on the device for the first time but contains no service URL, the device connects to a "discovery service" which returns the Service URLs that that device is permitted to connect to.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This allows devices to be pre-configured to a general discovery service negating the requirement to have devices pre-configured by the vendor to a particular DAISY Online service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 3: Discovery of nearby services ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently there is no method for a device to discover services available to a client in that area. We require the ability to connect to a service that returns valid service URLs for that geographical area and organizational details.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| User connects to the discovery service and is returned a list of available services available for that device based on the devices location.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Simplifies the User's task of locating services that are relevant for them.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+== Content protection / Content management on devices ==
+=== Requirement 4: Start/stop time of a download/stream ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently there is no way to determine the start and end time of a download or stream. We require the ability to determine this.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The DAISY Online service receives a request from the device for a given action type (eg download or stream) It then proceeds to download the individual files and finally sends a request to complete or cancel the action.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Start and End times support such functions as Statistics collection, Download / Stream monitoring, Performance / User experience monitoring etc.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 5: Supported resource delivery (download/stream) by service ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently there is no way to determine if a DASIY Online service supports Downloading, Streaming or both. We require the ability for a device to determine if a service supports download, streaming or both.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Device authenticates and retrieves service attributes and can determine whether the service can support download or streaming.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This can be useful to a device as it can modify / simplify it's user interface based on knowing what operations are supported.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 6: Supported delivery (download/stream) of a content item ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently there is no way to determine if an individual content item can be downloaded or streamed. We require the ability for a device to determine if a given content item can be downloaded or streamed.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| When the device retrieves individual content metadata it can determine if an item can be downloaded or streamed.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This allows support for content that may for example, ve suitable for streaming but due to license restrictions, cannot be downloaded.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 7: Time framed content delivery ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently there is no way to stop the downloading or streaming of content at particular times of the day. We require the ability for a device to determine if a given content item can be downloaded or streamed at the time the request is made.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Prior to a download or streaming action beginning the device can determine if the action is allowed.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#23
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This can be used to reduce load on the service to manage Peak times. For example, you may choose to not allow downloads during peak streaming time to reduce impact of downloads on streaming, reducing resources required to support the DIASY Online service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 8: Custom error message for denied content access ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability for a device to receive a custom message from the service when a download or stream action is denied.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A Device attempts a download or stream action which the server rejects. A custom error message is returned (eg download is not available not, try again at 7pm).
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This custom message would not be of use to a device without synthetic voice. This may mean a generic exception code is also required covering this condition - eg. Download not allowed at this time.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#23
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 9: Separate resource URLs for downloading and streaming ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently when a request for Content is made there is now way of knowing if it is for Streaming or for Download. We require the ability to return different URLs for the acquisition of content files depending on action type (eg download or streaming).
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A device calls GetContentResources informing the DAISY Online service whether or not it is for Download or Streaming and the correct URLs are returned.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| GetContentResources could also return both URL's and leave it up to the Device to choose which is will use based on the type of action.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| It may be useful for the type of resources used to supply files of Download or Streaming to be different. It also may be useful to st different throttling limits depending on if the content is being streamed or downloaded.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 10: Transfer of downloaded content to external media ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| There is currently no way of informing a device to restrict copying content to removable media. We require the ability for the server to inform a device whether a content item that is downloaded can be copied or contained on removable media (eg lock content to a device).
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A device prevents copying a copyright restricted content item to external memory based on an attribute passed by the server.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This would enable a Service to only allow the download of content to devices approved as supporting locking content to non-removable media - This is useful in providing offline access to content while maintaining / supporting content license restrictions.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 11: Restrict user access to expired content (online) ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to ensure a user cannot access content that has expired while connected to the Daisy online service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A Device connects to the Service and cannot access an item that has expired.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| For online access, this could be achieved by adding a rule to the DODP usage that requires a bookshelf update prior to making a book available.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 12: Restrict user access to expired content (offline) ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to ensure a user cannot access content that has expired while not connected to the Daisy online service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A User accesses their device and cannot access a content item that has expired.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This requires the device to have a trusted time function. In conjunction with the option to only allow downloads to devices that restrict copying to removable storage, this could satisfy the requirement.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 13: Identify download/stream requests for content resources ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to determine if a device is requesting a download or stream.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| User requests download of a content item and the server is aware of the action type. i.e. That it is a Download and not a request to Stream.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This is useful in supporting Service monitoring such as Performance or Load monitoring.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+== Streamlining Communication with the server ==
+=== Requirement 14: Content cover images ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to send cover images for a given content item to a device.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| When a device builds a bookshelf it is able to receive relevant cover images.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#7
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| How should the image be received - i.e. A URL? We could add this to GetContentMetadata as a meta element, but we would need to have a standard name so all devices understood how to consume it. Check in DAISY 3 standard to see if they already have an element name for a cover image.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 15: Reduced function call sequence for building a Bookshelf ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a reduction in the number of Calls to DAISY Online required to build a Bookshelf.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A device connects to DAISY Online and is able to build a bookshelf with significantly less calls.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This requires looking at such changes as; Merge GetContentList and GetContentMetadata, Add GetContentList All. This would mean the number of calls made to build a bookshelf would be reduced while the fragment returned would be larger. This method could use a filter to determine which categories of content to supply (i.e. New, Issued, Expired or any combination).
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#8 and #9
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently to build a Bookshelf many operations need to be called. Example, 3 calls to GetContentList and then a call to GetContentMetadata for each item on the bookshelf. Reducing the number of calls to the Service should improve the performance of building the Bookshelf.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 16: Reduced function call sequence for handshake/session ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a reduction in the number of calls to complete a DAISY Online handshake. (Logon, SetReadingSystemAttributes, GetServiceAttributes).
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Device connects to DAISY Online and issues a logon containing the details of the device (ReadingSystemsAttributes) and is returned the ServiceAttributes.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Merging SetReadingSystem Attrbutes and Logon allows the Service to fail the logon using information supplied in the call to SetReadingSystemAttributes - i.e. device specific information.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#10
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently to logon to the Service, many operations need to be called. Example, Logon, GetServiceAttributes, SetReadingSystemAttributes. Reducing the number of calls to the Service should improve the performance of building the Bookshelf.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 17: Reduced function call sequence for accessing protected content ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We Require the complexity to secure downloadable resources to be reduced. i.e Currently authentication is required to be supported by the Content script as it occurs outside of the DO session.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Device connects to DAISY Online and obtains resource URL's for a given Content Item. Device can download content without the need to manage authentication.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 1. Current method - Content script authenticates for each resource call or hashed links are used.&nbsp;2. Bring downloads into DO, therefore negating need for authentication as it is inside the active session.&nbsp;3. Investigate use of Content Delivery Networks and potential to support them.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#5 and #9, Comment by MTM / Textalk
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This is an attempt to increase performance of content delivery while maintaining secure access to content.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 18: Less computation intensive bookmark synchronisation ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to keep bookmarks up to date in a way the is less comms intensive than V1.0
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The user logs on to the device and in less comms that is used currently, the current bookmark is returned to enable the device to set the current reading position while other bookmark information is loaded in the background.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#15
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| When bookmarks are used (especially a large number) it is inefficient (affecting performance), to access all Bookmarks in order to find the current reading position.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 19: Zipped downloading of content resources ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a reduction in the number of calls needed to obtain the content item media increasing overall efficiency and performance.&nbsp;This would require the ability for a Device to inform the Service on if it supports receiving zipped content.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A device connects to the Service and informs the Service it can handle Zipped content. When attempting to access content, It receives a reduced number of URL's from which the content can be downloaded.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 11/7/2014 - MTM / Textalk - This could be achieved by zipping the text assets (easy to compress) and supplying the audio assets as individual URL's.&nbsp;Backward compatibility may be supported by making the Zip file an optional attribute.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#8, Comment by MTM / Textalk
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A single DAISY content item contains many files and this means the Device needs to perform many individual file downloads. Many of these files are easily compressed (NCC, SMIL etc) and if passed in a single file will reduce the comms overhead in consuming the content item.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+== Best Practice Guide ==
+=== Requirement 20: Best practice for searching via Dynamic Menus ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require clear guidance on how to use Dynamic menus to support search functions also promoting a standard approach. This would cover support for subscribable content.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Requires Best Practice Guide&nbsp;7/2014 - mklarer - We require the ability to support subscribable content&nbsp;7/2014 - mlarer - We may require the ability to support large dynamic menus - eg. Paging.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#11
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 21: Clarification of lastItem in content lists ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a Best Practice statement that discusses the use of lastitem parameter in GetContentList, that explains that a Device should carefully manage the page size as some services (especially Search ) can result in thousands of results being returned.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#21
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 22: Clarification of new vs. issued content ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a Best Practice statement that discusses the use of New vs Issued Content with a view to promoting the Bookshelf style of implementation. i.e The Bookshelf will always show all content currently available regardless of if it has been downloaded to another device.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#22
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 23: Clarification of new content items ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a Best Practice statement that clarifies the definition of terms such as New Content Item. Eg. Is it a New Item on the Users bookshelf or is it a New item in the Libraries collection.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| New = UnIssued, meaning it is new to the Users Bookshelf.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#22
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 24: Best practice for devices how to consume content ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a Best Practice statement advising Client Developers on methods of how to best access and consume DAISY content for streaming.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| ie. The client should access files as they are needed as opposed to access files in sequential order until they have the files they need.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#10, Comment by MTM / Textalk
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| To ensure client devices are developed optimised for streaming.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 25: Clarification for OUT_OF_BAND ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a Best Practice statement on the meaning of OUT_OF_BAND along with more formal / strict guidelines on its implementation to avoid differing interpretations by service providers.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This should also cover the situation of when both OUT_OF_BAND and BROWSE are specified in ServiceAttributes.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;Comment by TakuroS 14/7/2014
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 26: Clarification of returnContent for purchased vs. borrowed content ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a Best Practice statement to clarify ReturnContent usage for Purchased Content and for Non Loaned Content - eg. Subscription Issue. eg. the use of the RequiresReturn attribute and method ReturnContent. This needs to also clarify how content (Purchasable or Not) can be removed from the Bookshelf but still be available in the future).
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Why would you ever want to restrict the call to ReturnContent. Even if it is not loaned content, the server would know this and could simply delete it / remove it from the users bookshelf. We could support new methods such as GetContentList(archived) and ArchiveContent to allow shifting of content (eg. Purchased content) between a device bookshelf and a master list of available content.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;Comment by TakuroS 14/7/2014,&nbsp;[https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#12 Comment by Bert.Pae 22/7/2014
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+== New Features and Enhancements ==
+=== Requirement 27: Browse content without authentication ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Currently there is no way to support a guest browse style access. We require the ability to support guest style access, requiring no username or password to browse content.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A User connects to the service without supplying valid credentials and is able to search for content but not able to loan/consume etc.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#16
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 28: Support for content audio samples ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to send samples of an Audio content item to a device.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A User requests to listen to a sample of an Audio book and is able to stream a relevant section that enables them, for instance, to review the narrator.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#17
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 29: Support for content synopsis ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to send a synopsis for a content item to a device.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A User requests information for a Content item which includes a book synopsis.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This could be achieved now using the meta element in GetContentMetadata.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Claudio
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 30: Support for custom error messages ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to send custom error messages.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The user attempts to log on to a device but this fails due to the user being temporarily barred from the service due to not paying the required fee's. The user receives a custom error message advising why it is not possible including a recommended action.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Can the Fault label be used? Devices without Synthetic voice would not be able to consume this message. This may mean it is worthwhile reviewing the more generic exception codes and ensure they cover known scenarios.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#18
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 31: Support for service outage information ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to inform the users of an outage.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A User attempts to connect to the service while the service is not available due to systems maintenance. They receive a message describing the outage including an estimate of when the service is expected to be online.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This could be implemented in such a way that the message is sent, no new connections are allowed but existing connections are permitted to continue for 20 minutes before they are cut off.&nbsp;Can the Fault label be used?&nbsp;It may also be useful to have a Best practice note on the message a user receives when the device cannot connect to the service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#18
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This is required to support general service maintenance improving the overall user experience.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 32: Support for emergency messages ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to send emergency messages to users.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A User listens to an Audio Book and is interrupted with an Emergency message such as a warning the service is about to be taken offline, which is then read to them.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Can the Fault label be used?&nbsp;It also may be useful to define the preferred polling time for the device to poll for messages from the server.&nbsp;The existing priority element could be used to mark an announcement as an Emergency message. It may be useful to add example of there use to the Best Practice documentation.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#18
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 33: Support for Service-level agreement (SLA) ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to block access to a users bookshelf instead presenting the Terms Of Service for agreement, and if agreed, allow access to the bookshelf.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A User (who has not agreed to ToS) logs on to a device and is presented the Terms of Service to read and agree to, and once done is able to access their bookshelf.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#19
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This is required as many users of such devices may not have alternate access to the internet to review such Terms of Service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 34: Move returnBy to contentMetadata ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the Return By date to be shifted from GetContentresources to GetContentMetadata as it serves no purpose where it is.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A device calls GetContentMetadata and receives the ReturnBy date associated to the given Content Item.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 7/2014 - Takuro - If you move ReturnBy date from GetContentResources to GetContentMetadata, then the NEW content will have a blank ReturnBy date. When you issue the content (in effect generating a ReturnBy date), you would need to call GetContentMetadata (or GetBokkshelf if it was merged) to get the ReturnBy date.7/2014 - Takuro - The server should guarantee a content Item will be shifted to the Expired Content List if its expired negating the player having to check the ReturnBy.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/ProposedDODPChanges ProposedDODPChanges]&nbsp;#20
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The ReturnBy date is relevant to the Content Item and not the individual files that make up the Content Item.&nbsp;It is also reasonable to assume that some devices would like to use the ReturnBy date in the device bookshelf and this means that GetContentResources would need to be called for each item on the Bookshelf to complete building the Bookshelf further decreasing performance.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 35: Support for sorted content lists ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to specify the sort order of the content list returned by the service. Eg. Title, IssuedDate etc.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A device requests a content list, specifying the sort on IssuedDate Ascending and is returned the ContentList in this order.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| To maximise the flexibility of sort options (eg. Sorting on attributes other than title) data not normally supplied by GetContentList would be needed. This could work well with the merging of Content Metadata into the Content List.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#19 Comment by TakuroS
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 36: Support for categorized content lists ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability to group Content List items into categories. These categories would consist of data normally supplied as Metadata - eg. Format, Type etc.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A device requests a content list which includes the data element the device wishes to categorise on.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| To maximise the flexibility of categorisation options data not normally supplied by GetContentList would be needed. This could work well with the merging of Content Metadata into the Content List.Note that while the Service may supply the data required to do the grouping the actual grouping would be done by the device.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;Comment by TakuroS 14/7/2014
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+=== Requirement 37: Uninformative responses ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require that protocol operations (logOn, logOff, issueContent, returnContent, markAnnouncementsAsRead) never respond with FALSE, instead respond with a SOAP fault containing the reason.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| issueContent operation returns FALSE and the user may never know why the content can't be issued.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Item was accepted as new requirement on the 2014/11/8 telcon
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#17 and #18
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+== Items to address in documentation ==
+=== Multiple clients for one account ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The documentation does not clearly specify how reading systems should behave when two or more devices are used for one account.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#17 and #18
+
+|}
+=== Returned size in content metadata ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The documentation does not clearly specify what the size element represents in the returned content metadata.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#20
+
+|}
+=== Conflict in namespaces DODP and Bookmarks ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Generating code from the current WSDL may result in conflict with type names from different namespaces. Include a known issues section in the documentation and provide work arounds for them if possible.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#22
+
+|}
