@@ -66,7 +66,7 @@ Dominic - we have a factory date which we setup and try to maintain, but in this
 
 Keith - would it make sense to add a time function to the service.
 
-Jell - I think there’s a NTP protocol on which is standardised for synchronising clocks (http://www.ntp.org/). So I guess players that should have the time should use NTP to synchronise their clocks. This is also right for HTTPS because certificates might be rendered outdated so I think that any online player should really synchronise their clocks.
+Jelle - I think there’s a NTP protocol on which is standardised for synchronising clocks (http://www.ntp.org/). So I guess players that should have the time should use NTP to synchronise their clocks. This is also right for HTTPS because certificates might be rendered outdated so I think that any online player should really synchronise their clocks.
 
 Dominic - what you propose is a good solution, we just need to agree on something like this with the same mechanism so there is no discrepancy, so the solution you mentioned is the one that makes the most sense.
 
