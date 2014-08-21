@@ -7,8 +7,10 @@ Regrets: Johan Abbors
 
 == Actions:
 Rolled Action All: please review the latest Wiki document (https://code.google.com/p/daisy-online-delivery-refresh/wiki/DODPRequirementsAnalysis) to ensure your original requirements have been recorded, and if they are missing please let us know on list or via comments.
-Rolled Action Dominic – provide feedback on areas of documentation which would benefit from clarifications to address differences in service implementations.
-Rolled Action all – be aware we may need to hold a face to face meeting later in the process, which will have budgetary implications you may need to consider now.
+
+Rolled Action Dominic (now complete): provide feedback on areas of documentation which would benefit from clarifications to address differences in service implementations. 
+
+Rolled Action all: be aware we may need to hold a face to face meeting later in the process, which will have budgetary implications you may need to consider now.
 
 
 == Items Requiring Clarification
