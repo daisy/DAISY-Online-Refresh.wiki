@@ -1211,6 +1211,39 @@
 | style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
 
 |}
+
+=== Requirement 38:  Presentation of content ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require that a User must be able to control what is included in the conent list returned by a Service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A User, with a highend device with subscriptions to many Services, likes to control what is being listed in the contentList reponse obtained from a Service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| * It was agreed on the telecon on August 25th that we make a new requirement from issue #13.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#13
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| The content list from a Service may contain hundreds of content titles mixed with newspapers and books. Looping through each title to find a particluar title is tidious for the user.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+
 == Items to address in documentation ==
 === Multiple clients for one account ===
 
