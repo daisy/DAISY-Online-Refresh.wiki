@@ -1244,6 +1244,38 @@
 
 |}
 
+=== Requirement 39: Synchronised bookmarks ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require a way to synchronise bookmarks.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"|
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| This could be achieved by adding a timestamp to a bookmarkSet, which would require synchronised clocks. It was agreed on the telecon on August 18th that we make a new requirement from issues 23 - 26.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#23-#26
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| When reading on multiple devices, online and offline, there needs to be a way to eliminate bookmark conflicts.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+
 == Items to address in documentation ==
 === Multiple clients for one account ===
 
