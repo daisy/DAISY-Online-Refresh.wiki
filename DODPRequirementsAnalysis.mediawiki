@@ -1260,7 +1260,7 @@
 
 |-
 | style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
-| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#23-#26
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification Items_Requiring_Clarification]&nbsp;#23 - #26
 
 |-
 | style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
