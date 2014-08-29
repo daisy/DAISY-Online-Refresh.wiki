@@ -1,0 +1,306 @@
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+__NOTOC__
+Monday 25 August 2014 11am UTC
+
+Notes of the meeting
+
+Attendees: Dave Gunn (chair/scribe), Keith Creasy, Mark Klarer, Johan Abbors, Fredrik Schill, Edmar Schut, Dominic Labbé, Takuro Shiroki, Claudio Montalban, Andrew Furlong, Per Sennels.
+
+Regrets: Jelle Martijn Kok, Nick Williamson.
+
+== Actions ==
+'''Reading system developers''': Suggestion that you might like to submit feedback on areas of documentation which would benefit from clarifications to address differences in service implementations (feedback already submitted by Humanware).
+
+
+'''Action Johan''': check with the Finish DAISY consortium on representation in this group, if they would like to send someone, or if they’re happy being represented by Kolibre.
+
+'''Action Johan''': draft a new requirement to meet the needs discussed around Item Requiring Clarification #13, alongside the existing requirements #25 and #35 on related topics.
+
+
+== Rotating short presentation (10 minute) of learning points from implementing DODP. ==
+Johan Abbors - Kolibre
+
+Kolibre is a non-profit association in Finland, founded in 2012 by two Finnish organizations supporting visually impaired in their daily lives and Pratsam Oy Ab, a company developing hardware and software enabling print disabled to access information. The Kolibre association and the software published as open source is a result from 10 years of development cooperation between the founders. 
+
+Kolibre strives for extensive cooperation, nationally and internationally, in relation to the development of tools for individuals with print disabilities. All software and documentation that Kolibre administers and develops is published under and open source license (LGPL 2.1), available on [http://github.com/kolibre http://github.com/kolibre]. Source code for a fully working client and a server supporting Daisy 2.02 and basic Daisy Online-features has been published in 2013. A Raspberry Pi-client image demonstrating the features is available for download at [https://github.com/kolibre/setup-scripts/releases/download/vadelma-1.0/vadelma-1.0.img https://github.com/kolibre/setup-scripts/releases/] and a demo service is available at [http://kados.kolibre.org http://kados.kolibre.org].
+
+The goal of the commitment to the Daisy Online working group is to develop the Kolibre software to an open source reference platform for the DODP, which can be used and developed further by anyone. Currently the Kolibre solutions are used by Pratsam Oy Ab in some of their products such as the Pratsam Mobile, but also tested by several individuals and organizations internationally. Kolibres activities are funded mainly by charitable trusts in Finland, but any help is welcome to speed up the development of new features.
+
+The service (Kolibre-KADOS) currently supports all the required operations plus the optional operation returnContent. This feature set allows distribution of content via an out-of-band model with the possibility of returning content. Features like announcements, bookmarks, dynamic menus and protected content is currently not supported, but are planned to be supported with the upcoming changes to the protocol.
+
+Kolibre invites all members of the working group to contribute to the development of Kolibre-KADOS and Vadelma. Contributions can come in form of .e.g. testing work, coding contributions, participation in Kolibre as a partner/member or direct support.
+
+=== Issues ===
+=== Code generation ===
+The tools for generating code from WSDL and XSDs differ between frameworks. The outcome from these tools may not work without modifications or the schemas must be tweaked in order the get useable outcome from the tools.
+
+* Choices in XSDs turned out to be most difficult to implement, both in the server and the client frameworks.
+* Validation of incoming and outgoing messages was completely missing in the server framework.
+
+=== Custom elements in requests/responses ===
+The SOAP payload may contain custom elements, such as additional information about the reading system or additional metadata about content. Although this provides server-client customizations it also makes interoperability between different reading systems more challenging and the user experience may differ.
+
+=== Issues reported by SDK ===
+SDK = Finnish Daisy Consortium, Kolibre is about to join as a memberNKL = Finnish Federation of the Visually Impaired,&nbsp;[http://www.nkl.fi/ www.nkl.fi]Celia = National Finnish library for print disabled,&nbsp;[http://www.celia.fi/ www.celia.fi]
+
+=== Remote control / online setup of players ===
+There should be a mechanism for online setup of a player in order to avoid manual configuration by support person or service provider. Some vendors already have a solution for this but in terms of protocol there should be a public API for this purpose.
+
+=== Download/streaming ===
+This is a requirement of some service providers like Celia: The service should recognize if content is streamed or downloaded. Technically there is not much difference: players may already cache content in various ways. However, the service provider may be required to distinguish downloaded content in their reports to copyright holders.
+
+=== Handling of borrowable content ===
+Daisy player vendors have different views on whether locally stored borrowable content may (or may not) be transferred to another media. For a service provider like Celia who needs to assure copyright holders that borrowed content will be returned, any copy of the content should be removed by returning it. We have a solution for this which works on PlexTalk players but the point here is again that instead of a contracted solution, there should be a recognized standard solution. This kind of information could easily be carried by the content metadata, for example.
+
+=== Underlying technology ===
+The current DODP API relies on SOAP and Web Services specifications. This might be an entry barrier for new solutions in the market. The API functionality could be implemented on a REST API but backwards compatibility will be a necessity.
+
+=== Strategic: Scope of the DODP ===
+The DODP could be used to transfer other kind of content than Daisy (EPUB in particular). Should the name and scope of the specification be updated accordingly?
+
+== Discussion Q&A on presentation ==
+Dave: thanks for the presentation, do you know if all the items you’ve highlighted have been picked up as requirements?
+
+Johan - I believe everything highlighted by the Finnish DAISY Consortium has been picked up, expect the last two points which seem out of scope for now.
+
+Dave - yes, I think the rest API is in the 2.0 bucket, naming we’ve not yet considered so may need to go somewhere. EPUB support was in the next major update, but is something which we may be able to tackle in some way in this update.
+
+Andrew - The Finish Consortium have put forward a number of suggestions such as those here, and it’s great that they’ve been captured, I just want check we are representing them going forward?
+
+Johan - I hope that we can represent the other parties from Finland through Kolibre, but I can check this with them. I thought they were going to have their own representatives joining these calls as well, but apparently not.
+
+'''Action Johan''': check with the Finish DAISY consortium on representation in this group, if they would like to send someone, or if they’re happy being represented by Kolibre.
+
+
+Please feel free to contact Johan on email with any questions.
+
+== Items Requiring Clarification ==
+The last remaining items on the “Requiring Clarification” page ([https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification https://code.google.com/p/daisy-online-delivery-refresh/wiki/Items_Requiring_Clarification]) need to be resolved and included in the current update, postponed for later updates, or removed. There has been a request for further information on these items for the last 7 weeks to help us prioritise and move these forward. The items remaining haven’t received any additional clarification, so at this point we’re looking to make some tough decisions to wrap this part of the process up. 
+
+<nowiki>#1.</nowiki>&nbsp;No content delivery specification, requires complex external systems and authentication.
+
+Dave - Some of these simply don’t have enough material behind them to help us identify exactly what needs to be addressed, and #1 falls into that group. We have already discussed updating all the documentation.
+
+Johan – this could relate to the distinction between downloading and streaming, which we already have as a requirements.
+
+Dave – would anyone else like to present a case for keeping 1, otherwise we’re going to consider it already covered in the requirements and remove it. 
+
+Decision: #1 removed as already covered in the requirements.
+
+<nowiki>#2.</nowiki>&nbsp;We noticed some struggles to pass information to daisy readers about information which is relevant for TTS, as pronunciation lists and so on.
+
+<nowiki>#3.</nowiki>&nbsp;But it would be good to have more support for text-to-speech in the protocol.
+
+Dave - #2 and #3 are similar in both relating to text to speech. I think most people would agree that it would be great to offer more support for TTS, but is this something we can realistically do in this minor update, or is this something better left for subsequent updates?
+
+Johan – suggest we skip it for now and consider it later.
+
+Andrew and Fredrik- agreed.
+
+Dave – any objections to postponing this?
+
+No objections recorded.
+
+Decision: items #2 and #3 moved to the 2.0 bucket.
+
+<nowiki>#6.</nowiki>&nbsp;PDTB2 is (too) hard and not always acceptable - delivery systems should be required to have an acceptable speeds (Unclear what comment about speeds means)
+
+Dave – we’ve talked previously about protection and clarifying methods of protection, and being explicit about when protection might be required. Have we catered for this in the existing requirements?
+
+Johan – I’m not sure we have, but would need more input about what exactly is hard to achieve with this. 
+
+Andrew – when we looked at this originally it wasn’t clear what was being asked for, so it was left out.
+
+Dave – it doesn’t feel like we’re any clearer right now.
+
+Johan – Geoff sent a message in reply to Dominic which touched on this topic. 
+
+Dominic - and I have yet to reply, which I will. 
+
+Dave – this items seems to have two parts, one around protection and one around speed.
+
+Dominic – I can only guess that the person who submitted this wanted to ensure that playback devices supported a range of speed acceleration, but I would be surprised if that had anything to do with Daisy online, more the players themselves.
+
+Andrew – I don’t think it is the role of this group to further develop PDTB2.
+
+Dominic – on the first round we decided to put any protection into PDTB2, but not many people are using PDTB2 maybe because there are not many tools that do that. It would be counter productive to reinvent PDTB2 inside DODP for sure. If there is a problem with PDTB2 it should be addressed into PDTB3.
+
+Dave – so it feels out of scope for this working group. The role of this working group would be to suggest there are methods of protection which fit within the protocol, but the detail of those protection methods are managed within their own separate working groups. Is that a fair summary?
+
+(Several people) – yes.
+
+Dave – in which case the proposal is to remove #6 as it is not relevant to this working group. Any objections?
+
+No objections recorded.
+
+Decision: #6 removed as not directly relevant to DODP and the work of this group.
+
+<nowiki>#7.</nowiki>&nbsp;Delivery systems should be required to enable persistent http(s) connections as some libraries have high delays (what is being asked for – is there handshaking that is occurring we are unaware of?)
+
+Dave – would anyone care to hazard a guess as to the background of this?
+
+Keith – we’ve had some problems with connections timing out as the service prepares the content to be delivered, but this doesn’t exactly sound the same.
+
+Dave – I don’t think anyone else has raised this, and I don’t hear a bunch of people on the call shouting out that this is something we need to address right now.
+
+Keith – and I’m not this is the problem we’ve been dealing with, so I’m not sure it’s relevant.
+
+Dave – in the spirit of moving this along and making some tough decisions so we can progress the items people are more passionate about, I suggest we remove this as well. Any objections?
+
+No objections recorded.
+
+Decision: #7 removed due to lack of specific information detailing what needs to be addressed. 
+
+<nowiki>#11.</nowiki>&nbsp;Only a few simple form and label objects are specified in Dynamic Menus’. Unable to display something as simple as an HTML list.
+
+Dynamic menus are (too slow and complicated), perhaps a standardized method for obtaining a list of custom lists provided by the system? (Use case/example? This may be something that is service provider specific)
+
+Johan – I think this is something that should go in the 2.0 bucket as well.
+
+Fredrik – agreed
+
+Claudio – it would increase the complexity of dynamic menus significantly.
+
+Dave – any objections to the proposal that this be placed in the 2.0 bucket?
+
+No objections recorded
+
+Decision: #11 be placed for consideration in the next major update.
+
+
+<nowiki>#13.</nowiki>&nbsp;It is not exactly clear how the reading system should present the content/structure/menu (just OUT_OF_BAND or BROWSE is not enough) (What else is required? Is this about Acquired content also?)
+
+Dave – is this purely about documentation?
+
+Dominic - OUT_OF_BAND or BROWSE don’t seem to be enough to support the use cases libraries are expecting, for example is copying allowed, sometimes it seems like things aren’t as clear cut as out of band or browse, and sometimes there might be something in between. A use case might be a library which might have 80% of their clients who use out of band, but the other 20% might want to once in a while go into manual mode to change the order, or get a specific book first. We have seen this with a couple of server implementation requests.
+
+Fredrik – we have this is Sweden as well.
+
+Dave – are we saying that the protocol isn’t rich enough to support this, or the documentation isn’t clear enough about how it should be implemented?
+
+Dominic – I would say both. The protocol is not perfectly clear in general, but it was done in a way which polarised options of out of band which becomes a sausage machine, or browse which is very manual, and there is nothing in between which would meet the needs of most libraries allowing users to select manual control. 
+
+Johan – I agree this is protocol and documentation, but it may already be partly covered by a requirements #25 and #35 
+
+Claudio – are we saying that a user to select between browse or out of band from their end, because currently this is passed on by the server.
+
+Johan – I can’t answer that question, but I can see a use case where a service provider might want to push content to their user using out of band, but also let them search for content themselves.
+
+Dominic – sometimes people are subscribed to more than one service, and in that case if you have both of them in out of band you are just filling memory with a lot of books. So a sophisticated user who is a member of several organisations, even if a library has decided to go with out of band they might want to be able to select their own books. We hear this kind of use case very often, that for a given server different users might have different requirements. Either it is somewhere in the account of the user which gives control, or in the player, but in our cases it is hard to say a full server will be out of band or browse, in real life many libraries want both abilities, or at least the ability to be flexible.
+
+Takuro – I don’t think that this is a demand for the user but something switched on the server side, we also notice that the services would like to offer content which is out of band, but also prepare menus to select titles. So it may be possible to require both out of band and browse.
+
+Dave – it feels like something we need to pick up in this update.
+
+Dominic – yes definitely because we already have special cases from the field which we have to implement in a non-standard way, so yes fully supported.
+
+Dave – ok, we think we have an aspect of this captured in requirement #25 and #35 but it sounds like there is quite a bit more which needs to be clarified. Is there someone would like to help turn this into a requirement?
+
+Johan – I can take a shot at it.
+
+Dominic – and I’d be happy to review and provide comments at least.
+
+'''Action Johan''': draft a new requirement to meet the needs discussed around Item Requiring Clarification #13, alongside the existing requirements #25 and #35 on related topics.
+
+Dave – any objections to putting this in?
+
+None recorded.
+
+Decision: #13 to be added as a new requirement.
+
+
+<nowiki>#15.</nowiki>&nbsp;"title" objects are not strictly defined: is it a raw title "bookshelf" or a descriptive title "this bookshelf contains 15 items".&nbsp;''(What is being referred to in the spec here? This may simply require an example in the documentation)''
+
+Johan – I don’t know what they refer to by Title.
+
+Claudio – there is no concept of Title on the specification, so I don’t know what this relates to.
+
+Keith – I think the title comes from the content list. 
+
+Claudio – I checked the specification for this item and there wasn’t a title.
+
+Johan – checking and I don’t see any title elements within the content list response, it must be something else they’re referring to.
+
+Mark – maybe a dynamic menu option?
+
+Johan – might be a text element within a label? We really need more information, and could contact the person who submitted it.
+
+Dave – I’m going to suggest a slightly tougher approach, this has been on here for 7 week and people have had the opportunity to clarify their need. This isn’t something anyone else is suggesting is a problem, so I suggest we remove this.
+
+Several people - Agreed 
+
+Dave - Any objections to removing this?
+
+No objections recorded.
+
+Decision: #15 removed due to lack of specific information detailing what needs to be addressed.
+
+
+<nowiki>#21.</nowiki>&nbsp;The getContentMetadata has a meta-tag to provide custom/undeclared items to the getContentMetadata. I suggest to add something similar to the getServiceAttributes and setReadingSystemAttributes, so server and reading devices can exchange custom data.&nbsp;''(This gets us away from there being a interoperable standard – Risk of a ‘looser’ standard)''
+
+
+Johan – I suggest we skip extra information, it makes the standard more complex to implement if the service or the client don’t know what to expect from requests and responses.
+
+Fredrik – I agree, I don’t think implementing this is a good idea.
+
+Claudio – I agree, this would only introduce more problems.
+
+Dave – is this something to place in the 2.0 bucket, or simply something to remove?
+
+Claudio – custom tags could easily become a problem.
+
+Fredrik – I think it’s a bad idea and we shouldn’t move it.
+
+Per? – But what is the problem this is trying to solve?
+
+Andrew – as with the other items we’ve left off, people haven’t come forward to help describe it, so we should probably leave it off.
+
+Dave – it also feels counterintuitive to the spirit of this process, which is to harmonise how services implement the protocol, this might be taking things in a different direction. So the proposal is to remove this, any objections?
+
+None recorded
+
+Decision: #21 removed.
+
+Dave: thank you all, we have now cleansed the Items Requiring Clarification document.
+
+
+== Next steps ==
+Dave: the GitHub site is now up and running, and more documents will be transferred across later this week.
+
+The next thing to do is to engage with the Issue Tracker to progress requirements. There is no authorisation required to comment on these, you only need a GitHub account. All the requirements that we have discussed and agreed to move forward have become Issues to enable everyone to engage on the specific requirements in detail, and the requirements will be fleshed out as a result of that discussion. 
+
+[https://github.com/daisy/DAISY-Online-Refresh https://github.com/daisy/DAISY-Online-Refresh]
+
+Action all: please engage with the requirement issues on GitHub to suggest details to enhance the requirement.
+
+== AOB ==
+Closure of Google project space.
+
+
+Timescales.
+
+Dave - When initially setup, this piece of work was envisaged as being something that would happen within a 6 month period. At this point I just wanted to get your views about the process so far and approximate completion time. If we were to aim for the end of the calendar year (December) for completing the update how does that feel?
+
+Johan – sounds a bit tight, but maybe doable.
+
+Dominic – from previous experience I would say it is quite optimistic, but we can always give it a try.
+
+Johan – when we did the first version in order to verify that the protocol works we had two independent server implementations, and two independent client implementations and when the two clients could connect to the two services without any problems we considered the protocol ready and working. I think we should aim for something similar here.
+
+Dave - that sounds like a good idea.
+
+Johan – from Kolibre side we are happy to provide a reference implementation for the upcoming changes. 
+
+Andrew – whatever is recommended will need to go to the DAISY Board for approval, and it’s worth considering that the next meeting is in November and we clearly wouldn’t make that time.
+
+Dominic – I think there’s a public review period also which needs to go at the end of our process, so I think our objective should be to have a proposed spec for public review.
+
+Andrew – the next board meeting after that is June 2015. If a face to face meeting is require it is more likely to have takers if it can be tied to another meeting, such as the November board meeting or even CSUN in March. Let me add that I don’t want to extend this out as far as March, the sooner we can do it the better.
+
+Dave – This has been very helpful, and will contribute to a discussion I am having with George about the duration of this piece of work, and I didn’t want to be too optimistic with the timescales so thank you for helping suggest something more realistic.
+
+
+== Next meeting ==
+Monday 1 September 11am UTC.
+
+
