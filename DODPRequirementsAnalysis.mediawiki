@@ -570,7 +570,7 @@
 
 |-
 | style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
-| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 1. Current method - Content script authenticates for each resource call or hashed links are used.&nbsp;2. Bring downloads into DO, therefore negating need for authentication as it is inside the active session.&nbsp;3. Investigate use of Content Delivery Networks and potential to support them.
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 1. Current method - Content script authenticates for each resource call or hashed links are used. <br/>2. Bring downloads into DO, therefore negating need for authentication as it is inside the active session. <br/>3. Investigate use of Content Delivery Networks and potential to support them.
 
 |-
 | style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
