@@ -1,0 +1,199 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 8 September 2014 11am UTC
+
+Notes of the meeting
+
+== Introductions ==
+Dave Gunn (chair / scribe), Mark Klarer, Johan Abbors, Fredrik Schill, Edmar Schut, Claudio Montalban, Dominic Labbé, Takuro Shiroki, Hiro Fujimori, Andrew Furlong, Per Sennels, Geoff Gilmour-Taylor, Ole Holst Anderson, Jelle Martijn Kok.
+
+Regrets: none
+
+== Actions: ==
+'''Rolling - All''': please engage with the requirement issues on GitHub to suggest details to enhance the requirement and progress the ‘How’.
+
+== Progressing Specific Requirements ==
+The Fredrik and Johan (two of our Editors) have selected a couple of requirements to discuss in detail to help develop the details and gather options for “How”.
+
+
+=== Requirement 15: Reduced function call sequence for building a Bookshelf ===
+What: We require a reduction in the number of Calls to DAISY Online required to build a Bookshelf.
+
+Use case: A device connects to DAISY Online and is able to build a bookshelf with significantly less calls.
+
+=== See: [https://github.com/daisy/DAISY-Online-Refresh/issues/15 https://github.com/daisy/DAISY-Online-Refresh/issues/15] ===
+Fredrik - The essence of this requirements is that when we call GetContentList in order to get the metadata for each item it’s quite common for a GetContentMetadata call for every item on the list. Currently the ContentItems on GetContentList only contains the ID and Last Modified Date. My proposal for discussion today is to add the actual content metadata which is what you get when you call GetContentMetadata for that ID. One proposal is to add exactly the content metadata type to the content item. Open for discussion…
+
+Edmar – should this be a new tag instead of an attribute?
+
+Fredrik – yes it should have been.
+
+Edmar – are we requesting the whole set of metadata or a subset, because it could be quite large with descriptions and samples within the metadata. One of the important things we need is the category tag, author, publisher and a few other things, but not necessarily the whole set of metadata. So is there a minimal subset we should use from GetContentMetadata.
+
+Johan – If we’re adding metadata why not go with the whole set? Could be useful when filtering the bookshelf.
+
+Claudio – if we’re rendering GetContentMetadata obsolete by integrating in GetContentList we shouldn’t need to make those calls. Depending on the reading system some developers will want more metadata than others, App developers for example.
+
+Edmar – I’m not against it, just warning that the amount of data could be quite large.
+
+Johan – we get less bandwidth with this approach, now I could just request the content list at the same time getting all the metadata for each item in the list. With the current approach I would first need to get the list, and for each item in the list request the metadata which creates a lot of bandwidth. With this approach Soap envelope with headers are eliminated.
+
+Shinano Kenshi - We think all metadata will be too much and suggest we limit the inclusion of metadata to only necessary primary metadata, as many items of metadata are not relevant.
+
+Johan – but things might change and items of metadata we exclude might become relevant over time.
+
+Dave – are there elements of metadata which we all be able to agree as not relevant, leaving us with a subset of metadata?
+
+Claudio – some reading systems will never use some metadata, whereas others will require them, e.g. cover image would be used by an App but not a dedicated player. Perhaps the GetContentList could pass attributes defining the metadata it wants back.
+
+Fredrik – I’m not sure if the amount of data is that much to present a problem.
+
+Claudio – if all metadata is a problem for the reading system manufacturers this could be the solution.
+
+Jelle – I don’t think this is a problem for us, but I can imagine some metadata fields might be optional. Category might be the most important, and GetContentMetadata could be maintained to get more elaborate information.
+
+Dave – as a variation on a custom call, perhaps there could be two options, one which might be default which delivers everything, and a second lighter call which only delivers minimal metadata which we agree between us.
+
+Jelle – it depends on the list you are using, some e.g. new lists might be very long and require certain metadata attributes, so it all depends on the type of list.
+
+Johan – from the dynamic menus if you do a search you will end up with a reference to content list and this contents list can be very big.
+
+Andrew – could we define the metadata required by three systems, hardware, software and app to simplify the calls required?
+
+Johan – perhaps each reading system developer could list which kinds of data they are interested in?
+
+Fredrik – I’m in favour of Claudio’s suggestion of custom requests for metadata. If we define the metadata returned it will limit us for the future. If we are to have a subset we should include it in the call.
+
+Dave – This conversation will continue on the issue tracker.
+
+
+=== Requirement 16: Reduced function call sequence for handshake/session ===
+What: We require a reduction in the number of calls to complete a DAISY Online handshake. (Logon, SetReadingSystemAttributes, GetServiceAttributes).
+
+Use case: Device connects to DAISY Online and issues a logon containing the details of the device (ReadingSystemsAttributes) and is returned the ServiceAttributes.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/16 https://github.com/daisy/DAISY-Online-Refresh/issues/16]
+
+Fredrik – when we establish a session there is always a series of calls, and it feels like it might be possible to achieve this in a single call. The proposal I have included here is to include in the logon, the SetReadingSystemAttributes and GetServiceAttributes. This simplifies the process (removing two calls) but also allows a logon to be rejected based on something other than the username and password. The proposal is that the ReadingSystemAttributes are added to the logon call, and a suggestion that the response is changed from the current Boolean true/false to the action service parameters, giving options for bad login or system not authorised, this could be handled by adding a fault unauthorised, so the return would be either the valid service attributes or a fault which would be unauthorised.
+
+Johan – would the unauthorised fault be covered by rejection of an unsupported manufacturer?
+
+Fredrik – yes, but it is possible we could add more faults. Perhaps one for unauthorised login, and one for disallowed reading system.
+
+Jelle – I think this is a good idea.
+
+Claudio – also see the need for this. 
+
+Jelle – for us this is less about the reduced call sequence, but more about authorising players and getting a serial number to the service.
+
+Dave – suggest we clarify this further on the issue tracker, but this feels fairly close.
+
+
+=== Requirement 18: Less computation intensive bookmark synchronisation ===
+What: We require the ability to keep bookmarks up to date in a way the is less comms intensive than V1.0
+
+Use case: The user logs on to the device and in less comms that is used currently, the current bookmark is returned to enable the device to set the current reading position while other bookmark information is loaded in the background.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/18 https://github.com/daisy/DAISY-Online-Refresh/issues/18]
+
+Johan – this requirement only appears to affect storage and retrieval of lastmark positions. Suggested solution is to add two new operations, setLastmark and getLastmark. These are very similar to the current getBookmark and setBookmark operations except you provide a subset of the bookmark rather than the complete bookmark. This would allow getLastmark to quickly obtain a reading position to initiate reading, and other Bookmark information could be obtained in the background.
+
+Ole - we could also add the Lastmark to the ContentResources so you wouldn’t have to call them at all.
+
+Johan - good idea.
+
+Ole – or we could add it to ContentList 
+
+Johan – Perhaps we should consider both, as some reading systems may want to skip the getContentResources request
+
+Ole – If it was in ContentList it could be used to tell a user how far they’ve read through a book
+
+Johan – in either location I think we will still need the setLastMark operation, which would require reading systems to store the reading position more efficiently than today.
+
+Discussion to continue on the Issue Tracker
+
+
+=== Requirement 39: Synchronised bookmarks ===
+What: We require a way to synchronise bookmarks.
+
+Use case: 
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/39 https://github.com/daisy/DAISY-Online-Refresh/issues/39]
+
+Johan – my proposal here is we add a timestamp, but not included in the bookmarkSet which is an accepted standard which we can’t alter. Instead we should add a timestamp as a parameter to the Bookmark operation. 
+
+Based on this timestamp the service can decide if the incoming bookmark is newer or older, then accept or reject it. This means the server would decide which is the newest bookmark.
+
+Jelle – the same applies to a reading system when it has been used offline and is receiving bookmarks from the server it will need to know which is most recent.
+
+Fredrik – sounds like a good idea, referring back to the requirement 18, adding timestamps to those new call could be the answer. 
+
+Edmar – I think the player should decide the latest timestamp not the server.
+
+Jelle – I’m not sure we would be sending a bookmarkSet when the player has been reading offline. It’s an issue for the reading system as it needs to know the which is the most recent.
+
+Johan – I see that the reading system might want to compare locally stored bookmarks with those on the service. There might be conflicts if a user has two or more reading systems, especially when a user reads offline.
+
+Edmar – I think you’re right, but to resolve this we would need to change the bookmarkSet, and as you’ve already indicated we are not the group to do that. You’re right there should be a timestamp on every bookmark you make.
+
+Ole – would it be better to have the add and remove bookmark operations, because you normally don’t change all the bookmarkset 
+
+Fredrik – I think if you had an addbookmark, removebookmark and possibly getbookmark and add the timestamp to the bookmark type that might be all we need. Also for lastmark so we could just request the lastmark.
+
+Johan – so break down the setbookmark operation to three different operations, bookmark, lastmark, hilight 
+
+Ole – you could have is addbookmark which could contain lastmark and possibly more than one bookmark so it can be called with a list of bookmarks that you want to add. The same for update, a single call with multiple bookmarks. 
+
+Johan – since the bookmark set consists of bookmark, lastmark and hilite what do you mean by adding a bookmark?
+
+Ole – I would just call it adding a mark to cover, to take a list of anything and reduce the number of methods.
+
+Jelle – there is probably no simple way to synchronise reading across multiple players, the most recent bookmark in most cases will be the best, but in some cases may not. Not something which can be solved easily without something like version control on bookmarks.
+
+Johan – if we were to add several operations for adding and removing bookmarks the service might need to do version control. If a user has two devices and both devices add bookmarks the service needs to check which exist already.
+
+Jelle – I think the service can only keep the last one.
+
+Fredrik – I think it is most relevant to the reading system to receive a timestamp, compare and reject if it is older than one already held. 
+
+Johan – so we should add a timestamp to the get operation as well
+
+Fredrik – I think it’s best to have on the bookmark type, so you automatically have it on the get and set operations.
+
+Johan – but then we are altering a bookmark set. I don’t think we have the authority to do so.
+
+Jelle – agree we should not change bookmark set
+
+Johan – if we add the timestamp to the getbookmark operation, should the timestamp be the time on the service when the bookmark was added, or the time when the bookmark was created on the device. 
+
+Jelle – I think it should be the time transmitted to the servers, as the device time could be incorrect. But before the player sends a bookmark it should always request a bookmark and determine which is most recent.
+
+Fredrik – if we don’t change the bookmark set how can we send back the different times for each bookmark. 
+
+Johan – I think we should skip these individual operations.
+
+Fredrik – so just keep the lastmark 
+
+Ole – if a user has two devices you then risk losing bookmarks one a device because you’re setting an entire bookmarkset in one operation. So you replace all books. If you had individual operations which set a single bookmark it doesn’t really matter about time. The biggest problem is if you delete bookmarks they may pop up again because they were present on another device. I think the manipulation of individual bookmarks will improve the synchronisation. 
+
+Fredrik – normally for us you want to set and delete individual bookmarks, but you want to get all of them when you start.
+
+Discussion to continue on the Issue Tracker
+
+
+== Next steps ==
+Dave - Please do visit the Issue Tracker on Github to continue discussion on these topics.
+
+[https://github.com/daisy/DAISY-Online-Refresh https://github.com/daisy/DAISY-Online-Refresh]
+
+We will continue to bring these requirements to the calls, but at this rate will take us another 10 weeks to just go through them without decisions. So we really need to do as much as possible online. 
+
+Dave - The leading of discussions for requirements are not limited to editors, so if anyone else would like to lead the discussion of a requirement please just let me know.
+
+== AOB ==
+Dave – as an item of housekeeping, I’d suggest we adopt the following approach: Discussion is progressed as far as possible on the issue tracker, but all decisions are made on the calls, which might be as simple as “requirement X has this proposed solution which had no opposition on the issue tracker”.
+
+
+== Next meeting ==
+Monday 15 September 11am UTC.
+
