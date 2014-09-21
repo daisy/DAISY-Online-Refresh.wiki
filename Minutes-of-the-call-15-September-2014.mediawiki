@@ -1,0 +1,212 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 15 September 2014 11am UTC
+
+Notes of the meeting
+
+== Introductions ==
+Dave Gunn (chair / scribe), Keith Creasy, Johan Abbors, Fredrik Schill, Dominic Labbé, Per Sennels, Geoff Gilmour-Taylor, Ole Holst Anderson, Jelle Martijn Kok.
+
+Regrets: Takuro Shiroki, Hiro Fujimori, Andrew Furlong.
+
+== Actions: ==
+'''Rolling - All''': please engage with the requirement issues on GitHub to suggest details to enhance the requirement and progress the ‘How’.
+
+'''All''': consider nominating yourself as an editor. Johan is unable to continue as an editor after 17 October, and we would like 1-3 new editors. Please contact Dave to discuss.
+
+
+== Progressing Specific Requirements ==
+The Fredrik and Johan (two of our Editors) have again selected a few requirements to discuss in detail to help develop, and ideally resolve the method of implementation.
+
+
+=== Requirement 14: Content cover images ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-14-content-cover-images https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-14-content-cover-images]
+
+What: We require the ability to send cover images for a given content item to a device.
+
+Use case: When a device builds a bookshelf it is able to receive relevant cover images.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/14 https://github.com/daisy/DAISY-Online-Refresh/issues/14]
+
+Fredrik – this requirement is to communicate the cover images of books, and the idea is to add this as metadata. The proposed solution is currently in the Pixima apps. The suggestion is to add metadata Cover and as content the URL. 
+
+Johan – this wouldn’t change the protocol because the meta tag is already supported.
+
+Fredrik – true, this would be a recommended method.
+
+Jelle – I think it’s a good idea to add some meta names into the system so libraries and reading systems can take into account.
+
+Fredrik – any objections?
+
+None recorded.
+
+Dave – if nobody has any objections or alternate proposals we’ll call this agreed.
+
+Decision: Requirement 14 to be adopted as proposed.
+
+
+=== Requirement 19: Zipped downloading of content resources ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-19-zipped-downloading-of-content-resources https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-19-zipped-downloading-of-content-resources]
+
+What: We require a reduction in the number of calls needed to obtain the content item media increasing overall efficiency and performance. This would require the ability for a Device to inform the Service on if it supports receiving zipped content.
+
+Use case: A device connects to the Service and informs the Service it can handle Zipped content. When attempting to access content, It receives a reduced number of URL's from which the content can be downloaded.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/19 https://github.com/daisy/DAISY-Online-Refresh/issues/19]
+
+Fredrik – at MTM we have identified that some audio books have many text resources and to play back on many clients it can be useful to have all the text resources at an early stage, which can mean many individual resources which need to be downloaded. It is good to keep the audio files separate, but for the text resources it might be nice to group them. 
+
+The proposal is to add two new attributes resources to the resource, packageURI and packageMimeType which indicates the type of package so the client knows how to unpack it. The example the client can download the first 3 resources in one call by following the package URI, then take the audio mpeg and image jpeg when needed later on. It is possible within a book to have several packages, but it might be normal to stick to one.
+
+Jelle – would it be easier to give every resource an identifier and make the package a resource by itself?
+
+Fredrik – doing it the way proposed makes it backwards compatible, so clients who don’t know to use it, or want to use it are not affected.
+
+Jelle – and would it be simpler to package all smil files by default? 
+
+Johan – I think it might be too limited to focus on certain files. I see some use cases where the whole book including mp3s might be zipped.
+
+Fredrik – this approach focuses on getting the resource and should be simpler for the player.
+
+Ole – this approach suggests you know what the payer will need, wouldn’t it be better for the call for a content resource to have a function to obtain a zip file containing several resources, as it’s the player which knows which files it needs at certain times.
+
+Fredrik – that could be an option, but the server would need to generate the zip file dynamically when the call is make, which could be negative for the server. We’re currently preparing the zip files in advance.
+
+Ole – we do the opposite (zip as required).
+
+Johan – Bert suggested on the issue tracker that we add a parameter to the get content resources operation, so that the reading system can determine if it wants zipped or unzipped resources. If we go for the proposed solution from Fredrik we don’t need to add this additional parameter.
+
+Ole – suggest we include the package size as well
+
+Fredrik – agreed it should include the size of the zip file.
+
+Johan – suggest including something in the reading system attributes if the reading system supports zipped content or not – to remove the extra bandwidth from URIs.
+
+Fredrik – out system here already includes a mimeType applicationZip in the reading system attributes, perhaps this would be suitable. If we limit ourselves to only allow zip files, in which case we may not need packageMimeType. It might be better to leave it be clear about what it coming.
+
+Keith - We if want to use it to distribute EPUB for example we would still need it.
+
+Johan – perhaps we should add an element to the reading system attributes like supports zipped content.
+
+Fredrik – or supports packaged content. I can add this suggestion to the proposal.
+
+Johan – when we came up with the original system we wanted the reading system to decide which mimetypes to support, and if the reading system chose not to list any supported mimetypes it indicated it supports everything. 
+
+Fredrik – agreed. I will update the issue tracker and perhaps we can come back to this next week.
+
+
+=== Requirement 32: Support for emergency messages ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-32-support-for-emergency-messages https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-32-support-for-emergency-messages]
+
+What: We require the ability to send emergency messages to users.
+
+Use case: A User listens to an Audio Book and is interrupted with an Emergency message such as a warning the service is about to be taken offline, which is then read to them.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/32 https://github.com/daisy/DAISY-Online-Refresh/issues/32]
+
+Johan – not sure who requested this feature, but it’s not supported in the Soap protocol to send push notifications to a client, but we could force a push behaviour with the Soap protocol we could create a new fault of ImportantAnnouncement and when a client receives this fault is should check for a new announcement. It’s a simple solution, but an ugly one also.
+
+Jelle – I think when an MP3 is being played back there are no Soap transmissions during that time, so perhaps we should say the player should poll the system every 10 minutes to get new announcements. If an MP3 file has a duration of 30 minutes, during that time the player is unlikely to contact the service, so no way to send any fault messages. Because of firewalls etc I really don’t think we can push messages to players, so it needs to be pulled. It could be a service attribute which defines the frequency of message checking.
+
+Johan – I think that’s a good proposal.
+
+Fredrik – from a server perspective I’m not sure regularly polling for messages is a good idea. Messages would be rare, so I’m not sure if the advantage beats the disadvantage.
+
+Jelle – I agree, but it could be something the server could specify as an option, so those that want to can define the time intervals at which they check for messages, and those services which don’t want to can disable checking.
+
+Fredrik – sounds like a good idea.
+
+Johan – my biggest question is do we need this? 
+
+Dave – I think this came from a couple of places, Vision Australia and Shinano Kenshi neither of which are on the call this week.
+
+Ole – is this disaster preparedness or service announcements?
+
+Dominic – emergency broadcasts is a live topic for discussion in Japan for many years.
+
+Dave – whereas I believe the Vision Australia requirement was more around service maintenance and announcement of down time.
+
+Johan – if you know in advance this should be possible now, the protocol recommends reading systems check for announcements immediately after initialising a new session. But for emergency messages this doesn’t work. 
+
+Ole – it depends on the severity of the message.
+
+Keith – the problem here is that we haven’t designed a broadcast service at all. Putting a feature in this might be risky, e.g. in the US you might only have 15 minutes warning for a tornado, and if you’re counting on your reading system to notify you then it probably isn’t going to work. There’s a lot of other ways to get emergency broadcast information.
+
+Johan – I’d like more information about the types of emergency messages, and we can decide how we could support them or not.
+
+Jelle – there may be a better way for the players to connect to an emergency broadcast system which is outside the Daisy online protocol. A separate messaging system like Amazon messenger might be a better solution.
+
+Dave – so we can explore this in more detail once we have further information about the requirement. So we can move this back to the issue tracker for now, but with the understanding that could be very complicated if an emergency broadcast system is required, and there may be better alternative methods for us to recommend.
+
+
+=== Requirement 33: Support for Service-level agreement (SLA) ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-33-support-for-service-level-agreement-sla https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-33-support-for-service-level-agreement-sla]
+
+What: We require the ability to block access to a users bookshelf instead presenting the Terms Of Service for agreement, and if agreed, allow access to the bookshelf.
+
+Use case: A User (who has not agreed to ToS) logs on to a device and is presented the Terms of Service to read and agree to, and once done is able to access their bookshelf.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/33 https://github.com/daisy/DAISY-Online-Refresh/issues/33]
+
+Johan – my proposed solution is to add 2 new operations GetServiceLevelAgreement AcceptServiceLevelAgreement. Neither take parameters, but the first return a label containing both text and audio depending on the reading system. The second option is to access the agreement. I’ve also added a new fault type which the service may return after a session is created but before operations are invoked. As a new service user, I get a device, configure it with my username and password, the first time I logon a session is created and when I try to get a contentlist I will instead be notified with a service level agreement, not accepted fault the reading system should get the service level agreement and render it to me, presenting the option to accept or not. If I don’t accept it I will not be able to access any content.
+
+Jelle – is the same thing possible with announcements? Get service announcement and service announcement read could cover this in part.
+
+Johan – announcement could cover this. 
+
+Fredrik – I think there is a difference between marking an announcement as read and accepting a service agreement.
+
+Johan – we could use types of announcement, like SLA, and the reading system must act differently on this type of announcement.
+
+Jelle – there is a risk that some reading systems could automatically accept the agreement because it simplifies the process. Also the user may not listen to the whole agreement and simply presses ok. We shouldn’t build a complex process for something that might be bypassed by a player or user.
+
+Johan – so new operations might be the best way to do it.
+
+Jelle – if this is a service requirement then it will require the new protocol so there is no need for backwards compatibility in this operation.
+
+Fredrik – I think the suggested solution is quite nice, also with a fault option that any other operation can return a fault if the service level agreement hasn’t been accepted. 
+
+Dave – can we just clarify what this is attempting to do. I think this is a legal agreement which want a user to actively confirm, so not necessarily something that a reading system will automatically process. 
+
+Keith – I think the naming is wrong, this is terms of service agreement rather than SLA.
+
+Dave – so there will always be a presentation of information to a user and an active response from a user to enable authorisation before it can proceed. So we can explore renaming.
+
+Fredrik – I think everything except the name is good.
+
+Name suggestions:
+
+terms of service agreement
+
+accept service acceptance
+
+get terms of service agreement
+
+
+Dave – any objections to this approach.
+
+None recorded.
+
+Decision: implement requirement 33 as proposed, with renamed as terms of service agreement.
+
+
+== Next steps ==
+This is the same as previous weeks, we really do need people to jump on the issue tracker. Thanks very much to those who have participated in the last week.
+
+[https://github.com/daisy/DAISY-Online-Refresh https://github.com/daisy/DAISY-Online-Refresh]
+
+We will continue to bring these requirements to the calls, but much easier if initial discussion can be progressed on the issue tracker first.
+
+== AOB ==
+=== Editor nominations. ===
+At the moment we have three editors: Johan, Fredrik and Claudio. Johan has informed us that he is moving on to another post which means he will be unable to continue as an editor, so we have space for 1-3 new editors coming on board. 
+
+Please contact Dave if you are interested in helping in this capacity.
+
+Johan will continue with us until 17 October.
+
+
+== Next meeting ==
+Monday 22 September 11am UTC.
+
+
