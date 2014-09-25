@@ -1,0 +1,297 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 22 September 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (chair / scribe), Johan Abbors, Claudio Montalban, Fredrik Schill, Dominic Labbé, Per Sennels, Geoff Gilmour-Taylor, Jelle Martijn Kok, Hiro Fujimori, Andrew Furlong.
+
+Regrets:
+
+
+== Actions from previous meeting: ==
+'''Ongoing - All:''' please engage with the requirement issues on GitHub to suggest details to enhance the requirement.
+
+'''All:''' please consider nominating yourself (or a colleague) as an editor. Johan is unable to continue as an editor after 17 October, so we would like 1-3 new editors. Please contact Dave to discuss.
+
+
+== Progressing Specific Requirements ==
+The Fredrik, Johan and Claudio have selected the following requirements to discuss in detail to help develop and ideally resolve the method of implementation.
+
+=== Revisiting Requirement 19: Zipped downloading of content resources ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-19-zipped-downloading-of-content-resources https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-19-zipped-downloading-of-content-resources]
+
+What: We require a reduction in the number of calls needed to obtain the content item media increasing overall efficiency and performance. This would require the ability for a Device to inform the Service on if it supports receiving zipped content.
+
+Use case: A device connects to the Service and informs the Service it can handle Zipped content. When attempting to access content, It receives a reduced number of URL's from which the content can be downloaded.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/19 https://github.com/daisy/DAISY-Online-Refresh/issues/19]
+
+Fredrik – requirement 19 is also related to 9 and 13 so I suggest we look at those first.
+
+Requirement 9: Separate resource URLs for downloading and streaming: [https://github.com/daisy/DAISY-Online-Refresh/issues/9 https://github.com/daisy/DAISY-Online-Refresh/issues/9]
+
+Fredrik – 9 is about being able to distinguish and possibly retrieve different resources depending on the client streaming or downloading the content. While there may not be any difference in http between downloading and streaming the behaviour of the player can be different so it can be useful for the server to know.
+
+Requirement 13: Identify download/stream requests for content resources: https://github.com/daisy/DAISY-Online-Refresh/issues/13
+
+Fredrik – 13 is the server side duplicate of 9, identifying when a resource has been requested as streamed or download.
+
+Fredrik – so if we visit 19 you can see I have extended it following our discussion last week, I have added a new parameter to the getContentResources call methodHint which can take the values download or stream. This is a hint to the service about how the reading system is planning to use the resources, allowing the service to optimise the resources when possible. I have also amended the resource type following discussion last week to include packageSize alongside packageURI and packageMimeType. I have added a new property to the config response in reading system attributes with the name supportsResourcePackages with a Boolean value to allow a handshaking between the client and server to indicate if it can handle packaged information. I think it would be good if we include application/zip in the contentFormat. The last thing I realised we did not talk about last week and something we have in Sweden, some resources we only have as zipped packaged, in our case personalised (customised content) newspapers. In those cases the server would only respond with a zip file shown in example 3, this would be done with a single resource shown as mimeType application/zip. 
+
+Jelle – the methods hint could be a problem when a user decides to stream a book and half way through decides to download the book. So it might be a problem with getting the method on front if the user doesn’t know what they want to do. Also, for a big zip file, if support is indicated by the player the server can provide the zip by default, but for our player we can handle zip files but would prefer separate files – simply because they’re faster than one big zip file.
+
+Johan – we could add a third method to cover both streaming and downloading, which would get around this. 
+
+Fredrik – or we could have an empty string which would indicate both.
+
+Johan – agreed that’s better. Also on 9 and 13, to clarify 9 is for reading systems to get the content they want, and 13 is from the service providers side to detect which resources have been downloaded.
+
+Fredrik – perhaps we can combine them.
+
+Claudio – they are two different requirements which could be combined, but were separated so that one can exist without the other, so 13 can exist without 9, but not the other way around.
+
+Johan – I think 19 looks good now. 
+
+Fredrik – perhaps if there is a system that cannot accept zips send they should set those parameters to false, then they will not receive them. 
+
+Jelle – if a server cannot support anything other than zip files then that is no problem, however if the server sees that the player can support zips we might want to prevent the server delivering zips by default. If the server has the separate files it shouldn’t hide them from the reading system.
+
+Claudio – I think the zip would only be served if the reading system calls for a download as opposed to a stream. If the reading system supports zipped content and the hint is set to stream, and non-zipped content is available it will stream, however if the player requests a download it would be served zipped content if available. 
+
+Johan – as Jelle said, a reading system might partially download resources when needed.
+
+Fredrik – if the method has been set to streaming we can use the package for all text content to deliver that efficiently, then the remaining individual audio resources will be streamed individually. It’s only if the reading system specifies download from the beginning that a complete zip file could be delivered. Package zip were intended for streaming. 
+
+Johan – some systems may only support downloading, and look up the first navigation file, download that and see what else they need. 
+
+Claudio – isn’t an action which only download the text files and consumes the audio files as needed a stream and not a download?
+
+Johan – it might be a streaming behaviour. We would need to clarify this in the specification – if you have to download resources you need to download each individually.
+
+Fredrik – I don’t think we are talking about changing the proposal, more clarifying the documentation around it. Should we keep this together?
+
+Jelle – If we go ahead with the method URI as a result the service might respond with different resources, it might be that some players might perform 2 get resources requests, 1 with downloading and 1 without so the player can decide what they prefer.
+
+Fredrik – I think the opposite might work, hopefully the client knows how they want to play back the book, and they can call with the hint that is appropriate. If there is a change of mind it is always possible to call get content resources again later. The response to resources has to be compatible with each other, it cannot be that different calls to get content resources will result in incompatible resources being downloaded, that has to be something for the service to ensure, so it cannot be fully different resources, just different ways of getting the same resource.
+
+Jelle – our player for example, we connect to a Daisy online service, request get content resources and at that time we are going to stream it. A user at any time can press the download button and at that time the book will be downloaded. So the player always connects with streaming method, but can switch to downloading during streaming, so it might give the service false intention – it thinks it is streaming when it switches to downloading at a later stage.
+
+Johan – in that case you already have the resources for the book, so the resources could be downloaded individually as they are today.
+
+Fredrik – yes, you don’t have to change anything.
+
+Jelle – I fully agree, but concerned that library data may not be accurate because our players will always start with streaming.
+
+Fredrik – if we want statistics to be available, you could call get content resources once again, first with streaming then again with download – to show what you are doing.
+
+Jelle – that might be required.
+
+Johan – so the get content resources requests can’t be relied upon to determine downloads.
+
+Fredrik – this is why I propose “hint” to make it as weak as possible.
+
+Dave – what I don’t hear is anyone opposing this proposal, it is more clarification of the surrounding documentation and guidance, and ways to record metadata on service use. Are we able to sign off 19, and then progress the discussion on metrics?
+
+If I suggest that 19 is accepted as proposed, with a note to revisit because it may not accurately record the number of downloads/streamed titles. Any objections?
+
+Johan – I think 19 is good now, but we should consider 9 and 13.
+
+Fredrik – definitely, we need to progress them separately, and when we do we will either realise that they are covered by this or need to be handled differently.
+
+Dave – that sounds like a good plan. So we’re not doing anything with 9 or 13 right now other than updating the issue following the decision we make on 19. So if there are no objections, we will accept 19 as proposed and move on.
+
+No objections recorded.
+
+Decision: accept 19 as proposed.
+
+Requirements 1-3 will be discussed together, notes below.
+
+=== Requirement 1: Setup of user credentials ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_1_Setup_of_user_credentials https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_1_Setup_of_user_credentials]
+
+What: Currently there is no method to support the automatic configuration of device user credentials. We require the ability for a device, based on the device unique ID, to obtain the user ID and password
+
+Use case: A device containing a known unique identifier (e.g. serial number) attempts to connect to DAISY Online for the first time and receives configuration information including user name and password. (In this case the device has been pre configured with the DAISY Online URL)
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/1 https://github.com/daisy/DAISY-Online-Refresh/issues/1]
+
+=== Requirement 2: Setup of service URLs ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-2-setup-of-service-urls https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-2-setup-of-service-urls]
+
+What: Currently there is no method to support configuring the DAISY Online URL for a device. We require the ability for a unique device ID to be used to return the service URL to the device.
+
+Use case: User turns on the device for the first time but contains no service URL, the device connects to a "discovery service" which returns the Service URLs that that device is permitted to connect to.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/2 https://github.com/daisy/DAISY-Online-Refresh/issues/2]
+
+=== Requirement 3: Discovery of nearby services ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-3-discovery-of-nearby-services https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-3-discovery-of-nearby-services]
+
+What: Currently there is no method for a device to discover services available to a client in that area. We require the ability to connect to a service that returns valid service URLs for that geographical area and organizational details.
+
+Use case: User connects to the discovery service and is returned a list of available services available for that device based on the devices location.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/3 https://github.com/daisy/DAISY-Online-Refresh/issues/3]
+
+
+Notes provided by Vision Australia and discussed on the call by Claudio:
+
+==== Background ====
+Machines are pre-configured to log on to VA auto update server using the player’s serial number as ID and a pre-defined password.
+
+The server contains a list of machine SNs which are assigned to a client by a similar process to loaning a book.
+
+Only once the machine is “loaned” to a client these credentials return an XML fragment with the configuration data for the client, after the fragment is returned, the SN is added to a completed list and the player logging on to the auto update service will not get the credentials re issued until that SN is once more activated on the server side.
+
+
+==== Issues with the approach ====
+The above is only a work around and perhaps not the most efficient way to go by auto configuring a device.
+
+For example, it requires the running of two services that perform very similar functions, while this may be desirable for some organizations that wish to isolate their auto configuration activities from day to day running of the service, we argue for many it may equally make sense to run it all as part of the same DODP service.
+
+There are also several pre requisites that make this less than ideal, IE the service URL must be pre-configured on the device, which would require intervention at the workshop or depend on localization of Reading Systems in direct cooperation with service providers. Furthermore it has issues addressing the auto configuration of a device to multiple non allied service providers
+
+A word on security, we have considered the issue that a potential hacker could gain access to the service by forcing a combination of numbers in the range of a player’s serial number if they knew the generic password.
+
+While this is possible under the proposed approach the SN and password combinations are only valid for the short period of time between the Reading system being added to the list and it being auto configured to the client’s credentials. Given this is a very short window of time; we consider the likelihood of such an attack unlikely given the value of the data obtained.
+
+
+==== Proposed approach ====
+# Discovery service
+
+In its default unconfigured state a device doesn’t necessarily know which DODP service it should initially communicate to. While some devices (IE a smartphone APP or advanced player with an alphanumeric keypad) could theoretically allow the user to enter this information manually, the method can be hard for a less technically capable user to utilize.
+
+Furthermore, the majority of simple dedicated devices or simplified apps have no alphanumeric input capabilities, which means the URL needs to be entered either in conjunction with a PC or using a pre-configured SD card.
+
+All of the above generally lead to RS often being tied to one service and being manually configured at the workshop by service providers, or RSs being hardcoded to the one service provider to begin with.
+
+To address that issue, we propose the creation of a central discovery server that acts as a list of DODP services and their URLs.
+
+This server could identify the geolocation of the user to present the most relevant results to the user’s location, as a baseline IP range could be used as the method to establish that location.
+
+Given the service is not returning sensitive data, but only publically available information (Server URLs) a secure login would not be required for this operation, though the use a SN and a 3 letter manufacturer code could be useful in gathering statistical information.
+
+We propose the user is presented with a list of available service using Dynamic Menus, and the service URL is added to the RS when the user selects, this would support the addition of multiple service URLs where relevant.
+
+We propose as best practice a device without any server URLs would automatically go to the discovery service upon power up, while a device containing a Service URL would only perform said action upon request by the user.
+
+Due to the nature of this service, we propose the Daisy Consortium would be an ideal host.
+
+Error handling:
+
+# Server unavailable
+# User IP different from desired geolocation (IE using a VPN tunnel or user expat)
+# Device not online after power up
+
+# User Credentials configuration
+
+Given the logon function is enriched as per issue 16, the player normally passes on Manufacturer, version type and SN during this operation.
+
+When a player logs on with user credentials blank, the service will look up the SN in the database and return a special XML fragment containing the user credentials for auto configuration.
+
+In order for this to be possible, the service provider will need to link the device to the users account at the service.
+
+This could be accomplished by a) having the organization add the SN of the RS to the user prior to providing the RS b) The user contacting the organization and providing the SN of the RS to be added c) The user entering the SN of the RS on the webpage for the service.
+
+Once consumed the SN is no longer available to log in to the server unless re activated by the administrator.
+
+Error handling:
+
+# SN not found in the database
+# Service not compatible with autoconfigure
+# Unrecognized device type
+# Service not available
+# Device not online
+
+Claudio – this is the method we have active in Vision Australia and are proposing as part of the standard. 
+
+Johan – I think we should create a new method that the reading system could use to acquire a username and password for a service. I think it may be technically very challenging to implement the behaviour that a reading system connects with a blank username and password and receives completely different xml fragment than it is expecting. Especially tricky and hard to maintain if this is generated by code generators.
+
+Jelle – I know this was discussed in the first round, and can only be done if the Daisy consortium agrees to maintain the central database of services, maybe also devices. It needs to be a separate party that keeps track of manufacturers and all libraries. Imagine that a player calls get services to the central Daisy server, it might get 3 responses indicating it can login to those services. The central service could keep and assign logins.
+
+Fredrik – I don’t think it is a good idea to keep credentials centrally, I don’t think services would want to keep they credentials there. I like the proposed solution of a discovery service, but think it best to locally maintain the login credentials. I also agree with Johan and think it’s better to have a distinct method to retrieve this information, it will make it very complicated otherwise. Perhaps the logon method could return a new fault indicating it is possible to download the configuration.
+
+Johan – a reading system knows if it has credentials stored for a specific service it can try to logon, if it doesn’t have any and contacts the discovery service and gets details for e.g. Vision Australia. In the internal database it can see it doesn’t have passwords for this service, then it can invoke the new method for that service and retrieve the username and password.
+
+Claudio – If that would be easier for reading system side, it would work for a method other than logon to be called to retrieve the xml fragment.
+
+Jelle – I think that removes any security, if you have any serial number from any device then you can simply logon to any server.
+
+Claudio – essentially the only serial number that will work is a serial number in the database at that time waiting to be configured with a user ID and password. This is only a small window in time when a serial number works in this method. 
+
+Jelle – ok so you prepare the serial number for the device, you ship the device, and the first time the device is switched on it will request the username and password, and at that time you remove the serial number from the database.
+
+Claudio – actually the device can have the serial number for a very long time, but it only becomes something to generate the username and password from the moment we loan it to a client. Only when it has been added to the user account and before it has been turned on could that serial number be used as a method to retrieve a username and password.
+
+Johan – it’s a huge security risk to have an open window for a device to obtain a username and password, but I don’t see any other possible solution. If this is something that can help other services to reach out to its users we should do it, but mention with big warnings that this might present a security risk.
+
+Claudio – the only other way is to pass on encrypted information, but that only gets you so far.
+
+Johan – and then we would need to negotiate public private keys, and I think that’s out of scope.
+
+Fredrik – I think I’m ok with this presented solution, as long as everyone is aware of the risks.
+
+Johan – we have to consider these two systems as separate. We don’t know if the Daisy consortium will go for the Discovery service, but the protocol should by itself support auto-configuration, so reading system manufacturers can provide a single firmware that can be used to establish the connection with URL and serial number and retrieve the username and password.
+
+Fredrik – I have an idea for the discovery service, it can be a standard question in the protocol, then any service can mirror the discovery service, so we are not dependant on the central service being up and running. In Sweden we can host one providing access to the Swedish sites, or provide access to the global one. 
+
+Dave – Claudio has gone through a lot of information here, and the Editors and myself have had a slight advantage that we’ve seen some notes that Claudio sent us earlier. I propose to circulate the notes in the minutes, we update the issue tracker based on the discussion so far, then we revisit the topic once people have had time to digest it before we progress any decisions.
+
+Andrew – Dave are happy to take this to George and Varju?
+
+Dave – I’m happy to submit something. If we’re talking about a simple discovery service which might perform a simple GeoIP lookup and return appropriate services for that region it feels like a discrete service which wouldn’t change on a regular basis. If we can pin down our requirements it gives us the best chance, and I’m happy to liaise with George and Varju.
+
+Jelle – we could simply store the service provider details with IP range, and let the reading system providers call that and resolve the decision for IP address. That way the Daisy Consortium only need to host a list, not an active service.
+
+Johan – the list might change.
+
+Jelle – the device manufacturers might download the list on a daily basis and host it locally for our players to interact with it. This removes any labour intensive requirements from the Daisy Consortium. It could simply be an Excel spreadsheet with services, IP address and permitted countries.
+
+Dave – I think this suggestion is very interesting, and certainly when comparing hosting a file with establishing a service, we have a much better chance of achieve this. Lets record that as one of the options and revisit this.
+
+
+=== Requirement 37: Uninformative responses ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-37-uninformative-responses https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-37-uninformative-responses]
+
+What: We require that protocol operations (logOn, logOff, issueContent, returnContent, markAnnouncementsAsRead) never respond with FALSE, instead respond with a SOAP fault containing the reason.
+
+Use case: issueContent operation returns FALSE and the user may never know why the content can't be issued.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/37 https://github.com/daisy/DAISY-Online-Refresh/issues/37]
+
+Johan – we have a few operations which have Boolean values and if any of these return False the user might not understand why. What I have tried to do is list which operations can return False and if so what it can mean. LogOn can return false when the username or password is incorrect, logOff can return false, issueContent when content has not been issued, markAnnouncementAsRead is false when it has already been marked as read. The proposal is to create a new fault operationFailed which should be returned when an operation would normally return a False value.
+
+Fredrik – actually we have already changed the logOn in req 16. 
+
+Johan – this would be a backup if we don’t go for that later on. This should be fairly simple, never let the service return a False value, instead return a fault with a detailed explanation.
+
+Dave – any other comments, questions, objections?
+
+Claudio – I agree this is a good idea, and very much needed to inform the user what is happening when something has failed.
+
+Fredrik – I think this is good.
+
+Dave – any objections?
+
+No objections recorded.
+
+Decision: requirement 37 accepted as proposed.
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+=== Process for resolved issues ===
+Dave – this is just a housekeeping thing to clarify what happens when we accept requirements as we have today. My proposal is that the information from resolved issues would populate the Requirement with a link to the Issue so the decision process can be traced. The issue can then be closed so it will no longer be visible by default in the active Issue list, but can still be referenced when required.
+
+Some issues and requirements may not be resolved, and we may decide that they are for review in a subsequent update to the protocol. In which case the item would be moved to the 2.0 bucket, again with a link back to the closed issue so the decision path is preserved.
+
+
+== Next meeting ==
+Monday 29 September 11am UTC.
+
+
