@@ -1,0 +1,306 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 29 September 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (chair / scribe), Johan Abbors, Claudio Montalban, Fredrik Schill, Dominic Labbé, Jelle Martijn Kok, Sean Brougham.
+
+Regrets: Andrew Furlong.
+
+Note: Takuro Shiroki and Hiro Fujimori were prevented from joining by the conference facility. This issue is being investigated.
+
+Please contact Dave if you have problems connecting to a call.
+
+== Actions from previous meeting: ==
+'''Ongoing - All:''' please engage with the requirement issues on GitHub to suggest details to enhance the requirement.
+
+All: consider nominating yourself as an editor.
+
+No nominations received, so this topic will be progressed offline.
+
+== Progressing Specific Requirements ==
+Dave – this week all the requirements have been discussed previously, so hopefully we will be able to sign some of these off. 
+
+Because of the overlapping nature of the proposed solution requirements 1, 2 and 3 are discussed together.
+
+=== Requirement 1: Setup of user credentials ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_1_Setup_of_user_credentials https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_1_Setup_of_user_credentials]
+
+What: Currently there is no method to support the automatic configuration of device user credentials. We require the ability for a device, based on the device unique ID, to obtain the user ID and password
+
+Use case: A device containing a known unique identifier (e.g. serial number) attempts to connect to DAISY Online for the first time and receives configuration information including user name and password. (In this case the device has been pre configured with the DAISY Online URL)
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/1 https://github.com/daisy/DAISY-Online-Refresh/issues/1]
+
+=== Requirement 2: Setup of service URLs ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-2-setup-of-service-urls https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-2-setup-of-service-urls]
+
+What: Currently there is no method to support configuring the DAISY Online URL for a device. We require the ability for a unique device ID to be used to return the service URL to the device.
+
+Use case: User turns on the device for the first time but contains no service URL, the device connects to a "discovery service" which returns the Service URLs that that device is permitted to connect to.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/2 https://github.com/daisy/DAISY-Online-Refresh/issues/2]
+
+=== Requirement 3: Discovery of nearby services ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-3-discovery-of-nearby-services https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-3-discovery-of-nearby-services]
+
+What: Currently there is no method for a device to discover services available to a client in that area. We require the ability to connect to a service that returns valid service URLs for that geographical area and organizational details.
+
+Use case: User connects to the discovery service and is returned a list of available services available for that device based on the devices location.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/3 https://github.com/daisy/DAISY-Online-Refresh/issues/3]
+
+
+Claudio – requirements 1, 2 and 3 were discussed last week with some good feedback which has been taken on board. The Discovery service is no longer proposed as a server or part of the protocol, instead a file will be an xml or plain text file hosted by the DAISY Consortium website. Essentially a simple solution which will enable us to pass on service URLs to the machines. We need to resolve parameters for country of service, whether we list all countries/services for people to select, or present them sorted based on location of the player. We would like to hear from reading system manufacturers to see if this would work for them.
+
+Claudio – The other two requirements related to the auto-configuration service, as discussed last week it’s probably better to introduce a new method that calls for the configuration file when a reading system does not have credentials for that service. The behaviour would call a new method e.g. getServiceConfiguration passing on the parameters similar to the reading system attributes, which includes device manufacturer, serial number, firmware etc. We will keep a database of serial numbers for devices, and when a device call getServiceConfiguration the database is cross checked, and if the serial number is authorised in the service it passes on the credential for the user that device is linked to. Once that configuration file is passed the serial number is deactivated from the database, limiting the window of time for the configuration file is when the device is tied to a user for the first time, and the period of time before the device is activated online for the first time. It’s not perfectly secure, but limits risks.
+
+Dave – let’s tackle these in reverse order. The proposal for Requirement 3 is that a single file hosted on the DAISY Consortium website holds service discovery information which each of the reading system developers would pull down and host locally. When a device is first activated, or “find services” is selected through a menu setting it dials home to the developer, and the developer presents the list of services available based on IP address.
+
+Fredrik – how would people be added to the list?
+
+Claudio – my suggestion is, since the file is hosted by DAISY, members would be able to submit their details, and subject to checking the service would be added to the list.
+
+Jelle – I think this gets us close, but IP address or latitude / longitude might give the wrong results. Also if a user is abroad but wants to continue reading the location might prevent reading. But I do think it’s a good idea to centralise the URLs.
+
+Claudio – yes, geolocation is not flawless, so what we’ve proposed is the presentation of your countries services first, but all other services are also available to you. That way the reading system might choose to either present only your countries services in a list on a page, and allow you to move onto another page for other services, or apply a sort the complete list to present your country first, then all other services. I don’t imagine the list would be huge so the list should be quite navigable. For the majority of people geolocation is going to be the best way of sorting the service they’re linked to.
+
+Fredrik – in addition to country details, why not also list the main language for the service. That way a reading system could present all English services.
+
+Claudio – good idea. It could also be handy for expats e.g. someone from Sweden living in Australia wanting content in their native language, so it would make a lot of sense.
+
+Jelle – I think it’s really nice to add extra fields, like latitude / longitude, IP address range, countries, regions within countries (e.g. US State based services), but at least language.
+
+Dominic – I think it’s fine with us, I’m just a bit reluctant about trying to predict based on an IP address or language on machine. There are people in Canada who have a French machine but listen to English books, that’s pretty common and I could say the same for Switzerland. I think the reading devices would expose people to all the choices. We’ll try based on the language of the machine to put the same language, so a German machine would see German libraries first, but we would need to give access to everything because we’ve seen all combinations of language settings and content out there. 
+
+Dave – there might also be restrictions services would want to place to limit their region.
+
+Dominic – many services would be limited by copyright restrictions, so would not allow user wherever they are to access their services. For CNIB you need to be a resident of Canada or Canadian citizen abroad. 
+
+Claudio – keep in mind this only gives you a service URL, in order to consume any content you still need to become a member of the library. Vision Australia can offer services to Australian citizens overseas, but they won’t be able to access anything unless they’re registered in our library.
+
+Dave – so the file on the website to contain information about connection limitations
+
+Jelle – I don’t think the discovery process should filter. The libraries should do that with logins. 
+
+Dominic – I agree, otherwise we will always find cases where it wouldn’t work when it should. Lets expose everything, but try and put emphasis on the most probable libraries by putting them at the beginning. 
+
+Dave – Shinano Kenshi aren’t on the call, however I had a message from Andrew indicating that it was something previously discussed with them, so unlikely to present a major issue. For the people on this call are we happy to accept requirement 3 as proposed, subject to resolving the details stored for the library services. I guess the presentation of that data will be down to individual reading systems to render. 
+
+Claudio – we should present some documentation around it so the reading system manufacturers know how to present it, but largely it will be left up to them.
+
+Dave – any objections for us accepting this proposal for 2 and 3?
+
+No objections recorded.
+
+Decision: Requirements 2 and 3 accepted as proposed.
+
+Dave – so we’re on to requirement 1
+
+Fredrik – suggestion for getUserCredentials why not have as a parameter the reading system attributes, since that contains the serial number. 
+
+Claudio – that is what I had in mind.
+
+Johan – the Github content may not be the latest. 
+
+Dave – does everyone feel they understand this proposal clearly enough to accept it?
+
+Several people – yes
+
+Claudio – I’d like to hear from Dominic.
+
+Dominic – It’s fine with me.
+
+Fredrik – this may be more tricky when it comes to apps, I’m not sure if the serial number is equally well defined, so this may be for hardware players.
+
+Jelle – I think we are talking about hardware players, since app or pc users can receive credentials through email, so this is more for users who are not connected to the internet like other users.
+
+Dave – any objections to accepting requirement 1 as proposed?
+
+No objections recorede.
+
+Decision: Requirement 1 accepted as proposed.
+
+
+Requirements 18 and 39 were discussed together.
+
+=== Requirement 18: Less computation intensive bookmark synchronisation ===
+=== [https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-18-less-computation-intensive-bookmark-synchronisation https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-18-less-computation-intensive-bookmark-synchronisation] ===
+What: We require the ability to keep bookmarks up to date in a way the is less comms intensive than V1.0
+
+Use case: The user logs on to the device and in less comms that is used currently, the current bookmark is returned to enable the device to set the current reading position while other bookmark information is loaded in the background.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/18 https://github.com/daisy/DAISY-Online-Refresh/issues/18]
+
+=== Requirement 39: Synchronised bookmarks ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-39-synchronised-bookmarks https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-39-synchronised-bookmarks]
+
+What: We require a way to synchronise bookmarks.
+
+When reading on multiple devices, online and offline, there needs to be a way to eliminate bookmark conflicts.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/39 https://github.com/daisy/DAISY-Online-Refresh/issues/39]
+
+
+Johan – following the last discussion of these requirements, I had proposed a solution where we added two new operations, one to set the lastmark and one to retrieve the lastmark. During the meeting it turned out that maybe we didn’t need the getlastmark operation, and could instead incorporate the lastmark position with the getcontentlist operation request. The proposed solution now is that we add a new operation to set lastmark positions with 2 parameters, content ID and lastmark to store. Along with the contentlist we return the lastmark position for books that have a lastmark. So the content model for a content ID will change to include a label and optional lastmark. Any objections?
+
+No objections recorded.
+
+Fredrik – so basically we keep the getlastmark operation but also add it to getcontentlist?
+
+Johan – no the getlastmark operation is deleted. Lastmark is sent with getcontentlist, and we introduce the new operation to store lastmark positions.
+
+Fredrik – this also means the reading system need to call getcontentlist before being able to playback. I’m not sure all clients do that, which would be required if we only keep this information in getcontentlist. 
+
+Johan – that’s a good thought, perhaps we should keep getlastmark for reading systems that may not want to retrieve the full content list.
+
+Fredrik – I think we can do that, but we can give recommendations that the preferred way to retrieve is by getcontentlist so we don’t get one individual call for each item.
+
+Johan – I will include this in the proposal.
+
+Decision: requirement 18 accepted with amendments.
+
+Johan – requirement 39 is synchronised bookmarks, this proposal is that we introduce new operations. From the last requirement we have setlastmark, but we also need removelastmark. Feedback from the last discussion suggested reading systems might want to store bookmarks or hilites individually, so we need separate functions to store and remove bookmarks and hilites. Additionally we need one operation to retrieve all bookmarks in a single call, function getbookmarks will return bookmarkobject which is also new and in addition to the bookmark set which is currently returned when you call getbookmarks it will also contain the last modified date which is optional allowing the reading system to determine if the bookmark is newer or older than the one already stored. In summary the proposal is to remove current operations to set and retrieve bookmarks, and introduce a total of 7 new operations.
+
+Fredrik – if we want to remove a certain bookmark how is it identified?
+
+Johan – along with the removebookmark operation you always have to send the content identifier, as well as the bookmark you want to remove. A single bookmark should contain the smil file which it points to and the offset in text or audio. So when you set a bookmark you send a smil file and offset, and when you want to remove a bookmark you specify the smil file and offset as well.
+
+Dave – any objections to this being accepted as proposed?
+
+No objections recorded.
+
+Decision: requirement 39 accepted as proposed.
+
+
+=== Requirement 32: Support for emergency messages ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-32-support-for-emergency-messages https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-32-support-for-emergency-messages]
+
+What: We require the ability to send emergency messages to users.
+
+Use case: A User listens to an Audio Book and is interrupted with an Emergency message such as a warning the service is about to be taken offline, which is then read to them.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/32 https://github.com/daisy/DAISY-Online-Refresh/issues/32]
+
+Johan – the proposed solution was to introduce a new Soap fault, when returned by any operation the reading system should check for announcements. We had lots of feedback about reading systems polling for announcements regularly, and defining polling intervals. The main question is what do we need here, and what type of emergency messages are useful to send? If these are time critical announcements this protocol may not be the best method of delivery. With the existing announcement system service providers should be able to send information regarding the service to the users.
+
+Dave – Vision Australia were one of the original proposers of this. Claudio can you share any more about your original thoughts.
+
+Claudio – We never intended this to be emergency announcements on disasters etc. we understand DODP not being push makes this difficult, and because devices are not always online it is not really appropriate for dealing with emergency messages. It might be handy to do this, I don’t think this is the right device for the majority of users. What we wanted was a way for libraries to communicate with their users, for example alerts that the service is about to go down for emergency maintenance. Currently there are 3 levels of alerts, but it doesn’t instruct what those levels mean. What we are proposing is clarification of the documentation to explain what the 3 levels mean and how the reading system should react to the different levels of message. Level 1 could interrupt playback, level 2 might wait until the next chapter or next file, and level 3 would only play when the system is idle. The last part is to inform the reading system how often is should check for messages. It would be useful for the library to decide how often reading systems should poll for messages. Sometimes reading systems set that number for many hours, so it will not be useful for maintenance. So it would be useful to pass the frequency of polling in getserviceattributes so that the reading system polls that often to display the message.
+
+Johan – this certainly changes the current proposal. We only need to add a new service attribute, and clearly state how reading systems should react to the levels of message. 
+
+Dave – so emergency message may not be an appropriate title for this requirement. But I think the concept of emergency messaging is something we might want to deliver in a later update, particularly if we have the ability to push messages. So I suggest we put this into the 2.0 bucket. 
+
+Fredrik – perhaps we should make a new requirement. 
+
+Claudio – it maybe useful to capture the existing requirement as something for the next version, and create a new requirement for this.
+
+Johan – updated title could be “Clarification of announcement priorities”
+
+Fredrik – perhaps we should have polling in the new title.
+
+Dave – we’re in an interesting place where we’re potentially able to sign off a requirement without documenting it.
+
+Johan – it’s a fairly straightforward requirement to establish, so perhaps we should revisit once we have created it, so everyone is clear what we are deciding on.
+
+Dave – I think that is probably the safest route, and should be a fairly quick process. Johan are you happy to create the new requirement and we’ll bring it back next week?
+
+Johan – can do.
+
+
+Requirements 9 and 13 were discussed together.
+
+=== Requirement 9: Separate resource URLs for downloading and streaming ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_9_Separate_resource_URLs_for_downloading_and_streaming https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_9_Separate_resource_URLs_for_downloading_and_streaming]
+
+What: Currently when a request for Content is made there is now way of knowing if it is for Streaming or for Download. We require the ability to return different URLs for the acquisition of content files depending on action type (eg download or streaming).
+
+Use case: A device calls GetContentResources informing the DAISY Online service whether or not it is for Download or Streaming and the correct URLs are returned.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/9 https://github.com/daisy/DAISY-Online-Refresh/issues/9]
+
+=== Requirement 13: Identify download/stream requests for content resources ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-13-identify-downloadstream-requests-for-content-resources https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-13-identify-downloadstream-requests-for-content-resources]
+
+What: We require the ability to determine if a device is requesting a download or stream.
+
+Use case: User requests download of a content item and the server is aware of the action type. i.e. That it is a Download and not a request to Stream.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/13 https://github.com/daisy/DAISY-Online-Refresh/issues/13]
+
+Fredrik – we have already spoken about 9 and 13 last week. Just to update people, we spoke about 19 last week concerning different methods of transferring resources optimised for streaming or download. Last time we decided to add a new parameter to getContentResources called methodHint which is an indication from the reading system to the service if this will be used from download or streaming. Then we also added more information in the response to getContentResources from the service with the possibility to send back packaged information, so that some data can be grouped into zipped packaged. Today if we take 13 first, the purpose is for the service to keep track of downloads or streaming taking place. The suggestion here is methodHint parameter which was included last week provides that information, and we ask the reading systems that every time they intend to switch method between streaming and download that they always call a getContentResources prior to that and send on the appropriate parameter. This enables two things, firstly the service can capture statistics for number of downloading and streaming, and it will also provide the service the possibility to reject a request if not allowed, or it can present alternate more appropriate resources. The solution to recommend that 13 uses the methodHint in getContentResources, and ask the reading systems to always call this operation prior to changing the mode of operation.
+
+Jelle – if the reading system informs the service at logon it is a streaming device, and at any later time it switches to download it resends the reading system attributes again. Might that be a solution?
+
+Fredrik – requirement 9 covers some of this. The idea here is to add two new properties, supportsStreaming and supportsDownload which can both be set to true or false individually. The proposal is to add them to reading system attributes, to service attributes and to content metadata. This relates to what you said because we have a handshake between the service and reading systems at the beginning, we can of course not accept the handshake when both attributes are set to false. So one method could be if a reading system identifies itself to only support streaming then we could in the method call to getContentResources we could assume streaming in that case if nothing is specified. 
+
+Jelle – I agree
+
+Johan – on 9 Geoff has commented that there is no difference between download and streaming as long as content is sent over http. This means that reading systems should support both streaming and downloading. 
+
+Jelle – this is true, there is technically no difference between downloading and streaming, it is purely for the libraries to know what is happening to their content and can decide to offer content as only download or only stream.
+
+Fredrik – technically there is no difference in the http protocol, but there is a difference in what operations are being performed, because if you have download you can assume the reading system will try to download all the resources, but if you have streaming you can assume they will maybe only download the resources that are needed for playback.
+
+Johan – I think for 9 it will be sufficient with the method you proposed for requirement 19 methodHint, that should be enough for reading systems to say give me streaming resources, because services might supply different URLs if the reading system is only supporting downloads, and direct you to another service for streaming. 
+
+Claudio – basically I think it’s useful to have the information also presented in other parts, such as getContentMeta, this way if the service does not support the particular content configuration then the reading system may choose to simplify the UI by not presenting that option to the client to begin with. For example if there is a book in which the contentMeta is streamable but not downloadable then the reading system can choose not to present the download option to the client, and it would be a better experience over the user requesting something which is failed in getContentResources.
+
+Fredrik – I agree. I think this is a good thing to have in contentMetadata and in service attributes, but agree it’s probably not so wise to have in the reading system attributes. I think this is something coming from the service and not the other way around. To sum up, the suggestion would be to add these two properties for service attributes and content metadata, and to make use of the new methods in getContentResources to both collect statistics and to provide the most accurate resources from the service to the reading system.
+
+Johan – I still don’t see why we have these two new settings. In my mind most of the services deliver content over http, so both reading systems and services need to support download and streaming anyway. For example if a reading system connects to a service and supports only download. It retrieves a content list where only one of the books is available via streaming, but since the URLs are the same the reading system is able to download the book.
+
+Claudio – if it uses the method hint it wouldn’t be able to, because it would request the content resource with the method download and the service will fail it.
+
+Jelle – might there be a way for libraries to inhibit downloading, as that’s one of the things we’re trying to do here, and the content list has an additional field which says inhibit downloads so the reading system knows it is not permitted to download this content.
+
+Claudio – I think there are several options. There may be libraries which don’t allow downloads, and for those the option of having a global setting in service attributes is the best choice, so the reading system knows from the start if the library supports downloads at all. The other use case is a library which allows download for part of its content but some content is not allowed to be downloaded for copyright reasons e.g. certain magazines or publishers place these restrictions. In that case the library needs to be able to allow certain books to be downloaded and prevent others. At that point getContentMeta is the best option so the reading system knows what to do with that content. Finally the getContentResources with the hint is the final bit of information should the reading system not action on the previous options. 
+
+Fredrik – I think we have cases also when it is only possible to download. In Sweden for example we are producing all our newspapers as text only DAISY 3 resources. So we only have 4 small text files and all of them are required for playback, so download is required, in this case streaming makes no sense.
+
+Claudio – I think the method proposed allows for the service to choose the best option, stream only or download only.
+
+Fredrik – I think we should remove it from reading system attributes.
+
+Claudio – I’m not sure what the use case is for the reading system informing the service. The only information the system should be concerned with is support for zipped content so we know what resources to send them. If the service accepts only plain files it will get the same content if streaming or downloading.
+
+Jelle – I think there are more operations involved in downloading over streaming, for example in getContentList might be populated differently for download or stream. If the player cannot indicate this up front it will get a lot of content items for each it calls content metadata to know if it download or stream that content. It might be an idea that the player can indicate download or stream, then at a later time it should be able to switch mode. At that point the service can decide the response.
+
+Claudio – another requirement on the list is looking at merging getContentList with getContentMeta to remove this occurrence of having to populate a bookshelf through get content list and calling getContentMeta for all the books on that bookshelf, which is what you currently need to do to properly display a bookshelf in most devices. I think if that requirement gets approved it will resolve much of what you are proposing. 
+
+Fredrik – we have already handled that requirement, we came to the conclusion to include the content metadata for all items. In that case we will have the information in the content list already. 
+
+Fredrik – to summarise this, the suggestion is to stick to the original proposal but remove from the reading system attributes, but add these supports streaming and supports download to service attributes, and content metadata, and rely on the getContentResources call with a hint.
+
+Johan – we should additionally add in the documentation that this couldn’t be relied upon by the services as there could be reading systems that say they are streaming, but also download.
+
+Claudio – that is something we thought about, if we know there is a reading system does not comply with the rules we can fail the logon based on manufacturer and firmware version.
+
+Johan – you could but how do you discover it.
+
+Claudio – we don’t have that many reading systems right now, if they become more numerous it could become a larger problem.
+
+Johan – I don’t mind accepting this proposed solution, but we should mention the risk so everyone is aware.
+
+Dave – I think that is a reasonable addition to the documentation at this point, and it may be something we can come back and address through a different route. Are there any objections to us accepting 9 and 13 as Fredrik outlined?
+
+No objections recorded.
+
+Decision: requirements 9 and 13 accepted as proposed.
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+None.
+
+
+== Next meeting ==
+Monday 6 October 11am UTC.
+
+
