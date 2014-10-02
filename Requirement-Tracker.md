@@ -29,21 +29,22 @@
 * [Requirement 4: Start/stop time of a download/stream](../issues/4)
 
 # Pending
+* [Requirement 40: Support for announcement pulling] (../issues/43)
+
+# Resolved
 * [Requirement 39: Synchronised bookmarks](../issues/39)
-* [Requirement 32: Support for emergency messages](../issues/32)
+* [Requirement 37: Uninformative responses](../issues/37)
+* [Requirement 33: Support for Service-level agreement (SLA)](../issues/33)
+* [Requirement 19: Zipped downloading of content resources](../issues/19)
 * [Requirement 18: Less computation intensive bookmark synchronisation](../issues/18)
+* [Requirement 16: Reduced function call sequence for handshake/session](../issues/16)
+* [Requirement 15: Reduced function call sequence for building a Bookshelf](../issues/15)
+* [Requirement 14: Content cover images](../issues/14)
 * [Requirement 13: Identify download/stream requests for content resources](../issues/13)
 * [Requirement 9: Separate resource URLs for downloading and streaming](../issues/9)
 * [Requirement 3: Discovery of nearby services](../issues/3)
 * [Requirement 2: Setup of service URLs](../issues/2)
 * [Requirement 1: Setup of user credentials](../issues/1)
 
-# Resolved
-* [Requirement 37: Uninformative responses](../issues/37)
-* [Requirement 33: Support for Service-level agreement (SLA)](../issues/33)
-* [Requirement 19: Zipped downloading of content resources](../issues/19)
-* [Requirement 16: Reduced function call sequence for handshake/session](../issues/16)
-* [Requirement 15: Reduced function call sequence for building a Bookshelf](../issues/15)
-* [Requirement 14: Content cover images](../issues/14)
-
 # 2.0 Bucket
+* [Requirement 32: Support for emergency messages](../issues/32)
