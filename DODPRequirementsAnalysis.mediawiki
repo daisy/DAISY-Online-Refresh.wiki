@@ -1276,6 +1276,38 @@
 
 |}
 
+=== Requirement 40: Support for announcement pulling ===
+
+{| style="border-spacing:0;"
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''What'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| We require the ability for Reading Systems to frequently check for new announcements and based on the priority of the announcement act according to a recommendation.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Use case'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| A Reading System is streaming a book and in the background is checking for new announcements. A new announcement of type SYSTEM and priority 1 is received. The Reading System must then immediately stop streaming the book and logOff from the service.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Notes'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| After further clarification from Vision Australia, requirement #32 was incorrectly defined but still considered as a useful feature. The requirement was kept and moved to the 2.0 bucket and this requirement was created.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| #32
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Why'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| Checking for announcements once during an active session is not sufficient.
+
+|-
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''How'''
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| 
+
+|}
+
 == Items to address in documentation ==
 === Multiple clients for one account ===
 
