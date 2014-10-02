@@ -1292,7 +1292,7 @@
 
 |-
 | style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Source'''
-| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_32_Support_for_emergency_messages] #32
+| style="border:0.75pt solid #cccccc;padding:0.132cm;"| [https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_32_Support_for_emergency_messages DODPRequirementsAnalysis]&nbsp;#32
 
 |-
 | style="border:0.75pt solid #cccccc;padding:0.132cm;"| '''Who'''
