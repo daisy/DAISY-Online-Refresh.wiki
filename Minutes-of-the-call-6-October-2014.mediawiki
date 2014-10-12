@@ -1,0 +1,282 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 6 October 2014 11am UTC
+
+== Introductions ==
+Dave Gunn, Johan Abbors, Claudio Montalban, Fredrik Schill, Edmar Schut, Dominic Labbé, Per Sennels, Jelle Martijn Kok, Takuro Shiroki, Ole Holst Anderson.
+
+== Actions: ==
+'''Ongoing - All:''' please engage with the requirement issues on GitHub to suggest details to enhance the requirement.
+
+'''All:''' Please let Dave know if you have problems connecting to the call.
+
+== Progressing Specific Requirements ==
+As in previous weeks Claudio, Fredrik and Johan have prepared some of the outstanding requirements for us to discuss.
+
+=== Requirement 4: Start/stop time of a download/stream ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-4-startstop-time-of-a-downloadstream https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-4-startstop-time-of-a-downloadstream]
+
+What: Currently there is no way to determine the start and end time of a download or stream. We require the ability to determine this.
+
+Use case: The DAISY Online service receives a request from the device for a given action type (eg download or stream) It then proceeds to download the individual files and finally sends a request to complete or cancel the action.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/4 https://github.com/daisy/DAISY-Online-Refresh/issues/4]
+
+Claudio – this is about collecting statistical information on the download service. In order to do that a useful measure is to know when a piece of content starts and finishes downloading. To do this our idea was to add ActionSession to when GetContentResources is called, and once the reading system finishes it would return a FinishAction. This would let us know when the reading system has finished with a piece of content. Give that we are recommending that reading systems only GetContentResources once an action begins in order to support streaming or downloading, this means the moment you start the download, GetContentResources is called and ActionSession is passed. Once the session finishes the system informs the service with FinishAction. This allows us to monitor the service and collect statistics. I’m aware that there are other methods of doing this but this is probably the most elegant method to monitor download times and adjust bandwidth. 
+
+Edmar – what are you going to achieve with this information, bandwidth information can come from the server as well so I’m interested why you need this information?
+
+Claudio – it’s mostly in response to questions we get through the library, like how long will it take to download a title. I’m aware there are a number of factors here which makes this complicated. We’re also interested in how many downloads have been completed successfully. We current have no way of knowing if a person has fully downloaded a title, or has consumed a little and cancelled it. We can guess that by comparing the size of data with amount downloaded, but we believe this method is a more elegant way to achieve that. For that reason it is a highly optional thing, I’m not saying this is essential to us, but useful to provide statistical information.
+
+Johan – can you go through the suggestion once more time.
+
+Claudio – the suggestion is to add an ActionSession ID in a response to GetContentResources, so it would return the information for the title along with the session ID. Once the reading system has finished downloading that item it would return FinishAction with that session ID to inform the service I am done downloading that piece of content.
+
+Johan – ok, so it would call a new operation called FinishAction with the ActionSession parameter. Does it work if the system gets everything in a list?
+
+Claudio – GetContentResources should not be done on a list, and could cause a load of problems in relation to the download/streaming. Reading systems would normally GetContentMeta, but not use GetContentResources to build a bookshelf as it places a huge load on the server.
+
+Jelle – there’s a note in the current spec which says a reading system doesn’t require an active session to download content, so that makes it a little more difficult because it could access content without an active DAISY Online session.
+
+Claudio – that’s true and could be a problem, if a reading system ceases to download at some point it is no longer part of the active session, so I understand the potential flaw.
+
+Johan - that’s also my concern.
+
+Fredrik – perhaps instead we can return some kind of identifier in the response to GetContentResources identifying this resource list, and that identifier can be returned later in an action call. It’s not a cookie or active session, just an identifier that the reading system can store until it has finished.
+
+Claudio – that was the proposition with ActionSession that it is an identifier passed on by the server with GetContentResources, so I guess the reading system could pass it on after it is done consuming the content once it re-establishes an active session. I understand there could be some problems if a reading system goes offline in between starting to download a title and finishing the download, but it would still be interesting to know if a particular reading system is taking huge amounts of time consuming a title.
+
+Jelle – I think this can be done, it simply says it does not require an active session. From our perspective we will not deactivate a session ourselves, but the service might deactivate the session if it times out. So the service might need to guarantee it won’t time out for a period of time. 
+
+Johan – a much simpler solution to this, I know our service is scheduled to time out after around 5 hours, but if it gives the session identifier a reading system can only pass the identifier for the content along with the FinishAction operation. You shouldn’t need to invent a new ID that will only be used to indicate when a reading system has downloaded a content. If a session timeout occurs the reading system must logon to the session again and it should know that it downloaded a book with identifier 1 and it will then call the FinishAction for book 1. 
+
+Takuro – How can a client know the session has timed out?
+
+Johan – if you call the FinishAction operation and instead of getting a successful return you get a SOAP fault saying no active session. Then you know the session has timed out. A client can’t know when the session has timed out, but you can find out by invoking any operation in the protocol and if the service returns a SOAP fault with no active session fault set they you know that the session has timed out or has not been created.
+
+
+Takuro – However when downloading the content only calling the http downloader any other operation will not be necessary so when will it get the information of the timeout, there should be some other way to confirm it. 
+
+Claudio – most servers will have relatively high timeout numbers, for us people don’t take more than half an hour to download so it will be relatively unusual for someone to timeout a session while downloading a title. That said I think the SOAP fault method is probably the best thing if the player calls FinishAction a SOAP fault is returned with no active session then you have to restart the session and call the method again. 
+
+Jelle – it says the start and stop time of the download, and a download has a clear end, but stream might take the duration of the book, so if the device is switched off half way through the book should it send a FinishAction or not?
+
+Claudio – interesting question, we have discussed if the streaming data has any value for us in terms of knowing what happens to the content. We decided it would be of value to know if clients have consumed the entire title. For streaming it is a very different thing. The average book is more than 1 day long, and people will stop and start several times, so it can produce useful behaviour information but I’d like to hear opinions from others.
+
+Jelle – If you want the purest information of how much data is being used by a user, the it might be wisest to look to your content server, for example apache can specify the duration of the download and the amount of bytes that has been downloaded, so you know exactly how much data has been downloaded.
+
+Claudio – that’s what we’ve been doing until now, the problem is marrying the information against a particular piece of content. We know how much data is consumed but it’s relatively hard to tell what the data was used on. It can be done but requires a lot of log data and cross processing to resolve what a client is doing with content, so this was a way to prevent that mess.
+
+Fredrik – from my perspective I would be happy to have this for the download situation.
+
+Jelle – what if a downloader downloads partially, it is turned off and resumed later so gets it in two halves. What information will you get if you don’t know what has been downloaded in the second stage, so it might not be accurate?
+
+Claudio – that is possible, and the assumption we will have to deal with compiling statistical data, but is probably better than what we have. At that point we will know the download will be in two halves, as opposed to currently we just don’t know what they’re doing. So it is easier for us to reconcile that data later on the server.
+
+Johan – if a reading system partially downloads a book, the second time if you force the reading system to GetContentResources before downloading we get a new indication of when the download will begin. Once the reading system finished we can get the second stop time. So we have two starts and two end points which can be added together.
+
+Claudio – so if a reading system stops the download action it will issue the first finish, then it will GetContentResources again and continue. It might have to be a different type of finish for a partial otherwise it may look like two downloads.
+
+Jelle – it might be a flag to indicate partial finish. The player could also tell the service how much data it has received, so when it ends a partial download if might say it has downloaded 200MB. 
+
+Claudio – how much it received is not as interesting as how long it took to do so. It might be more useful to us if the player said it finished consuming this piece of content in X minutes.
+
+Jelle – you could have both, minutes and bytes.
+
+Claudio – it would be useful if that data was present, I’m not sure if all reading systems would support this, but if they could inform the server of this event it would be interesting.
+
+'''Decision:''' Claudio to update the issue tracker with this proposal and continue this discussion next week.
+
+
+=== Requirement 5: Supported resource delivery (download/stream) by service ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_5_Supported_resource_delivery_downloadstream_by_service https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_5_Supported_resource_delivery_downloadstream_by_service]
+
+What: Currently there is no way to determine if a DAISY Online service supports Downloading, Streaming or both. We require the ability for a device to determine if a service supports download, streaming or both.
+
+Use case: Device authenticates and retrieves service attributes and can determine whether the service can support download or streaming.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/5 https://github.com/daisy/DAISY-Online-Refresh/issues/5]
+
+Claudio – I believe Requirement 5 is resolved already, this was about adding a parameter onto what is returned to GetServiceAttributes in order for a reading system to understand if service supports the download action, the streaming action or both. I believe it is valuable for services that won’t support a particular action at all in order for the reading system to present UI choices to the user. This came up last week on issue 9, so I think this is already resolved.
+
+Fredrik – I agree, I believe this is resolved by issue 9.
+
+Johan – I also think so.
+
+Claudio – so the proposal is to place a note to say it was resolved in issue 9 and that GetServiceAttributes will return a response containing the allowed action in the service. 
+
+Dave – Any objections to us going with that proposal?
+
+No objections recorded.
+
+Decision: Requirement 5 accepted as proposed.
+
+
+=== Requirement 6: Supported delivery (download/stream) of a content item ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-6-supported-delivery-downloadstream-of-a-content-item https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-6-supported-delivery-downloadstream-of-a-content-item]
+
+What: Currently there is no way to determine if an individual content item can be downloaded or streamed. We require the ability for a device to determine if a given content item can be downloaded or streamed.
+
+Use case: When the device retrieves individual content metadata it can determine if an item can be downloaded or streamed.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/6 https://github.com/daisy/DAISY-Online-Refresh/issues/6]
+
+Fredrik – this is similar to requirement 5, but about individual content items. Issue 9 last week included this parameter both on the service attributes and the content method item. So I think requirement 6 is also covered by number 9.
+
+Claudio – I agree, I think it’s covered by 9.
+
+Dave – any objections?
+
+No objections recorded.
+
+Decision: Requirement 6 to be updated to point at 9.
+
+
+=== Requirement 7: Time framed content delivery ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-7-time-framed-content-delivery https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-7-time-framed-content-delivery]
+
+What: Currently there is no way to stop the downloading or streaming of content at particular times of the day. We require the ability for a device to determine if a given content item can be downloaded or streamed at the time the request is made.
+
+Use case: Prior to a download or streaming action beginning the device can determine if the action is allowed.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/7 https://github.com/daisy/DAISY-Online-Refresh/issues/7]
+
+Fredrik – The idea is for the server to control when download should take place. This can be useful if there are times of day when there is less streaming traffic, it can then be allocated for downloading. I was thinking a solution might be to add a new property to the service attributes called preferred download time, where the service can indicate to the reading system when it prefers the download to take place if possible. I’m not sure this can be mandatory but it can hint to ease out the load on the server.
+
+Claudio – I think making this mandatory would require big changes to the protocol, so probably out of scope for this update. Adding a hint would probably be of use. One of the use cases is certain types of software, like a PC downloader we use which runs a service on a PC similar to a micro-torrent that downloads books for the client so they are available in the morning when they wake up. The other thing we have is a device which is a download station that downloads content automatically assigned to a client, but it would be good for that not to happen in peak hours when other people are streaming or downloading through a different method. So adding a suggested time when these devices could start the process would be a useful thing. I know that not all reading systems are time aware so perhaps it wouldn’t be practical for all reading systems, but for those that could I think it would be a good suggestion.
+
+Johan – I think it’s a good idea, it will not fully solve the requirement but could be useful. I understand that a service provider would want to control their bandwidth, and if a certain content is streamed during peak time they might restrict access to that content during that time. 
+
+Edmar – I’m not sure why we need this. If there is a need for a system that makes sure the system isn’t overloaded you can have server side throttling. Is this something we need to have in the protocol, or a configuration server side?
+
+Claudio – speaking from our experience, we are having issues with bandwidth, the behaviour of most clients is to download a huge amount of content with peaks of several mbps per user in the morning and afternoon, and a dead server at night and the middle of the day. It is useful in terms of managing the load for automated systems. Not all our clients choose to download immediately, some are allocated content automatically, so automatic downloads could start at a certain time of the day. You could throw bandwidth at the problem, but it can be quite expensive to maintain user expectation for download times. Our clients tend to complain when the server gets slow, making throttling difficult. Any download that we can push outside peak times would be very useful.
+
+Edmar – that would work for automated clients, but if I want to download right now you cannot force a scheduled download, it should be optional.
+
+Claudio – with this solution I don’t think there is any implication you’re going to force this, it’s only a hint of a preferred behaviour. If the client requests download now there is nothing stopping that.
+
+Edmar – and how are you going to decide the timeframe? If every device is downloading in the preferred timeframe you still have a problem.
+
+Fredrik – you can let the service allocate different times for different reading systems.
+
+Dominic – I feel this is an example of pushing the server complexity to the player, and I’m not sure that’s the way to go. Portable devices are less sophisticated than a server, I feel we’re trying to offload problems at the server onto the devices. 
+
+Edmar – agreed, I’m not sure we should have this in the protocol.
+
+Fredrik – it’s not the case if you make it a hint which isn’t mandatory.
+
+Dominic – in our context, mandatory or not if the server doesn’t want my device to download between 5pm-7pm even non-mandatory they are still going to ask me to respect that. I think people just expect their stuff to be downloaded, I’m not sure they care that much about speed, and they don’t need to understand that in this period they can’t download – that complexity usually generates service calls.
+
+Claudio – that’s a fair comment, in our experience people care a lot about speed, we recently upgraded our bandwidth again due to several complaints about downloads taking significantly longer than they used to. So it’s a problem for us as service providers as we need to maintain a certain level of speed for the client. I think your comment is fair, I would prefer not to push complexity to the players, if you have an alternate suggestion I’d be interested.
+
+Dominic – you mentioned and I understand everyone wants everything fast, but on the other side preventing them from downloading will not make them happy – that’s what I’m afraid of. 
+
+Claudio – the system was never intended to disallow downloads, the suggestion was to pass on a hint to the reading system that is downloading automatically, not based on a user request to download. If a user does request a download there would be no restriction on that.
+
+Ole – If this is content which is going to be downloaded automatically I guess it’s the server that decides when this content is made available to the client. Couldn’t it just control when the client starts the download by controlling when you push the items to the users content list?
+
+Dominic – if it’s automatic it doesn’t matter because it won’t be noticed. Maybe we need 2 service calls, I want it now and automatic download, then the service can throttle according to which of the two the player made. Maybe a slow background or a quick foreground.
+
+Claudio – interesting suggestion. I like that solution.
+
+Johan – how can you differentiate reading systems requesting automated vs person started.
+
+Claudio – the reading system attributes contains what the system is, so you can differentiate them.
+
+Johan – so when content resources are requested you can point them to a throttled download server if necessary.
+
+Claudio – potentially, but it does require a second service which isn’t ideal. I like the suggestion that Dominic proposed about the reading systems making a different call for a low priority download, that would allow you to know what is happening. 
+
+Johan – you can also achieve the same through the content resources.
+
+Claudio – the only problem with that is it makes it global and locking the reading system to a method.
+
+Dominic – I think this is a good use case to say it is not shifting complexity to the players, but the players deciding what they are doing and making an appropriate call, users can decide it’s like UPS you can have a quick shipment or a regular shipment.
+
+Fredrik – perhaps we could add a priority parameter to content resources, so we can say high or low priority when requesting the resource. Then the service can react appropriately.
+
+Dominic – or it may choose to ignore it if it has enough bandwidth to deliver it now.
+
+Fredrik – so should we change this to make a new parameter of GetContentResources indicating the priority from the reading system?
+
+General agreement.
+
+Fredrik – is low and high priority enough or do we need more? Normal also?
+
+Johan – low normal and high would be good.
+
+Fredrik – I’ll update the requirement and we can revisit this.
+
+
+=== Requirement 27: Browse content without authentication ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-27-browse-content-without-authentication https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-27-browse-content-without-authentication]
+
+What: Currently there is no way to support a guest browse style access. We require the ability to support guest style access, requiring no username or password to browse content.
+
+Use case: A User connects to the service without supplying valid credentials and is able to search for content but not able to loan/consume etc.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/27 https://github.com/daisy/DAISY-Online-Refresh/issues/27]
+
+Johan – this is about browsing content through the dynamic menus without authentication. The solution is to allow the get question operation to be invoked outside a session. A reading system invokes the question with a search parameter, the system returns some questions, the reading system answers on of the questions and can end up with 1) a label – no search for x 2) new type of answer which lists content items. After writing this down I discovered for this to work the service needs to know the reading system capabilities eg language support, input support. The reading system might also want to know if the service supports search and other dynamic menus. Allowing getServiceAttributes and setSystemAttributes to be invoked outside a session might also be a good idea, but we might be better off with Geoff’s solution to use guest accounts.
+
+Fredrik – I also think guest accounts would be a better way to do this.
+
+Edmar – I agree, if we have a standardised account for this kind of access without authentication it could be up to the server what it presents to this account. 
+
+Johan – to be more efficient we could add something like supports guess browsing as a service attribute, then the reading system would know to logon with fixed credentials.
+
+Jelle – why not simply use guest guest to keep it simple?
+
+Fredrik – what would happen if you are a guest and you get a list of items, afterwards if you want to issue one of those items you’d still have to log in with your own account. 
+
+Johan – as a guest you shouldn’t be able to issue something.
+
+Jelle – I guess it’s transparent for the reading system who the system reacts. So the reading system will need to implement a piece of code that will not request content on a guest account. It should be simple to implement.
+
+Edmar – this is what we currently have in our service. We have a demo account that can get a list of titles and full functionality but cannot return or issue content.
+
+Per – we have a similar system but we allow users to issue, but they have separate guest accounts with settings that last for the duration of the session. So if they issue a title it would be on the content list until their session ends. 
+
+Jelle – this can also be done through user accounts as every player is a unique player, so they can use the same username and use the reading system details.
+
+Johan – just to clarify I will update the proposal to use a fixes guest guest account. 
+
+Dave – any objections?
+
+None recorded
+
+Decision: agreed, amend the proposal for requirement 27 to use a standard guest account.
+
+
+=== Requirement 40: Support for announcement pulling ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_40_Support_for_announcement_pulling https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_40_Support_for_announcement_pulling]
+
+What: We require the ability for Reading Systems to frequently check for new announcements and based on the priority of the announcement act according to a recommendation.
+
+Use case: A Reading System is streaming a book and in the background is checking for new announcements. A new announcement of type SYSTEM and priority 1 is received. The Reading System must then immediately stop streaming the book and logOff from the service.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/43 https://github.com/daisy/DAISY-Online-Refresh/issues/43]
+
+Johan – this is based on the discussion of 32 last week. The proposal is to add to the service attributes e.g. announcement poll frequency with a value duration in minutes specifying the intervals the reading system should check for new announcement. The recommendation is to have types, if other than system then no action is required by the reading system. If is have type system with priority 1 it should immediately abort all current activities, render the announcement and logoff. Priority 2 the reading system can finish its current activity and when complete the system renders the announcement and logs off. Priority 3 no action is required.
+
+Dave – any objections to accepting this as proposed?
+
+None recorded.
+
+Decision: 40 agreed as proposed.
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+None.
+
+
+== Next meeting ==
+Monday 13 October 11am UTC.
+
+
