@@ -1,0 +1,154 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 13 October 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Keith Creasy, Claudio Montalban, Fredrik Schill, Per Sennels, Jelle Martijn Kok, Andrew Furlong, Daniel Ainasoja.
+
+Regrets: Dominic Labbé.
+
+== Actions: ==
+'''Ongoing - All:''' please engage with the requirement issues on GitHub to suggest details to enhance the requirement.
+
+== Progressing Specific Requirements ==
+As in previous weeks Claudio and Fredrik have prepared some of the outstanding requirements for us to discuss.
+
+=== Revisiting Requirement 4: Start/stop time of a download/stream ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-4-startstop-time-of-a-downloadstream https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-4-startstop-time-of-a-downloadstream]
+
+What: Currently there is no way to determine the start and end time of a download or stream. We require the ability to determine this.
+
+Use case: The DAISY Online service receives a request from the device for a given action type (eg download or stream) It then proceeds to download the individual files and finally sends a request to complete or cancel the action.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/4 https://github.com/daisy/DAISY-Online-Refresh/issues/4]
+
+Claudio – as discussed last week, I have incorporated the feedback on issue 4, adding an end of action when downloading an item. The suggestion was when performing GetContentResources the server will send back an Action ID which the reading system returns in a FinishAction when the item has been downloaded. I have added that if a SOAP fault is received with no active session the player will reactivate the session to pass on the information. If the reading system pauses download it returns a PauseAction with the Action ID, and a ContinueAction when it resumes. This is for us to gather accurate timing of the download.
+
+Jelle – would it be easier to make one function like SetSession state and add a state flag to that? So you SetSession with ID number then start, pause, continue, finish – which might limit the number of new functions. 
+
+Claudio – if we use only one function the server would have to keep track of previous functions, and know if it is beginning or ending. I can’t think of many negatives. Anyone else?
+
+Claudio – ok we’ll use SetAction instead of Pause, Continue or Finish, and it will be down to the server to keep track of this to interpret.
+
+Jelle – my ideas was simply that instead of PauseAction ContinueAction, I think it’s the same if we SetActionState ID# and State, so instead of PauseAction you SetActionState Pause.
+
+Claudio – ok, so you want to state what the action is doing as an attribute of the call?
+
+Jelle – yes, it just makes those three calls into one more efficient call.
+
+Claudio – got it, I think that works.
+
+Fredrik – I think that works also, I think perhaps we shouldn’t use the word session here, because session already has a meaning in the protocol. 
+
+Claudio – we’re not using session now, it’s SetAction
+
+Fredrik – ok, I’m not sure the work session should be part of the parameter because ID is valid over several sessions, which might be confusing.
+
+Claudio – we’ll just call it ActionID. So we’ll make those modifications to this point.
+
+Dave – subject to those amendments does anybody have any objections to us accepting this?
+
+No objections recorded.
+
+Decision: Requirement 4 accepted subject to minor amendments.
+
+
+=== Revisiting Requirement 7: Time framed content delivery ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-7-time-framed-content-delivery https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-7-time-framed-content-delivery]
+
+What: Currently there is no way to stop the downloading or streaming of content at particular times of the day. We require the ability for a device to determine if a given content item can be downloaded or streamed at the time the request is made.
+
+Use case: Prior to a download or streaming action beginning the device can determine if the action is allowed.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/7 https://github.com/daisy/DAISY-Online-Refresh/issues/7]
+
+Fredrik – this is also one we are revisiting from last week. Last week we came up with a solution which added a new request parameter to the getContentResources operation. We added the methodHint previously, and last week we came up with the priorityHint which could take the values Low, Normal or High. That would be a means for the service to return different URLs which could be on different servers depending on the priority of the request. This is the proposal we discussed last week. The purpose was so an automatic client can download during the night, and pass on an appropriate priority and get a suitable URL back. 
+
+Dave – I think we were very close to accepting this last week, and it was only because the solution was a different proposal to the one documented that prevented us. Any objections to accepting the revised version?
+
+No objections recorded.
+
+Decision: Requirement 7 accepted.
+
+
+=== Requirement 34: Move returnBy to contentMetadata ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_34_Move_returnBy_to_contentMetadata https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_34_Move_returnBy_to_contentMetadata]
+
+What: We require the Return By date to be shifted from GetContentresources to GetContentMetadata as it serves no purpose where it is.
+
+Use case: A device calls GetContentMetadata and receives the ReturnBy date associated to the given Content Item.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/34 https://github.com/daisy/DAISY-Online-Refresh/issues/34]
+
+Fredrik – 34 is the suggestion to move the returnBy from ContentResources to ContentMetadata. When I first read this I felt it was a good thing to do because it makes more sense to have the returnBy in the ContentMetadata as this is not for the individual resource, it is for the whole content item. It’s also once, it’s not for each resources. The comments from Takuro is wise because you may not be able to receive them in the ContentMetadata after you have issued them. In some other issues here we have added the implications to call GetContentResources quite often, e.g. in the change from download to streaming. So GetContentResources will be a more central method call. So I’m not too sure if there is a need to do this. 
+
+Jelle – I know this has been moved in the past from ContentMetada into ContentResources, but I think it is cleaner if we keep GetContentResources function purely for resources and not for metadata, and I think returnBy is metadata, so should sit in ContentMetadata.
+
+Fredrik – I would agree on that, the question is what value should be in returnBy if the item has not been issued yet? 
+
+Jelle – I guess it’s an optional field, so if empty there is no return date or it has not been issued yet, or even for content which is not to be returned.
+
+Fredrik – It can be handled that way yes.
+
+Keith – I agree that it is metadata.
+
+Fredrik – in that case the suggest is to simply move it to ContentMetadata, away from ContentResources.
+
+Claudio – it would be interesting to hear Takuro’s opinion on this, as he seemed to have a couple of objections to it. I’m also mindful that we don’t have Dominic on the call who also might have a comment that this is not a good idea.
+
+Fredrik – so shall we leave it for next week?
+
+Keith – could we get an opinion from them between the meetings?
+
+Dave – I’m happy for us to say that we agreed on the call, subject to confirmation and comments from Takuro and Dominic.
+
+Keith – yes, they may have a good reason.
+
+Dave – just to do the formalities, any objections to accepting this?
+
+No objections recorded.
+
+Decision: accepted on the call, subject to comments from Dominic and Takuro. If they both agree this doesn’t need to be revisited.
+
+Dave – Fredrik do you want to reach out to Dominic and Takuro directly for their views.
+
+Fredrik – ok, I’ll contact them and bring this back next week if there is an issue.
+
+'''Action Fredrik''': contact Dominic and Takuro about requirement 34.
+
+
+=== Issue 41: Returned size in content metadata ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/41 https://github.com/daisy/DAISY-Online-Refresh/issues/41]
+
+What: The documentation does not clearly specify what the size element represents in the returned content metadata.
+
+Fredrik – There is already a comment on the issue tracker which refers to the specification and says "The total size of the resources making up the Content item, in bytes.” My opinion is that this is quite clear in the documentation, so I’m not sure that this needs to be addressed as I think it is quite clear already. 
+
+Claudio – I also believe this is quite clear, I don’t know what other size they could be thinking of.
+
+Dave – the source of this issue isn’t clear, it may have been modified since its original submission. I’ll look again, however it sounds like it isn’t a discussion item.
+
+Fredrik – In that case I suggest we close it and reopen if necessary.
+
+Dave – I don’t think it was proposing a change to the protocol, just clarification within the documentation. So I think we’re ok closing that one. I think we’re going to revisit clarifications within the documentation quite a few times further down the line, so it wouldn’t be a problem if it reopens later.
+
+Decision: Issue 41 closed through lack of information and perceived non-issue.
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+=== Thanks to Johan  ===
+Johan has his last day at Kolibre is today, and we just wanted to recognise within the minutes a formal thank you for his contributions as editor to the working group. He has indicated he hopes to follow the work of the group, he’s just not able to continue in the role of editor. 
+
+We do have Daniel joining us as an interim point of contact at Kolibre. 
+
+
+== Next meeting ==
+Monday 20 October 11am UTC will be chaired by Claudio.
+
+
