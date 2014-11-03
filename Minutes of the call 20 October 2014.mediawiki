@@ -12,7 +12,7 @@ Dave Gunn
 Ongoing - All: please engage with the requirement issues on GitHub to suggest details to enhance the requirement.
 
 == Progressing Specific Requirements ==
-The Fredrik and Claudio have selected the following requirements to discuss this week:
+As in previous weeks Claudio and Fredrik have prepared some of the outstanding requirements for us to discuss:
 
 === Revisiting Requirement 34: Move returnBy to contentMetadata ===
 https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_34_Move_returnBy_to_contentMetadata
