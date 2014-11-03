@@ -1,4 +1,5 @@
-DAISY Online Delivery Protocol (DODP) Refresh call
+__NOTOC__
+=DAISY Online Delivery Protocol (DODP) Refresh call=
 Monday 20 October 2014 11am UTC
 
 Basic roll call:
