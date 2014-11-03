@@ -40,13 +40,10 @@ What: We require a Best Practice statement that discusses the use of lastitem pa
 Fredrik: I propose we allow Services to return another range than what is being requested by the RS in the getContentlist request according to the following best practice statement.
 
 Two scenarios exist:
- 1.
-The RS does not specify any firstItem / lastItem range in the getContentlist request.
- In this case the service should try to return the complete list if possible, but may return it in multiple chunks if needed for performance reasons.
 
- 2.
-The RS specifies a firstItem / lastItem range in the getContentlist request.
- In this case the Service should try to return exactly this range. The Service may return a smaller range (for example if there is not enough items to fill the list or for performance reasons). However, the Service may not return a larger range than what is being requested by the RS.
+1. The RS does not specify any firstItem / lastItem range in the getContentlist request. In this case the service should try to return the complete list if possible, but may return it in multiple chunks if needed for performance reasons.
+
+2. The RS specifies a firstItem / lastItem range in the getContentlist request. In this case the Service should try to return exactly this range. The Service may return a smaller range (for example if there is not enough items to fill the list or for performance reasons). However, the Service may not return a larger range than what is being requested by the RS.
 
 After discussing any possible impact of RS, the issue was agreed to and closed.
 
