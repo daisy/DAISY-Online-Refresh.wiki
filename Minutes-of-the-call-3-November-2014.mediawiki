@@ -1,0 +1,352 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 3 November 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Per Sennels, Jelle Martijn Kok, Dominic Labbé, Edmar Schut, Ole Holst Anderson, Keith Creasy.
+
+Regrets: Andrew Furlong
+
+== Actions: ==
+'''Dominic''': add your proposal to the issue tracker for #35 Support for sorted content lists.
+
+'''All''': if anyone has a suggestion for an alternate time for the meeting which works for everyone please contact Dave.
+
+
+== Progressing Specific Requirements ==
+As in previous weeks Claudio and Fredrik have prepared some of the outstanding requirements for us to discuss.
+
+=== Revisiting requirement 8: Custom error message for denied content access ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_8_Custom_error_message_for_denied_content_access https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_8_Custom_error_message_for_denied_content_access]
+
+What: We require the ability for a device to receive a custom message from the service when a download or stream action is denied.
+
+Use case: A Device attempts a download or stream action which the server rejects. A custom error message is returned (eg download is not available not, try again at 7pm).
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/8 https://github.com/daisy/DAISY-Online-Refresh/issues/8]
+
+Fredrik – when we talked last time we realised we already migrated an issue where we have a better error message in all faults, and the task was to come back with a way to encode this in a good way. Jelle and I have come up with the same idea, there is a detail section in SOAP faults where it is possible to put custom data, and the suggestion here is to put a label here to place text and optionally audio. It’s important to make clear in the specification that this is intended for user interpretation and not for status codes. Simply the proposal is to place a label in the details section of all faults. Any comments?
+
+Dave – this was discussed last week, any objections to this being accepted as proposed?
+
+No objections recorded.
+
+Decision: Requirement 8 accepted as proposed.
+
+=== Requirement 10: Transfer of downloaded content to external media ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_10_Transfer_of_downloaded_content_to_external_media https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_10_Transfer_of_downloaded_content_to_external_media]
+
+What: There is currently no way of informing a device to restrict copying content to removable media. We require the ability for the server to inform a device whether a content item that is downloaded can be copied or contained on removable media (eg lock content to a device).
+
+Use case: A device prevents copying a copyright restricted content item to external memory based on an attribute passed by the server.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/10 https://github.com/daisy/DAISY-Online-Refresh/issues/10]
+
+Claudio – this is about the transfer of downloaded content to external media, and attempting to restrict that at the reading system. We can’t tell the reading system exactly what to do, but it might be useful for us to introduce a guideline to advise the reading systems of permitted actions. What we’re proposing here is similar it requirement 9, on the contentmeta the service can pass a third type of allowed actions. Previously we had Download:yes Streaming:yes, we can also have downloadRestricted to tell the reading system it can download the content only if it can lock it down into internal memory and prevent it from being copied to external memory. The reading system should pass in method hint which we created in requirement 9 downloadRestricted to tell if it is capable of handling restricted content. If the reading system does not support downloadRestricted the service would prevent the download. 
+
+Fredrik – we may have to forbid both reading systems and the service to both enable download and downloadRestricted at the same time.
+
+Claudio – absolutely. If the metdata allows both actions, the DownloadRestricted becomes irrelevant. It is only important when an item is Download:no and DownloadRestricted:yes it becomes restricted. 
+
+Fredrik – so we will need to be clear which is the most important of those two. 
+
+Claudio – by definition, if Download is allowed DownloadRestricted is also allowed, so the exception is DownloadRestricted which requires special handling when Download is not allowed. Looking for feedback from the reading system manufacturers.
+
+Dominic – sounds fine, but I would prefer to have one attribute that could have multiple possibilities, that would avoid having two parameters which need to be defined. One attribute could say download only to internal memory, or download to internal or external.
+
+Fredrik – I think that’s a better approach.
+
+Claudio – can anyone think of a service that would allow downloading but not allow streaming?
+
+Dominic – I don’t know if there is one right now, but I can imagine that a service might want to implement that, with streaming it means you need to provide a quality of service any time of the day, whereas with download you just need to provide certain service. So an organisation might say that between certain peak times their streaming service might not be strong enough, so they opt to download and not stream.
+
+Claudio – there are other options, but we need to know if a piece of content is streamable, downloadable, or downloadable restricted. 
+
+Fredrik – I think we can have two parameters, 1 streaming [yes/no], 2 download [no/download/downloadrestricted].
+
+Dominic – for me that would be a better solution than the previous one.
+
+Jelle – should it be called restricted, or secured / protected? You also mentioned the player protects content after downloading, so it has some encrypted on the SD card or memory stick. So it is more a requirement that if the player downloads it should guarantee that it is stored in a way what is not unprotected.
+
+Claudio – that is the intention, that the reading systems are responsible for ensuring the content is protected within their system. The mechanism they choose to protect it is up to them. Then it is up to the services to ensure the system is secure enough to guarantee their requirements. Anyone that requires 100% DRM should look at PDTB2.
+
+Dominic – in the past it was always interpreted in a way that the user cannot access the internal memory unless they unsolder a chip, but we always say to people that PDTB2 is the only way that is 100% secure for protecting content.
+
+Claudio – I think some people are looking at a more lightweight approach, and as you said unless someone unsolders a chip – which is beyond what I would consider reasonable, I think this would satisfy most libraries out there in the context of protecting their content. For those that require more they have PDTB2. 
+
+Dave – any objections to us running with this revised proposal?
+
+None recorded.
+
+Decision: accepted with amendment.
+
+
+=== Requirement 11: Restrict user access to expired content (online) ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-11-restrict-user-access-to-expired-content-online https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-11-restrict-user-access-to-expired-content-online]
+
+What: We require the ability to ensure a user cannot access content that has expired while connected to the Daisy online service.
+
+Use case: A Device connects to the Service and cannot access an item that has expired.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/11 https://github.com/daisy/DAISY-Online-Refresh/issues/11]
+
+Claudio – this is about restricting access to content which has expired while the player is online. I think this is a recommendation within the protocol for the reading systems with GetContentListExpired. To satisfy this requirement we have two options, if someone requires a guarantee of timely (hourly) return from the reading system then PDTB2 should be used, however if daily checking is enough we should have a recommendation that the reading system should always call GetContentListExpired once prior to playback after a system shutdown, and at a minimum of at least once every 24 hours. This is just for online, so not if the player goes offline.
+
+Fredrik – this sounds good, but I think this is only necessary if the item being played has the lending model otherwise it’s not relevant.
+
+Jelle – there is also the ReturnBy attribute in the resources, isn’t this the same?
+
+Claudio – yes, however I believe not all of the players are time aware with a synchronised internal clock. We could require all reading systems to have an internal clock, and that clock must be synchronised with a time format, but that feels a little heavy. I’d be interested in opinions
+
+Jelle – I don’t think it’s a problem because by requirement if you support SSL or encryption then you are required to have an up to date time. So online players will need a clock. Only offline players have the option of not having a clock.
+
+Claudio – I have seen issues with some of my players which have had an incorrect clock, but it could be an isolated case. So we can change this requirements to use the time at GetContentResources which has been shifted to GetContentMeta, but we can use that date if everyone is happy with that approach.
+
+Dominic – we do have a clock, so that isn’t a problem, the only thing we don’t have is a time zone so we would assume that UTC would be used within the server information because we can’t really know what local time it is, especially in Canada, USA or Russia where there are multiple time zones.
+
+Jelle – I think the date time format requires a time zone included.
+
+Dominic – then it becomes a problem because people can cheat on their time zone. When we sell a player through the mail we don’t know which time zone to set, so we have a secure clock in UTC which cannot be altered. 
+
+Fredrik – I don’t think we can solve that problem, they would only be able to change it for one day.
+
+Dominic – I know, it’s just always easier to use UTC.
+
+Jelle – the time sent from the server to the reading system contains a time zone for the expiration date, so you’ll have to convert it anyway to UTC and compare it against your internal clock.
+
+Dominic – in that sense yes it makes sense, so I’m fine with this.
+
+Claudio – so we’re changing the how to utilise the expiry date in GetContentMeta, and the reading system will respect that and delete content once it has expired. I think we should return to this next week once those modifications have been done and close it then.
+
+Dominic – one additional comment, some libraries want their content to expire for copyright or other reason, others are just using that as a way to remind people to delete newspapers to help with housekeeping, but don’t necessarily need to enforce it. In DODP1 we deferred that to PDTB2 as we didn’t want to get into enforcement – so that’s a bit of a change.
+
+Dave – ok, so we’ll come back to this next week.
+
+
+=== Requirement 12: Restrict user access to expired content (offline) ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-12-restrict-user-access-to-expired-content-offline https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-12-restrict-user-access-to-expired-content-offline]
+
+What: We require the ability to ensure a user cannot access content that has expired while not connected to the Daisy online service.
+
+Use case: A User accesses their device and cannot access a content item that has expired.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/12 https://github.com/daisy/DAISY-Online-Refresh/issues/12]
+
+Claudio – this is similar to 11, but is about preventing expired content being played back while the player is offline. I don’t think there is much we can do about this that is not covered by the previous issue. The player offline should obviously expire content if it has an internal clock, however users can reset the time on some players. I’m not sure what additional methods we can use for when a player is offline and we can’t talk to it. My only idea is to prevent the reading system from playing back content when offline if it hasn’t called GetContentListExpired in the last 24 hrs, but that feels far too heavy so I’m open to ideas.
+
+Fredrik – I don’t think that is a good idea because if there’s a connection problem the user would not be able to play content. I think what we had in the previous issue is enough.
+
+Claudio – unless anyone else has a better suggestion I think this requirement should be postponed to the next version.
+
+Dave – if we don’t find a way to address this now, will it cause problems with publisher requirements?
+
+Dominic – I don’t know about this use case, but some libraries are limited to a number of copies of the same title which can be loaned at the same time. So the expiration is used to manage returns for to free up books for other users. There is a limit to what we can do with a player which is not always online. 
+
+Claudio – once our content has expired we make the assumption that the reading system has deleted it and the content has become available again. I don’t think there is much of a way to get more information than that. There isn’t anything in the protocol that returns an action completed for content deleted, so the library doesn’t have a way of knowing that the content has been truly deleted. I don’t know if this has an impact on publishers.
+
+Dave – any objections to the proposal to postpone this to a later update?
+
+No objections recorded
+
+Decision: Requirement 12 to be moved to the 2.0 bucket for consideration at the next update.
+
+
+=== Requirement 35: Support for sorted content lists ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-35-support-for-sorted-content-lists https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-35-support-for-sorted-content-lists]
+
+What: We require the ability to specify the sort order of the content list returned by the service. Eg. Title, IssuedDate etc.
+
+Use case: A device requests a content list, specifying the sort on IssuedDate Ascending and is returned the ContentList in this order.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/35 https://github.com/daisy/DAISY-Online-Refresh/issues/35]
+
+Fredrik – I think this requirement was introduced before we added metadata to the ContentList call, so I’m not sure it is still valid. The client will have all sorting information they could get with the metadata. 
+
+Dominic – even if we have the information, some libraries want the magazines to be sorted by date, and the books sorted by title. The user can probably override that if they want. Sweden is a good example, they want the magazines in a different order to the books. If would be best if the server could tell me what their preferred sort method.
+
+Fredrik – with our service it’s the order of items in the content list.
+
+Dominic – with books for example you may have a book you’ve downloaded 4 months ago, and two downloaded yesterday, so we still need to reorder. Newspapers are relatively easy because they stay on date. In terms of book titles we need to know which sort order, and cannot rely on the content list because it keeps changing.
+
+Jelle – I think we use the order in the GetContentList, we server that to the user as is, because that is the preferred presentation order of the library. I can imagine that the reading system may want to change that, but that is down to the reading system.
+
+Dominic – some libraries order the bookshelf by date people order their books because that’s how their system works, adding new books to the end of the list. Once in the machine you may want them in alphabetical order by title. So yes sometimes you can trust the contentlist but sometimes it’s different to the order expected.
+
+Jelle – isn’t it down to the libraries to set it to the correct order and give that to the player? So in your example shouldn’t the library reorder the titles as new ones are added?
+
+Dominic – not necessarily, some libraries would say every time someone logs on to the website and adds a title it should add in the order selected. Every time we’ve been relying on libraries to do things like this in the assumption it is correct, then we get a request to fix it in the players. That’s why I’d prefer a way for them to tell me in the protocol rather than by emails. It’s just an extra attribute that would not cost much and give us the right information.
+
+Jelle – do you prefer that libraries always send the contentlist in their preferred order.
+
+Dominic – personally I’d prefer they put their contentlist in whatever order, sorted, selected, random, then tell us their preferred order is alphabetical or date or whatever, so regardless of the contentlist order I have an option to resort on that information.
+
+Fredrik – but you can always resort them locally because you have the metadata.
+
+Dominic – I don’t have problems with resorting, I just need to know what the library wants, which I’d prefer to have through the protocol than by email requesting customisation. Most of my enquiries are emails requesting special things that a library wants us to do.
+
+Fredrik – I just think that the sort order can be a little complex. On our system, if a user subscribes to more than one title, the sorting order is grouped by title, then sorted by issue date.
+
+Dominic – that’s a good example where they requested the player to resort, so the content list and player list are different.
+
+Edmar – I don’t think we can sort this in the protocol. The libraries can have a preferred sort order and the players can override the sort order, I don’t think there is a problem here.
+
+Dominic – I was just looking for an option for the library to tell us a preference regardless of the contentlist order. Right now many are requesting different sort orders to that presented. 
+
+Fredrik – I think in that case it is the libraries that are doing the wrong thing to you. If the libraries would like the users to change this they should present the users with the option which would be reflected in the contentlist order.
+
+Dominic – I know there are other options, I just know libraries have a tendency not to follow the spec perfectly, and then rely on the player to make custom modifications to accommodate special cases. 
+
+Fredrik – perhaps what we need to do is clarify in the protocol that the servers should present the material in the correct order.
+
+Dominic – if we can agree between the libraries that the contentlist will ALWAYS be the order of presentation I would be a happy man – but I doubt it would solve that requirement.
+
+Fredrik – Should we make any changes to the protocol here?
+
+Dave – do you have a proposal that would meet your requirement here?
+
+Dominic – my proposal would be to have a metadata somewhere which would define a few different sort orders, time and titles, then the libraries can define their preference. Then we would have just one parameter that would tell us that the library requires that kind of sort regardless of the content list. At least we need something in the protocol that clarifies the contentlist should be the order of presentation. CNIB is a good example, if books are manually selected by a user they are presented in the contentlist order as selected, but automatically selected books are alphabetical. 
+
+Jelle – might it not be simpler if the libraries always send the contentlist in the correct order?
+
+Fredrik – I agree
+
+Dave – so it sounds like that’s something we should clarify within the spec anyway. 
+
+Dominic – I could live with it as long as it is crystal clear to the libraries and we can reference it to say the contentlist defines your order, so any changes need to happen there. What I don’t like is to customise something for each library.
+
+Dave – I’m wondering if we’re missing an opportunity here to meet the requirements of libraries. Even if we focused their attention on presenting the contentlist in the correct order, is there something that they would still want?
+
+Dominic – maybe the acquisition mode is a good example, where a book might disappear from the bookshelf, and you might want to resort locally based on parameters that the contentlist would probably not support, when titles are gone from the contentlist a purchased book might be in the machine for a long time.
+
+Dave – in that instance would you be looking to the libraries to define the order of presentation?
+
+Dominic – if they want to do so, I’d call that an optional parameter to define a specific order, otherwise the machine would have some kind of default – typically by title, but if libraries want something else they can put that in the configuration of the server and we can follow that.
+
+Fredrik – personally I think all a server can do is say how the lists should be ordered which are presented to the reading systems, after which it should be up to the reading system to sort it.
+
+Dominic – I agree, but that’s not what they’re telling me. In most cases they have a specific requirement, I’m just trying to give them a method to tell me that’s not an email or phone call.
+
+Fredrik – this question is not about the order of the contentlist returned by the service, but how to order materials not on the contentlist.
+
+Dominic – partly, in some cases you’ll have both in the same contentlist, others disappear from the list after 30 days, so you have some that are in the list, and others that are not but still need to be maintained in an order. Lending is easier, but acquisition is more involved.
+
+Dave – is this something to roll to next week, giving Dominic some time to update the issue tracker with a proposed approach for libraries to define a contentlist order?
+
+Dominic – sure I’d be happy to make a proposal. 
+
+Action Dominic: add your proposal to the issue tracker for issue 35.
+
+Dave – we’ll revisit this next week.
+
+
+Issues 36 and 38 were discussed together.
+
+=== Requirement 36: Support for categorized content lists ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-36-support-for-categorized-content-lists https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-36-support-for-categorized-content-lists]
+
+What: We require the ability to group Content List items into categories. These categories would consist of data normally supplied as Metadata - eg. Format, Type etc.
+
+Use case: A device requests a content list which includes the data element the device wishes to categorise on.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/36 https://github.com/daisy/DAISY-Online-Refresh/issues/36]
+
+=== Requirement 38: Presentation of content ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-38--presentation-of-content https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-38--presentation-of-content]
+
+What: We require that a User must be able to control what is included in the content list returned by a Service.
+
+Use case: A User, with a high end device with subscriptions to many Services, likes to control what is being listed in the contentList response obtained from a Service.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/38 https://github.com/daisy/DAISY-Online-Refresh/issues/38]
+
+Fredrik – 36 and 38 are connected. 36 relates to grouping contentlist items into categories. We now have all the metadata in the contentlist that is important. 
+
+My question is if we need more metadata to provide this categorisation, should we in the protocol define the metadata to solve this issue.
+
+Dominic – there are already some categories for content, books, magazine, newspaper, others. Are we looking to expand that or do something different?
+
+Fredrik – in our newspaper service, would it be interesting to use the title of the newspaper as the category? In which case it would not be a predefined set of values.
+
+Dominic – something a library could define based on local naming and collection, or whatever.
+
+Fredrik – we need to be able to present this as known metadata, and then we could add some kind of filter to the getcontentlist where we could put these specific values.
+
+Dominic – this is a little like what we’re doing with the NLB content, we basically try to download all magazines and newspapers first, and then if there’s more memory remaining we look at books. So that’s at least one use case where this could be useful.
+
+Fredrik – does anyone have a suggestion for how we should encode this metadata? I’m not really sure what we need here.
+
+Dominic – my question is do we allow people to have local categories, or should we just agree on a certain number of categories and stick with them. If we just allow random categories it’s interesting in terms of segregating content, but doesn’t provide information about priority or anything else.
+
+Jelle – shouldn’t this be done in the dynamic menus, because they can reference getcontentlist so dynamic menus can define the categories, with every dynamic menu item pointing at a category list. Dynamic menus already have labels and audio samples, so everything is in place when using them.
+
+Fredrik – so you think we should define a question, getcategories or something?
+
+Jelle – if a library wants to present a list in categories, the default dynamic menu might be a list of categories the user can choose from, it’s up to the library. So the library can control how the content is presented, or the choices presented to the user. By using dynamic menus content can be placed in categories or groups or whatever.
+
+Fredrik – in the newspaper service in Sweden we use exactly that approach, besides the usual contentlist the user goes from the top element in the dynamic menus to browse each element separately as you’re describing. So for our needs we already have this.
+
+Jelle – if this is already possible by dynamic menus then we probably shouldn’t try to create a new method to do the same thing.
+
+Fredrik – does anyone think this is not possible to solve in dynamic menus?
+
+Dominic – the question is more, do libraries who have that requirement agree to use dynamic menus and all players then support dynamic menus even if it’s a very small player.
+
+Edmar – I agree with Dominic. At Dedicon we have genre lists for end users through dynamic menus, but simple players don’t use the dynamic menus so it doesn’t solve their problem.
+
+Fredrik – so one way to solve it would be to make support for dynamic menus mandatory. Any views on that?
+
+Edmar – I’m not against it, but know for example that CNIB is using only out of band services and not dynamic menus. Their system doesn’t even use dynamic menus, so you’re forcing libraries to implement dynamic menus as well, and that might be a problem.
+
+Fredrik – only if the material is so complex that it has to be categorised.
+
+Dominic – the burden is you prevent simple players from remaining simple, but that’s the danger. I’m not sure the problem is so important that we need to take the chance to raise the complexity of both the players or software. 
+
+Ole – I can see another problem, if you want to have the issue contentlist categorised you can’t use dynamic menus.
+
+Edmar – no but you can use dynamic menus to generate a contentlist for you.
+
+Ole – but if the library want to have the standard issue list categorised that’s not possible with this solution.
+
+Fredrik – if it’s only the standard issuelist then all items need to be on it, in that case it can be grouped by the service in categories.
+
+Ole – I don’t think that’s possible currently because the contentlist is flat.
+
+Edmar – but we are going to merge the contentlist with the metadata, so you get more detail.
+
+Fredrik – I think since we have more metadata in the contentlist you can do this in the client.
+
+Jelle – you can group items by books or category, but category is text so the player will need to use embedded TTS to convert that to audio, so we’re missing nice audio samples from libraries to go with categories.
+
+Dominic – also for multi-language libraries regardless of TTS or recorded, you can have the book in English and have a French player, it’s always challenging for users like in Belgium, Switzerland.
+
+Edmar – in the contentmetadata we have the category attribute which is used for main groups like newspapers, books or magazines, and you want to have an additional layer of grouping, so I think we should add an additional tag in contentmetadata to define the category or group name.
+
+Fredrik – I think that might be enough, as that can also solve the sorting issue.
+
+Dominic – I think it’s a good example of where you could put too much in there I’m not sure it will help anyone, but it would make a lot of work.
+
+Fredrik – I can make a suggestion and we can return to this next week, is this enough to have one category level, or should we have more than one level here?
+
+Dominic – a good question for libraries, do you want novel and underneath mystery and drama, and under newspaper want daily/weekly/monthly. It’s quite possible some would like that, but are we making this more complex for something that wouldn’t be used. 
+
+Fredrik – I would suggest we stick to one level of category then. So should I add this to the tracker and we revisit this next week?
+
+Dave – sounds like a great plan, so we’ll revisit 36 and 38 next week.
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+=== Change of meeting time ===
+In most of the countries that participate on the call we have now had time changes for daylight saving, with Australia moving forwards an hour and most other countries back an hour. In Australia the call now starts at 10pm, in eastern of North America it now starts at 6am. It’s not possible to find a perfect time for everyone to join this call because we have participation around the world. We’ll keep the time as it is for the moment, but if someone has a proposal for a better time we can review that.
+
+=== Feedback from DAISY Board meeting ===
+A short message came in via Andrew from the DAISY Board meeting to share with the group, just to say they’re very comfortable with the way things are going and have sent a message of well done to everyone on the group. 
+
+
+== Next meeting ==
+Monday 10 November 11am UTC.
