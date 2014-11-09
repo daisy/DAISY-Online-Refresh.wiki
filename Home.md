@@ -7,6 +7,8 @@
 
 The latest meeting minutes are available below: 
 
+* [[Minutes of the call 3 November 2014]]
+* [[Minutes of the call 20 October 2014]]
 * [[Minutes of the call 13 October 2014]]
 * [[Minutes of the call 6 October 2014]]
 * [[Minutes of the call 29 September 2014]]
