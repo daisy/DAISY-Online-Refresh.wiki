@@ -1,0 +1,224 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 17 November 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Jelle Martijn Kok, Dominic Labbé, Andrew Furlong, Per Sennels, Takuro Shiroki, Hiro Fujimori. 
+
+Regrets: none
+
+== Actions: ==
+Jelle – create a new Issue to capture the requirement on trigging an automated download from bookshelf content.
+
+
+== Progressing Specific Requirements: ==
+=== Revisiting requirement 35: Support for sorted content lists ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-35-support-for-sorted-content-lists https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-35-support-for-sorted-content-lists]
+
+What: We require the ability to specify the sort order of the content list returned by the service. Eg. Title, IssuedDate etc.
+
+Use case: A device requests a content list, specifying the sort on IssuedDate Ascending and is returned the ContentList in this order.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/35 https://github.com/daisy/DAISY-Online-Refresh/issues/35]
+
+Fredrik – last week we ended up with the suggestion that we could have a metadata from the server indicating to the reading system the preferred sorting order, mostly to suggest how to present old material, and I think that was what we decided on. What we left for today was to decide which sorting criteria we would support. Dominic has posted a few suggestions to the issue tracker, Alphabetical order, date, categories (books, newspapers and magazines). 
+
+Dominic – this were the categories I talked about previously from experience, there may be others. Alphabetical by title, date order of issue, categories – so someone might want newspapers then magazines. If anyone has any other suggestions let me know. 
+
+Fredrik – I’m thinking if we need something more complex, like firstly sort by newspaper or book, secondly sort by alphabetical order. It could be a bit too complex. 
+
+Dominic – I guess people would expect both, I guess categories, then sorting within those categories.
+
+Fredik – is this possible to specify, because some people would expect by date in reversed order. 
+
+Dominic – Alphabetical order is normally A-Z, but date could be latest to earliest, or earliest to latest. Newspapers make sense to have the newest first, but you might want a magazine to be ordered oldest first. So we could probably split dates into earliest and latest.
+
+Fredrik – perhaps this is so detailed we can actually work out the details when we write the specification later.
+
+Dominic – yes, the idea is simply to capture initial criteria. I don’t know if sorting by author and then by title would be interesting to some?
+
+Claudio – I think the main interest would be to sort by category, so magazines first then books. 
+
+Dave – you mentioned date by issue, but I think previously you mentioned some libraries list by date it was added to the bookshelf, particularly when people manage their own bookshelf.
+
+Dominic – its right that date could be when it was added to the bookshelf. I’m not sure if we have that information somewhere?
+
+Fredrik – I think we decided last time to add it, so we’ll keep that as a criteria also.
+
+Dominic – so we can split it earliest to latest or latest to earliest based on issue date, or in the order they were added to the bookshelf. 
+
+Dave – just to echo Fredrik’s comment, there will be time to fine-tune this later in the process, the purpose of this is simply to ensure we have the main building blocks in place. We already agreed the mechanics of this process last week, so this is simply to say there will be sorting criteria and they will be this type of thing. Are there any objections to us running with this as proposed?
+
+No objections recorded.
+
+Decision: Requirement 35 agreed with initial sorting criteria as proposed. 
+
+
+=== Requirement 22: Clarification of new vs. issued content ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-22-clarification-of-new-vs-issued-content https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-22-clarification-of-new-vs-issued-content]
+
+What: We require a Best Practice statement that discusses the use of New vs Issued Content with a view to promoting the Bookshelf style of implementation. i.e The Bookshelf will always show all content currently available regardless of if it has been downloaded to another device.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/22 https://github.com/daisy/DAISY-Online-Refresh/issues/22]
+
+Claudio – we briefly discussed 22 last week, and arrived at the conclusion that it would be beneficial to merge GetContentListNew with GetContentListIssued to a single request which will provide all of the content that should be on a bookshelf. Essentially that way we negate any ambiguity about the meaning or use case for New or Issued content lists, and unify the reading system behaviour around what should be done with this list. It was also suggested that we add an attribute to that which is last issued adding a timestamp to identify if the user has accessed the content and when. This is to inform download reading systems that the content has already been consumed in another device and should be downloaded again. It was also suggested that we add a special case of dynamic link menus to display previously borrowed content. This would enable a user to access the books they have previously read, which is a common feature in many libraries and it of particular use for students and researchers. I think this also resolves some of the issues around owned content which a user wishes to delete from a reading system, which can easily be put under that category as well. Last week we had some agreement in principle to this, but I’m open to any new ideas or issues with this approach.
+
+Fredrik – when should a reading system call issue content? 
+
+Claudio – I think we’re pretty much getting rid of the concept of issuing, but we’re adding the lastissued timestamp so the service can be aware that the content was consumed and when it was. That way we can pass the information onto other reading systems the user may be utilising. My thought was that this is for players which automatically download content, which only display new content, but I don’t think we’re issuing content in the traditional sense. 
+
+Fredrik – so what would be the requirement on the server? Would something be considered issued when a device calls GetContentResources.
+
+Claudio – correct. I think when a device calls GetContentResources then it is considered issued and a timestamp would be added to the server for it to pass on at the next GetContentList. In principle when the next GetContentResources is called it generates the timestamp which is used from then on. 
+
+Fredrik – sounds good. 
+
+Claudio – do you think there is any value in adding what sort of action was performed on that timestamp? For example a download or stream?
+
+Fredrik – Why not provide it if we have it.
+
+Claudio – when we’re calling GetContentResources we’re now adding the additional method hint which would indicate how this was consumed. I’m not sure we should add that as well to the requirement so the next reading system that picks it up knows what happened to the content. Perhaps there is a future use case where the reading system would want to perform a different action based on the previous interaction. If I last accessed content by streaming to a device, perhaps a downloader might still want to download it, however if I already downloaded it may not be applicable to download it again. Does this resonate with people?
+
+Takuro – in the player, when the content is being downloaded or after download, the player can already know the status of the content, so I don’t think the information if very useful for the player. 
+
+Fredrik – I think if it wold be useful it would be helpful to know which client downloaded or streamed. Perhaps it could be a bit too complex. I think it could be enough with just the timestamp.
+
+Claudio – I was mostly thinking about the conversation with Dominic last week, is the last timestamp sufficient for your use case or do we require more?
+
+Dominic – no, I think that’s ok.
+
+Fredrik – I think it might be good if perhaps afterwards you can specify here also that we count lastIssued from the GetContentResources call.
+
+Claudio – I’ll add that to the Github notes. 
+
+Dave – any objections to us running with this as proposed?
+
+No objections recorded.
+
+Decision: Requirement 22 accepted.
+
+
+=== Requirement 23: Clarification of new content items ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-23-clarification-of-new-content-items https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-23-clarification-of-new-content-items]
+
+What: We require a Best Practice statement that clarifies the definition of terms such as New Content Item. Eg. Is it a New Item on the Users bookshelf or is it a New item in the Libraries collection.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/23 https://github.com/daisy/DAISY-Online-Refresh/issues/23]
+
+Claudio – I think this is rendered obsolete by the changes made already in 22. Essentially this was asking the clarification of new content items. This could really mean two things, clarification on GetContentListNew or really what New means – as piece of content on the bookshelf or in the library. I have no idea how the new content in libraries would work, I would imagine it would be implemented on a dynamic link menu. Really clarifying that GetContentListNew is now obsolete because of the previous requirement unifying new and issued content. If anyone feels that there should be any further clarification on new items we can discuss that now, but I feel this is covered.
+
+Jelle – I’m a bit scared of removing content lists which are referenced in the old specification. I agree it is not clear what the list actually does, but when removing this list it might generate some backwards compatibility problems. It is indeed open, but I don’t think it is wise to simply scrap it for backwards compatibility.
+
+Claudio – this is more of an objection to the previous item than for this one, so I guess we’re back to requirement 22. I agree this breaks backwards compatibility, but so does many of the changes we have done. I think we took a view a while ago that we were going to break backwards compatibility with many of the changes we are doing, and this is just one of many things we’re doing which is different. I don’t see this change as deviating significantly from the previous spec, all we’re doing is unifying the content which was previously in two lists into one list, and adding the functionality which was in issuing content to an attribute of the items in the list. So if you want to know if a piece of content was previously issued that information is available as an attribute rather than having to make two calls for getting new content and issued content. 
+
+Jelle – I agree you could merge them and let the player look at the specific attributes, but I would ask why, simply reducing one call is not enough to break backwards compatibility. So I would rather leave the new and issued as two separate calls and issued list would always have an issued timestamp, and the new list might mean people can drop in content which needs to be issued. But I agree it looks like a duplicate, but it looks like we are simply moving the new content list for the sole reason of reducing one call.
+
+Andrew – won’t it complicate the spec if we introduce two methods of doing the same thing?
+
+Claudio – yes. Also I think it is not just about reducing the call, even though that is a good principle in itself, but the problem is traditionally that people have read the spec and implemented DAISY Online have struggled with the concept of what should in a new content list and what should be on an issued content list. Questions like what is new and what is issued have been common. As a result several reading systems have implemented this in different ways, and that has meant that libraries have had to work around some of the functionality issues. I think by unifying the content lists the spec will be clearer, and easier to implement for future services and reading systems, rather than having to use calls which are poorly defined and understood. 
+
+Jelle – I’m fine with the changes, but a bit wary if they are really necessary. If you think it clears the specification then that’s good. There may be other issues because we encountered libraries which use the new issues list as a list the user can choose from, so maybe 50 books which are presented for selection to be added to the content list. Other libraries use the new list as a list of books already assigned to a user but not yet issued, and automatically populated when a book is issued. So it is not clear what a new list does, but there is some meaning which is different for different libraries. So the solution might be better if we can clarify the new list rather than remove it, or split the new issue list into several versions, like books to be issued, or books to be chosen from. Downloaders are probably doing things automatically, but some interactive players allow the user to choose from an item on the new list. So I think may be too quick to remove the new item. 
+
+Andrew – do we know if there are services that use the new function? I know when I’m talking to other libraries about what they’ve implemented, there are many which have said to me they automatically issue content and don’t understand what the new function is for.
+
+Jelle – do we want to ask the libraries if they are happy to remove the new list? If we remove the new list we may prevent the libraries which use it from going to the new protocol.
+
+Claudio – from my point of view with all of these changes we’re introducing things which may affect current users. Those who have an online service were invited to be in these sessions. I don’t think this is a change large enough or so different from those previously agreed that we need to engage in a wider consultation than we have before. The same argument could be made for many of the requirements we have already agreed. At the same time I feel that you’ve described the exact reason why this change needs to happen, libraries using new content in ways which were not anticipated or defined in the standard - presenting new material which has been added to the library as a branch of the content list. That’s exactly the kind of confusion that can arise from having issue content lists which are poorly defined. This is not beneficial to any of us because there are quite a lot of reading systems that are going to perform poorly for that scenario, or require customisation for specific libraries. My opinion is that new content that is not user specific, like a list of new titles added to a library, which for us could be 200 books per week sometimes many more, I feel this content belongs in dynamic link menus, that’s how the protocol was envisaged, and presenting large lists of content that are not user specific should be outside the getContentList commands and have a specific dynamic content list for that service. Any service that wants to present the user with a list of new titles added to the library have a method to do that, it’s not the same function but removes the ambiguity of the content calls. 
+
+Fredrik – I agree totally with what Claudio just said, it certainly belongs in the dynamic link menus. I feel that what should be in the content lists is just the users books, not all possible other books. What we could consider would be to define a few predefined questions for the specification that would mean different lists. 
+
+Jelle – I agree, I think that large lists should indeed be in dynamic menus. I just opened the specification (1.0) and the new list is marked as being for out of band content selection method, so if a user contacts the library to add a book to a bookshelf, then the new added book should appear on the new list.
+
+Fredrik – if it is for out of band selection I think it’s correct that we merge these two lists. 
+
+Jelle – you mean when a library is contacted it is issued anyway?
+
+Fredrik – not issued, but on my list. I’m not sure that issued list is the best name for the list, perhaps we should call it something else GetBookList, “issue” is confusing in this scenario as it now contains issued and non-issued content. 
+
+Jelle – more like Bookshelf
+
+Claudio – yes, GetBookshelf, and essentially everything would be unissued unless is has a last issued timestamp. That way a reading system can know if a piece of content is “new” and never been touched by a client, or it has been used before because it has been issued to a client. I don’t think this is better served by two calls, when it can just be an attribute on the item. 
+
+Fredrik – yes, I think so too.
+
+Takuro – so that means even if the book is in the issued list, but unless the client calls GetContentResources the titles in the issued list are not considered lent to the user because the issued content is not yet called. Is it fine for content control on the library side? I thought that some libraries would like to control the number of lendings of the books, so the server may think that books in the issued list are lent titles.
+
+Claudio – excellent question. I think this makes issued content more meaningful to libraries, because previously we had issues where clients would get content onto their bookshelf and not consume it. For automatic content allocation, even if a title isn’t accessed by a user it is still traditionally counted as a loan. What this does is only issues titles at the point a user chooses to access it, and if you choose not to access it, it doesn’t count as a loan. That way I can tell if a member returned the title without issuing it, that they didn’t consume it, they didn’t like it and it doesn’t count to my statistics. So I think it gives a more realistic picture of what the user does with content.
+
+Takuro – in this case how do we think, if the user selects the book through the dynamic menu and places it in their bookshelf, at that time the user will not be able to read it, but has indicated they are interested in the title. I thought that when the book is on the bookshelf then the title is already gone. 
+
+Claudio – from our perspective an issue of content happens when a loan takes place. So when the book enters the bookshelf is not necessarily when the loan takes place. The bookshelf is more like an actual bookshelf, and a title doesn’t count as a loan until you choose to consume it. But that’s my view.
+
+Jelle – I now see the difference, you are wary for players which issue all content that are given to them. I agree, and this way if you present a player with a bookshelf containing issued and non-issued content then it will only be issued at the point of download. Is that what you mean?
+
+Claudio – yes, essentially the concept of issued doesn’t play the same was as before. Instead of all content on your bookshelf being issued, the only thing that tells when an item is issued is the last issued timestamp. This does not change presentation of content in the player unless you choose to change it. There are some players that might choose to download non-issued content automatically, issuing it. This preserves the functionality but transfers the task of issuing content until the moment the user starts consuming it. I think that’s a more realistic way of visualising a bookshelf, say I login to a service with a streaming player and choose to consume one piece of content from my bookshelf, at that point the one piece of content becomes issued, but the rest of the content on my bookshelf is still unissued, so any other device will know the rest of my titles have not been touched, so the normal activities can be performed on them. In my opinion it’s a more authentic way of looking at content based on the client is consuming. Content gets into people’s bookshelf by different means, not only dynamic link menus, sometimes a call to a library who manually add titles to a bookshelf. I don’t think it’s meaningful for those two actions to result in different outcomes. Either we have content that is always issued, then the last issued timestamp becomes meaningless, or we have content where issued means a user has accessed it. 
+
+Fredrik – I think there’s another thing also, for a service I think it might be interesting to remember when a call to getContentResources has been made, perhaps the service should only consider a new issue when it comes from another device, with a different serial number. Because a specific device could call getContentResources a number of times for the same item, but it’s the same document on the same device, so a single issue. But if the same user credentials were used on two devices, it could be interesting for the server to identify when the second device accesses the content because this is actually a second loan. But all that information is already available in the protocol, there’s nothing which needs to be added to the session. But that’s a way the service can track which device is performing the issue. 
+
+Claudio – I agree, I think that information would be valuable to some services to be able to analyse what is happening to their content. I don’t see a use case for adding multiple getContentLists to build a bookshelf, I think we agree that belongs better on a dynamic link menu. 
+
+Fredrik – is it in scope for us to define a standard name for a question that presents the new materials? For example a new book question.
+
+Claudio – it could be another on similar to the previous content which has been loaned, a similar list like that. If it is of interest to libraries there could be a name for it, and it does seem there is one library that Jelle pointed out would like that, so I don’t see why not define it as a place. Normally what we do is send a monthly newsletter with new books available, but I can see this new dynamic link menu being used by many libraries. 
+
+Jelle – you were talking about an identifier that was called bookshelf, which merges the issued and new? I think that is a good idea, and isn’t also possible to add an identifier that says download or we can split the list to identify books to be downloaded, perhaps even presented in the order to be downloaded, so you get more control of the behaviour of the player. Just an idea.
+
+Fredrik – I think we have already done this. On a previous call we added metadata to contentMetadata for each item to indicate download, streaming or both. 
+
+Jelle – that was about permission, this is more about giving a hint to the player, for example to indicate content for automated download at night. 
+
+Fredrik – how would this work for a user with two devices? The first one would download, but the second would not. 
+
+Jelle – It could be handled by the serial number, but I think that might be out of scope. If there a real use case for this, do we want to burden the library with every book being downloaded twice? I guess we could handle this differently so it content would only appear on one device? I don’t know, it’s a difficult scenario. 
+
+Fredrik – this is one of the problems we have had in Sweden, because we had devices looking at the new list and only download what was on the new list. If there are other reading systems connecting with the same user credentials that issue the content and move them from the new list, the first device then didn’t download anything. So it could be dangerous to have that kind of instruction, at least if you want to be able to have multiple clients. 
+
+Claudio – I think what Jelle is proposing is possible, when we introduce the concept of adding a stamp when content gets issued, then it would be possible to assume that best practice would be that a reading system only downloads again things that don’t have that stamp. So content which hasn’t been called before gets downloaded, and something which has been called before gets ignored. That’s a possibility for best practice to prevent multiple devices downloading the same content twice. It’s not a catch-all and is prone to problems, for example partial downloads. On the other question, yes we added the download enabled property to titles, but what is being suggested here is a list of content which has to be downloaded by the player if it supports the feature. It sounds like a useful feature for automated devices, like players that work on a download basis only and would prefer to download the content before it is presented to the user in the bookshelf. It has complications, and I’m wondering which service works this way? Jelle do you have one in mind?
+
+Jelle – no. I’ve not come across one, but primarily because we don’t do automatic download, we always let the user decide which books they want to download. So these scenarios don’t apply to us right now, but we have thought about automatic downloading, switching the device on at night, or on a PC application which starts on schedule and downloads the books to be downloaded. It might be an idea to implement a download identifier to support this.
+
+Fredrik – I think it’s good if we stick it to the download clients. If you are a user and happen to have two download clients, which is really unusual, then it is probably correct that both download. 
+
+Jelle – I think the scenario of two players download is quite complex. When one of the two players returns the content then what should the library do? Should it know it has been issued twice? Difficult scenarios, and two players issuing content is much harder.
+
+Dave – it feels like this is certainly something which we need to progress, but it has deviated away from the requirement we have on the agenda. Is this something we need to document as a new requirement and come back to?
+
+Jelle – I would like to give two options for the bookshelf and download options and see how that progresses this week. 
+
+Claudio – the download list does sound like a new requirement to me, so perhaps we should focus on closing 22 with the method we have right now, and add a new download list requirement.
+
+Jelle – ok, that’s fine. I think it’s fine to merge Issued and New, but not then give a new name is what I would suggest. So we get a merged version of issued and new and we could call that bookshelf.
+
+General agreement.
+
+Dave – does that change where we got to a few minutes ago on 22? We agreed to merge the two lists, so are we clarifying the name?
+
+Claudio – yes.
+
+Dave – ok, so in terms of 23, I think this has been a very useful discussion to have, and I think it’s good for us to be challenged on some of this. One of the objectives behind establishing this working group was to try and unify the behaviours of different library services, and this is one area where new content lists have been implemented in different ways, which I think for me presents a fairly strong case to remove that behaviour completely so that it eliminates the different implementations. What it has highlighted is that there may be people implementing solutions which we’re not currently aware of, which we may not have catered for in merging the two lists. Claudio was right, everyone has the opportunity to participate on this call, so I will circulate a note in the minutes of this call suggesting people who are using the new content list in a way we haven’t described we would be keen to know to ensure that functionality remains available in the new protocol. So if we leave 23 open for this week, we can capture any new undocumented behaviours in this space. 
+
+Claudio – I think that would probably be the best approach.
+
+Dave – so we’re going to have a new requirement around trigging automated download, who wants to have the first pass at that?
+
+Jelle – I can start a new issue for that.
+
+Dave – great we start with an issue and number it as a requirement in time, thank you.
+
+
+=== Setup of user credentials – automated authentication for standalone reading systems ===
+Discussion postponed to next week. 
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+-
+
+== Next meeting ==
+Monday 24 November 11am UTC.
+
