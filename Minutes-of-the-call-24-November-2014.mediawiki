@@ -1,0 +1,176 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 24 November 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Jelle Martijn Kok, Dominic Labbé, Andrew Furlong, Per Sennels, Takuro Shiroki, Daniel Ainasoja. 
+
+Regrets: none
+
+== Actions: ==
+Dave: add the “setup of user credentials” to Github.
+
+All: continue the setup of user credentials on the issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/45 https://github.com/daisy/DAISY-Online-Refresh/issues/45] 
+
+
+== Progressing Specific Requirements: ==
+=== Setup of user credentials – automated authentication for standalone reading systems ===
+Details circulated with the agenda.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/45 https://github.com/daisy/DAISY-Online-Refresh/issues/45]
+
+Dominic – Jelle and I exchanged emails about the requirement to automatically authorise a device and put out the document which has been circulated. What we tried to do is find a way for libraries to authorise a device at a distance without the need to send a file via email. We’re definitely targeting those who are less tech savvy. A user would receive a player, either direct from the library or from a manufacturer or representative. Then they call the library to mention that they would like to get their books online, they provide details of the player and serial number. The library would then be able to create a file which contains the username and password for that user, and the file would be encrypted with the public key for that device – which is a mechanism that at least some manufacturers have been using for NLS in the US, so it is only decryptable by that specific device. Of course at that point that file could be sent by email, for those who have access, but we also talked about a mechanism where devices could automatically find them. So each library would have to create a location on their server, where they could place the file and leave it in a device name or folder – to be determined. Then the reading system, once in a while, or when instructed to do so, would look there to see if there is a file for them, and if so would get the file, decrypt it using their private key and apply the configuration to the device using the username and password inside the file. So the idea here is that we need a bit of security, but also to derive the device at distance, and the only way it can be done in a way that really is secure is by using keys so this is what we propose. Some libraries will not be interested, those that deliver players themselves already configured, so we see this as optional mechanism for those that want to authorise a player at a distance. It might be interesting where libraries don’t pay for the devices, where people have to get their device, or where a third party is paying for the device. It allows organisations who are changing their service, for example adding a newspaper or magazine server, they can authorise an existing device. In the document we have presented what an authorisation file could be, how the library could obtain the public key – each manufacturer would have to put all the public keys somewhere so the libraries could obtain them. The libraries would need to encrypt their authorisation file, and place it on the server then the player would, either on request or periodically would look for a file for them, and if so would obtain and decrypt the file. We could have a centrally stored manufacturer definition which could be available to libraries, we’ve included a sample of that file with a few manufacturers, and this would expand as companies new launch devices. We left three questions at the end, the first is if manufacturer lists should contain models, just in case serial numbers are not unique. Some have serial numbers that restart for each device, others have 100 percent unique numbers. Personally I think we should keep the model because it gives a little more flexibility. The online service selection, it might be best to only use the service uri and not the title, so the library can change the service. Jelle was suggesting that we could also add a comment to the DAISY Online protocol, this way the library would only add one function to their DAISY Online service. This is the result of our discussion. Personally, Humanware is not pushing to have a centrally authorised device, but if there is library interest, I think this is a simple yet secure as possible, so it would be implementable. 
+
+Per – at NLB Norway we think this a very good idea, it solves some problems Dominic mentioned about different agencies handling players and content. A mechanism like this would definitely improve the situation for us in Norway – so strongly supported.
+
+Dominic – Just to mention we have been using that in our player for NLS and user reaction was great because they make the phone call to the library and by magic their player gets authorised within 24 hours. It’s a powerful use case.
+
+Fredrik – I also think this is a good idea, I’m definitely in favour. I think it would be a much more secure way of exchanging this information. Regarding the question in the end about the return from the DAISY Online server, I think it might be best included in the protocol as a function. But I’m definitely supporting this. 
+
+Dominic – if we can include that in the protocol, then we probably need an additional file, maybe stored on the DAISY Online server where all the services can register so all the players can learn about new services and then look somewhere for possible authorisation. In the player we might also have a way for users to check if they have authorisation for a service. If a few years down the road there are 50 different services out there, the players would need to look at all those different servers to check – it might not be the most efficient way, especially checking countries outside your own. So we might need to prevent an explosion of services for devices to query. With NLS we do that the opposite way, the keys are stored at Humanware, so the player only looks at one place. I’m assuming Plextalk is doing the same things as well. The only caveat I have is performance wise we need to ensure we don’t have the players checking multiple servers to see if something is waiting for them in terms of authorisation. 
+
+Fredrik – perhaps a combination would be good. So a centrally stored list of services, with a list of languages, country etc. But then when you make a call to a service, perhaps that call can be made as a DAISY Online request. 
+
+Dominic – that’s a good idea, we just need to ensure the implementation doesn’t impact the players, especially in countries like Germany where services are regional that could easily become a large number of DOD libraries. 
+
+Claudio – we already have a method described for doing something like this, is your proposal to replace that method with this new method, or to add this as a second method to accomplish almost the same means?
+
+Jelle – it was based on your idea, we just thought about taking it one step further, so it might replace the previous idea. 
+
+Claudio – because there are quite a few things that have changed, one of the weaknesses with the original idea was the lack of encryption, which meant it was a less secure method than this proposal. But there are a few other aspects which have changed. I think the original method was quite strong in everything except encryption, and I’m wondering if the encryption is really needed at this stage? Humanware and Solutions Radio are clearly comfortable with this as a solution, is Plextalk on the call and do you have comments?
+
+Dominic – in my case when I started to talk with Jelle I think security is important as long as it doesn’t come with a big overhead. I started with the idea that many devices support NLS which requires PDTB2, so what we have here mainly the same technology as PDTB2, public and private keys, so this is basically reusing part of PDTB2 to achieve a goal here. So many devices already support this type of encryption, and I know NLS and a library in France also uses this mechanism, and I remember a couple of other cases which are more lightweight in terms of PDTB2 implementation. The last thing as a player manufacturer we want when adding security is a security leak when we already have mechanisms which could prevent that without too much overhead. 
+
+Jelle – we could choose to make it optional for the library, so the library could decide to encrypt or not, making it easier for some libraries and they can always add encryption at a later date.
+
+Dominic – from my experience with libraries I would say the complexity is usually about the lack of available tools. I think if we made a free public tool available to encrypt the keys that would probably solve that. 
+
+Jelle – I fully agree. I think we should help libraries with this implementation.
+
+Dominic – and if libraries don’t want to use security, I would say sending username and password without security is like not needing to use passwords. As soon as you decide to use security it needs to be done securely. But I know some libraries do not use passwords now for DODP, just a user number which could be sequential, so open to abuse.
+
+Andrew – because this involves a feature change on the players it would be good to hear from Shinano Kenshi.
+
+Dominic – I agree, and the good thing is they already support PDTB2 for NLS in the US, so I’m assuming they already have related technology in their devices.
+
+Jelle – I think it should also be optional for players as they can be configured by other means. This is just an easier way to support configuration. If a manufacturer does not want to support it they should have other means to enter the username and password.
+
+Dominic – there are clearly other cases, where libraries have just an identification number instead of username and password, and when you have a password with a phone keypad, I understand that in that case everything you mentioned is replaced by a person on the phone giving instructions. I understand it should be optional, but as I always say for a player there is no optional when you have customers who want a feature. 
+
+Takuro – I would like to suggest, when this document proposes a new way to communicate between the client and server to exchange information like the device serial number or security encrypted user credentials, I propose that we can utilise the DAISY Online API for this. For example set reading system attribute could include the serial number or other device information. Also when authorising the key exchange some additional parameter could send the credential information. We could upload the public key from the client to the server, then we can complete this process using the DODP API. That way implementation should be the minimum based on the existing server system. Also there is a requirement to store the user credentials before downloading the client, but when we use the DODP API we do not need to prepare a specialist server, but can send data based on the existing system, so a little easier. 
+
+Fredrik – I think this is a good idea, and prevents the need for a global list of public keys, they can be exchanged within the protocol, and you then only need a public URL.
+
+Claudio – I also agree, I think it gets us closer to the original proposal.
+
+Jelle – I probably missed some details, perhaps Takuro can document the proposal. I missed how the certificates can be exchanged.
+
+Takuro – I can write down the idea of utilising the API and circulate.
+
+Jelle – I missed, if there is a new manufacturer or player, how does the library have those keys?
+
+Takuro – that’s why we need the new API to upload the new public key from the client to the server. 
+
+Jelle – oh, you mean the manufacturer uploads the public keys?
+
+Takuro – the client uploads the public key to the server. So the order of the API should be user id, password and set reading system attributes, and also set the public key from the client to server. Then the server can prepare the encrypted user credentials, after that the player may call getKey or getCredentials through the API to get the prepared credential information. This way the new device could be verified on the server side. 
+
+Jelle – I’m concerned that this is not secure because if any player can upload their own public key then the whole system of public/private keys falls apart. A reading system is not allowed to send a public key because it is required to be trusted. At the time the player uploads a public key it can claim to be a brand player that it is not, bypassing trusted security.
+
+Dominic – if a player that connects can send their own public key, it’s like using a false passport. The idea is that the keys are not given by the player, they’re somewhere everyone knows where to look and knows it is a trusted source, so if they have a fake player even if they stole the public key they are definitely not able to get the private key. The whole idea of public private keys is you get them from somewhere else and are part involved in the transaction. Having said that, there’s nothing to prevent a library from storing them locally, in the case of NLS we have a public repository, the same with Learning Ally, they get our keys and store them locally somewhere, so it’s a fairly easy mechanism. We could find a way to use DAISY Online as much as possible, but we will want to maintain it in a secure way, otherwise what’s the point. The whole transaction could be DAISY Online, it would just mean that the library would have to get the public key from somewhere, which at some point will be the manufacturer. There shouldn’t be that much for the libraries as there shouldn’t be that many new manufacturers, at most a couple of new devices per year, so at that time you would get a new repository of public keys to introduce in your server.
+
+Takuro – I see.
+
+Dominic – but as suggested it would be good to see your written proposal and we can revisit this again next week to improve that is on the table through agreement between libraries and manufacturers.
+
+Jelle – this way a first proposal, so completely open to new ideas. 
+
+Claudio – originally we had proposed a central repository of services that was maintained by the DAISY Consortium. Equally this could be a central depository for keys from manufacturers. Perhaps we should use the same mechanism we use for service discovery for device discovery. But we are running in circles here because if someone wants to hack this system I think then can, it’s not 100% secure nothing is. But if we store the key URLs in that central depository that would achieve the separation of the player sending the key and the trusted source. But keep all the rest of the comms between the player and the service in the DODP API as Takuro described. So just removing the keys and creating the central resource might achieve this goal. 
+
+Jelle – we already added this on the proposed spec on page 3, centrally stored manufacturer definition.
+
+Claudio – I’m just proposing we merge that with the service discover, since they are both serving the same purpose. We created the system to facilitate discovery of services and automatic configuration, it might resolved any problems about new players and how they are made available on a list. It would happen on the same basis as the other list, the Consortium would manage what is a valid reading system. 
+
+Dave – it feels like this is a useful discussion to document on the Wiki under a new issue to continue these thoughts, and then as suggested bring this back next week. Claudio does this affect requirement 1 which we have closed?
+
+Claudio – this proposal will influence requirements 1 and 2 I believe, so we really need to continue this discussion to see how they might need to change. I would like to see Takuro’s workflow to see how that differs from what was proposed in 1 and 2, then we can try to find a mutually agreeable solution using keys and preserving some of the original DAISY calls. 
+
+Dave – ok, so we won’t touch 1 and 2 at the moment, but can revisit those as required. I’ll create a new issue straight after this meeting and if Takuro can add his comments for us to progress the discussion next week.
+
+
+=== Requirement 23: Clarification of new content items ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-23-clarification-of-new-content-items https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#requirement-23-clarification-of-new-content-items]
+
+What: We require a Best Practice statement that clarifies the definition of terms such as New Content Item. Eg. Is it a New Item on the Users bookshelf or is it a New item in the Library’s collection.Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/23 https://github.com/daisy/DAISY-Online-Refresh/issues/23]
+
+We discussed this at length last week in agreeing 22, and a whole bunch of requirements surfaced in the process. We discovered that some people were using GetContenListNew in ways that were not defined in the original spec. In the end we concluded that for the sake of consistency of implementation it would be important to merge the two lists resulting in a GetBookshelf type command instead of having both New and Issue, but introduce new functionality to properly support the use cases that libraries wanted. One of those use cases was a special dynamic menu to present the user with new titles to the library. One of the thoughts that came up when we were discussing this last week is around the meaning of GetContentListExpired. Since we’re talking about merging New and Issued content lists, we thought that the same thing should happen with GetContentListExpired, and if it has any meaning. Currently we use GetContentListExpired to say to the reading system you shouldn’t have this book anymore. With the changes agreed so far we passed the responsibility of deleting expired content to the expire time provided in the content resources. Therefore, in a world where you have multiple devices connecting, what meaning does GetContentListExpired really have, do we need to have it there, and if so should it be merged with Bookshelf? Any thoughts?
+
+Takuro – we are using GetContentListExpired to return the content, when the book exists in the expired list currently DAISY Online requires the client returns all expired books to the server and are required to remove all expired downloaded titles from the device. If the expired list removed that means books that are not listed on the bookshelf should not appear on the device, so players may not be able to return the books, however players should still be able to remove the titles which are not listed. So if the protocol does not require the return of expired books, then the player can follow the titles that exist on the bookshelf.
+
+Claudio – essentially that’s the model we think we should move to. When you call getBookshelf you are presented with a list of titles that should be there, obviously expired content will not be there and should not be presented to the client. The question about what should happen to books that were previously downloaded, we moved the expiration time into another function which now must be enforced by the player on the expiry time. If we actually have the function already isn’t GetContentListExpired duplicating that function? Also, with multiple devices, if content is downloaded on my portable player and my desktop player, when I connect the first one and call GetContentListExpired it returns the content, but on the second player it didn’t return the content, so that needs to be picked up by the expiry date. We are really relying on the expiry date as an overarching function that should delete content from the players. Therefore I see very little application for GetContentListExpired in this model. The reading system no longer has responsibility to return expired content, the server simply sends a return date and the reading system is responsible for enforcing that. But you don’t need to return the content in the old way, otherwise you need specific bookshelves for each device otherwise it wouldn’t work. 
+
+Fredrik – I think the multiple devices is the strongest argument for removing the list, we have seen this here also. I agree, I think this list should be removed, it’s enough with the other function.
+
+Claudio – essentially we will be left with a simple command which is GetBookshelf, which presents the reading system with what is actually on your bookshelf, and no other calls need to be made. We’re turning three previous calls into one single call, and I think that simplifies the process a lot.
+
+Dominic –the only remaining interest in an expiration list is when you want something to expire but you didn’t know in advance. The purpose of the expiration list was to expire something that was not meant to be expiring, for administrative reasons, suspension of rights, copyright issues etc. Maybe it has never been used, but in the original protocol that was the main view of the expiration list. Just to be clear I’m not pushing to have that feature, I’m just recalling the purpose of the original function.
+
+Claudio – lets assume you borrow a title, after which there is an unscheduled desire to remove the content for whatever reason, the problem with using GetContentListExpired for this operation is it would only do this for one device, so it isn’t 100%. The content, unless already returned by the user, should still be in the bookshelf, therefore I think it would be safe to assume when being played back calls are being made to GetBookshelf, so you can adjust the contentMeta to provide new expiry properties for it. Obviously it wouldn’t work if content was moved to an external card, but that’s a minefield. I think this should be handled by the bookshelf itself. If it is content on the bookshelf it can either be returned by the user, or it can be in the client’s bookshelf, in which case it can have an updated expiry to immediately remove that title. 
+
+Dominic – sounds good
+
+Fredrik – I agree, because if there is an item which has removed from the bookshelf, the next time the call is made from the client it will notice it is missing and update contentMeta to get an updated expiry date. 
+
+Dominic – and you mention copying content, I would say we need the spec to be clear about allowing someone to copy to external media you are basically giving away content protection possibilities. Once on an SD card people will do whatever they want with your book. We just need to be clear that the lending mode with security and expiration cannot be combined with the ability to copy to external media. 
+
+General agreement.
+
+Dave – in summary where I think we’ve got to is requirement 23 has general agreement, and we’ve bolted in the expired content list, so Claudio can you give a one sentence summary?
+
+Claudio – the proposal is to merger getContentListIssued and New, and now expires into a user’s bookshelf. The previous functionality that was provided by ContentListIssued is provided by attributes which detail if the book has been consumed by another reading device, and we will append functionality to the dynamic menus to present the user with any new titles that have been added to the libraries or titles of interest to the user. Also we will be handling the expiry of content via the bookshelf mechanism. The responsibility of the expiry of content has been passed to the expiry date for that content. For content the expiry date is appended after the content has been released, it would be added to the same getBookshelf command which would pass an immediate expiry date for any content that needs to be removed from the clients bookshelf immediately. 
+
+Dave – that’s what we have on the table, any objections to accepting that proposal?
+
+No objections recorded.
+
+Decision: 23 accepted with amendments as outlined. 
+
+
+=== Multiple clients for one account ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Multiple_clients_for_one_account https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Multiple_clients_for_one_account]
+
+What: The documentation does not clearly specify how reading systems should behave when two or more devices are used for one account.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/40 https://github.com/daisy/DAISY-Online-Refresh/issues/40]
+
+Fredrik – this is close to what we have just spoken about. Basically we have already made a few improvements on bookmarks and lists, so I think we have done quite a lot to make it easier to use multiple clients. So is there anyone who has seen other issues with multiple clients which we need to cover here? I personally feel we have done what we need here.
+
+Claudio – I agree, and think we already introduced quite a few features that have covered the use case for multiple clients, in fact quite a few of the proposals have been taken forward with that in mind as we are now in a world where multiple clients are a much more realistic outcome. I’m quite confident we have covered most of the scenarios where multiple clients would break things. 
+
+Fredrik – anyone else? Otherwise my proposal is that we have already handled this requirement with the other requirements.
+
+Dave – I agree, I think this is something we have addressed in other requirements, and is probably an ongoing consideration as we move through this process. In that respect, are you proposing we close this as an active issue?
+
+Fredrik – yes, we can consider this a duplicate of others and maybe document what we have already done. 
+
+Dave – I’d be happy with that. Does anyone have any objections to us closing it on that basis?
+
+No objections recorded.
+
+Decision “Multiple clients for one account” closed as already addressed throughout other requirements and an ongoing consideration.
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+Face to face at CSUN – on an Editors call the other day this came up as a proposal, so this isn’t a firm meeting yet, but we previously spoke about holding a face to face meeting, just to highlight if we do hold one CSUN would be a good place to have it. As this develops we will obviously update everyone.
+
+
+== Next meeting ==
+Monday 1 December 11am UTC.
+
+
