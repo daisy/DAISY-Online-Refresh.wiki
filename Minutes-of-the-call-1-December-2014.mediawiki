@@ -1,0 +1,219 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 1 December 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Jelle Martijn Kok, Dominic Labbé, Andrew Furlong, Per Sennels, Takuro Shiroki, Hiro Fujimori.
+
+Regrets: none
+
+== Actions: ==
+== Progressing Specific Requirements: ==
+=== Setup of user credentials – automated authentication for standalone reading systems ===
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/45 https://github.com/daisy/DAISY-Online-Refresh/issues/45]
+
+Dominic – thanks to colleagues from Shinano Kenshi for the document they circulated. Basically my understanding from their proposal is to use different calls within the DAISY Online protocol. 
+
+Fredrik – I think it is a good idea to do it within the protocol, but I’m not so sure if it is a good idea to use existing functions, because it’s unclear how they are used and requires a fake login which is not needed. So I would be in favour of creating a new function in the protocol called something like GetAuthenticationkey which could take as a parameter the reading system attributes. This function could also be called for devices which are not logged in, and can be called any time. A specific function would make it clear what is going on I think. Otherwise I think it is a good idea.
+
+Jelle – I agree with Fredrik, I think it might be clearer to make it its own function call, and I think it’s a good idea to use the reading system attributes as input parameters to the function. 
+
+Dominic – I think there is always a risk to changing completely or extending the behaviour of current system calls, so I also concur that doing the same thing but with new calls would be less problematic. 
+
+Claudio – I’m basically with Fredrik, this proposal is quite good, it keeps us within the protocol which is great, however I think the only way it diverts from the original proposal which is in requirement 1 and 2 is that is requires a fake logon, but in proposition 1 we list an alternative on how to do this using a new command of GetUsercredentials as an operation, and we also reutilise SetReadingsystemAttributes for this operation. So basically we’re introducing new calls instead of preserving the old ones, but utilise some of the old ones that make sense. That said I’m not opposed to what is being proposed here, it makes sense and at least it keeps us within the protocol which is quite important.
+
+Takruo – I proposed this idea, however I now notice that from the server side creating the new API inferior to use the logon, then we also think it is good idea. Our brief thinking is that utilising the existing API has much as possible, and utilise the DAISY Online protocol to configure the credentials. Even if we make the new API do what our idea was based on, it is still our ideal.
+
+Jelle – there was mentioned a keyname DAISY Online Configuration, would that be one key which is shared to all reading system manufacturers? That might simplify some things, but would require sharing of a private key between manufacturers, which if it gets leaked could break everything. 
+
+Dominic – we have to remember that the specification is going to be public, and like the previous PDTB1 it was including such private information that required NDAs. I don’t think it’s a good idea to start with something that would require some private information – who is going to handle that? Who will do the NDA? What if the key gets leaked? I would definitely avoid using a generic private key, it’s defeating the purpose for me. 
+
+Fredrik – I don’t think that’s good either, it’s a very big risk. If the public keys are available, and If we have a specific method call GetUsercredentials and as a parameter we use the reading system attributes, the server will know enough information about the model and serial number of the device it should be able to look up the public key. I think it is enough that it will encrypt the credentials with the public key and send it back. Then the private key would be in the player already. I don’t think there is a need for anything more. 
+
+Dominic – back to the discussion we had last week, it had the advantage of saying the device is the device it claims to be because the public key I get somewhere else matches with the player. So it has the advantage of confirming the identity. It’s like scanning your passport and seeing a picture on screen from the passport office to check the passport details match. 
+
+Jelle – and the reading system attributes contain the serial number, model and the keyring. So if the player can send the reading system attributes it may be enough for the whole thing. 
+
+Fredrik – yes, I think that’s enough. 
+
+Claudio – I think last week it was proposed we keep a database of players together with the database of services, that would be used in the discovery service proposed in requirement 2. That should be enough to separate the public key from the private key and authenticate the player in the way we described in point number 1, that way we preserve the original requirement but essentially add the encryption. 
+
+Dominic – that seems reasonable. 
+
+Fredrik – I agree
+
+Takuro – providing the public key, it should be enough for this idea. Basically we agree with this. 
+
+Dominic – and in our case the public keys are already available publicly, so there is no problem for us. 
+
+Andrew – are we proposing that points 1 and 2 remain but with the addition of encryption?
+
+Claudio – correct, we would add the encryption conditions to points 1 and 2 so that we can pass the players public key through the discovery service. 
+
+Dave – does everyone feel comfortable enough that they understand the proposal? Or would it be helpful if it were summarised?
+
+Jelle – I think it’s wise to write down the details, because they are probably quite important here. I’m happy to contribute.
+
+Dominic – this is probably less simple than a few other topics that we already discussed. We have a good consensus, but the devil is in the details so let’s make sure we write it down and I guess revisit next week. 
+
+Fredrik – so should we reopen issues 1 and 2 then? As this would influence them.
+
+Claudio – I think we should close this issue (45) and update issues 1 and 2 with the new information. Really what we’re adding are small modifications so I think we can either reopen if people would like another week of discussion, or we can summarise now what we’ve just agreed and append that to 1 and 2. 
+
+Dominic – agreed, lets add that to 1 and 2 and close 45.
+
+Fredrik – I think it might be good to go through it next week. 
+
+Claudio – sure I’ll add these new features to 1 and 2. Just to summarise, we’re adding the encryption system to issues 1 and 2. It will be presented in issue 2 which is the discovery service, we will be passing the URL for different manufacturers for them to present their public encryption keys, and the set reading attributes for issue 1 is going to pass the players identity to the server. The server will use that players encryption key to pass on an encrypted key to the player during setup, which is issue 1. That’s essentially what we’re agreeing to, and the players will have their own private key.
+
+Dave – it feels like we’ve got agreement in principle and I agree with Fredrik it might be helpful to see that updated on issue 2 and reflected in issue 1 where relevant, then we can bring it back for a final signoff next week as Dominic suggested. So I can close Issue 45 as it is no longer applicable as we will see it reflected in updates to Issue 2. 
+
+
+=== Requirement 31: Support for service outage ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_31_Support_for_service_outage_information https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_31_Support_for_service_outage_information]
+
+What: We require the ability to inform the users of an outage.
+
+Why: This is required to support general service maintenance improving the overall user experience.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/31 https://github.com/daisy/DAISY-Online-Refresh/issues/31]
+
+Fredrik – this requirement was proposed to communicate maintenance work, and there was already some discussion on the Issue Tracker about using fault labels for this. I have a question if this is still needed. In an earlier requirement we added the ability to add fault labels to any fault, so if the system knows that it is going to go down it could communicate that. One way to do it could be to introduce a new fault, like “unavailable” which could be returned in any call if the server has closed down, but once the service is down it is already too late. Any thoughts on having a specific fault to indicate the server is going down?
+
+Dominic – is there any benefit to this instead of an announcement? I’m wondering if there’s a message that the system will close in 20 minutes for the next 40 hrs, my player may not get the message in that time as we’re not polling every minute, in some cases not for hours when services ask us not to call them too often. I’m not sure it will be that useful with many players missing the announcement anyway. 
+
+Fredrik – is there anyone on the call who submitted this requirement? Personally I don’t see the need for this.
+
+Dominic – I think there is an interest if you know well in advance that you’re going to be down, but if you don’t know that far in advance the reality would be like TV broadcasting where they say they’re shutting down in 5 minutes and if you miss it you see a blank screen and don’t know what is going on. 
+
+Claudio – is there a case in this requirement to be able to do something when the service is down? For example our service is fairly complex system that requires quite a bit of infrastructure to run. Now if that goes down for maintenance, but is there a case for a simpler version of a service to broadcast a message if it is down? Just a suggestion
+
+Dominic – in many cases if a server is down it may be a connection issue, or server upgrade, just wondering if there are many cases where there is still a real machine that would be able to respond. Unless we allow when we discover a service to have a link somewhere else, just a plain http link that a player could look for if there’s a problem, on the website of the library for example. That’s the only way I can see a benefit, being able to look somewhere else on a server which should be up. Beyond that it’s probably a lot of work for all of us for something that will rarely work and be useful.
+
+Claudio – yes, I think this is not something that is achievable. Essentially something what would be good if we could push messages, which we can’t do right now, so I really don’t see this as working.
+
+Fredrik – I agree, we could be implementing a solution or write recommendations.
+
+Dominic – in general we have the announcement message, so any planned service disruption can be announced to a user if you know in advance. 
+
+Fredrik – so I think the suggestion here is not to do anything about this.
+
+Dominic – I would suggest we put some information for libraries that they can use announcements to inform users when they know about scheduled maintenance, but I don’t think we need to go beyond that.
+
+Dave – Any objections to removing 31 as discussed?
+
+No objections recorded.
+
+Decision: Requirement 31 already catered for with prior knowledge through announcements within the specification. Backup announcements when servers are down are currently considered out of scope.
+
+
+=== Requirement 24: Best practice for devices how to consume content ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_24_Best_practice_for_devices_how_to_consume_content https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_24_Best_practice_for_devices_how_to_consume_content]
+
+What: We require a Best Practice statement advising Client Developers on methods of how to best access and consume DAISY content for streaming.
+
+Why: To ensure client devices are developed optimised for streaming.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/24 https://github.com/daisy/DAISY-Online-Refresh/issues/24]
+
+Claudio – Basically I think this was born out of a need to indicate to potential developers not to actually download things in alphabetical order or certain other methods previously discussed, but to stream the content based on the DAISY structure. Obviously any system that wants to stream should be getting the NCC first and the HTML file if it exists, then download the necessary files SMIL files etc in the order in which they’re presented in the NCC. I thought this was fairly straightforward, but if this needs clarification in the specification we can add something to that extent. If there is someone on the call who requested this and has a wider requirement we can discuss this further.
+
+Fredrik – this one actually comes from MTM, and I totally agree this is all that is needed from us, because MTM has in their book service seen examples where clients are not downloading in a logical order, but instead downloading everything, and it causes an unnecessary load because many audio items will be download but most likely not used. Just an indication as you described is all that we suggested. 
+
+Claudio – I didn’t know this was occurring, but now we know I think we should tie this with the requirement regarding streaming, that in order for an action to be considered streaming it should function in this particular way, and not attempt to download everything from the beginning, otherwise it sort of defeats the purpose of what we’re trying to achieve with streaming. So I agree that this is very important that reading systems behave in a rational way when they stream. 
+
+Dominic – I don’t think it goes in the spec, but maybe in the best practice implementation that goes with it. It’s not spec more recommendation of efficiency. There’s many other things we can put there if we’re going that route. I see it as best in a different document.
+
+Claudio – I also see this as common sense, but it worthwhile remembering that not every developer that is coding a bit of software for a device implementing the DAISY Online protocol is going to be that familiar with the DAISY specification or how DAISY content works. So perhaps it is worthwhile adding some guidelines in that area, and while I agree it is a big Pandora’s box to be opening and we could add a whole bunch of other stuff if we’re telling programmers how to do their job, but perhaps in this case it is worthwhile tying that to the requirement about streaming, that a machine should only be streaming the content which is necessary for playback and not more. If nothing else because of the consequences of such an action is not a good one.
+
+Fredrik – I think you are right there, just because I think it’s probably programmers that are reading the spec and they are implementing just one feature, it could be good to have it directly in place there as a short recommendation. It’s a recommendation of course but it’s good to have it there so they don’t miss it. 
+
+Dominic – ok, as long as we’re not adding 300 of them which would make the spec much longer, but I agree this one is more important. 
+
+Fredrik – just some common sense ones.
+
+Dominic – just as long as we aren’t adding 300 more of them, when the spec becomes too big it’s more cumbersome. But I agree this one is important, as long as we don’t make it a regular thing instead of writing a separate document of good practices or information to implementer.
+
+Dave – ok, any objections to us proceeding on that basis?
+
+No objections recorded. 
+
+Decision: requirement 24 closed with a good practice comment added on streaming (requirement 6, or a more appropriate location). 
+
+
+=== Requirement 25: Clarification for OUT_OF_BAND ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_25_Clarification_for_OUT_OF_BAND https://github.com/daisy/DAISY-Online-Refresh/wiki/DODPRequirementsAnalysis#Requirement_25_Clarification_for_OUT_OF_BAND]
+
+What: We require a Best Practice statement on the meaning of OUT_OF_BAND along with more formal / strict guidelines on its implementation to avoid differing interpretations by service providers.
+
+Issue Tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/25 https://github.com/daisy/DAISY-Online-Refresh/issues/25]
+
+Claudio – this one is not as straightforward because not many people fully understand what OUT_OF_BAND means and what browse means, I couldn’t fully wrap my head around it myself because the specification is not very clear. Essentially OUT_OF_BAND in the specification says content is being added by an agent other than the user utilising a dynamic menu, so that could be a service automatically adding content to the bookshelf, or a phone call to a librarian, or a website to add content to your bookshelf. Browse on the other hand is a user utilising a dynamic menu to add the content themselves. So that’s my understanding of it, but others on this call might have different understands of what this means, but I’m trying to get to the core of what poorly named parts of the specification are actually trying to achieve. The best that I can gather is that we are trying to inform a reading system if a search function is supported or not, because in most cases the answer to the question of are you OUT_OF_BAND or Browse would probably be both. We have a website in which you can add content to your bookshelf, and in almost all libraries I know people are free to call up and request titles be added to their bookshelf, so I think by definition pretty much everyone would support OUT_OF_BAND as one of the methods. The real question here is if you are implementation of DAISY Online supports search by dynamic menus which is the draft of what browse is trying to get at. So my proposition here is that we replace the whole thing with a simple statement in the GetReadingsystemAttributes response about whether you support search via dynamic menus, and that is all the answer the reading system will need. What do people think?
+
+Dominic – there’s an important use case we’ve been seeing where some libraries use profile, they basically put a selection of books on your bookshelf for you, not something you select yourself, but auto-selected on a theme. They still expect people to be able to browse and select, so in terms of OUT_OF_BAND we have been seeing two different cases. One is every book in the Bookshelf is important to the user so we push those in the machine one after the other, in other cases when using selection people browse their bookshelf to select books, that’s the kind of behaviour that is not well defined in the spec, and we end up with people using the OUT_OF_BAND to do what should be best done with the browse mode and dynamic menus. CNIB being an example where on some devices they want the user to select the books on the bookshelf they’re interested in, and that’s a third use case between the regular browse mode where you add books to your bookshelf using complex menus, and the simple OUT_OF_BAND where somebody somewhere use a different tool like a PC or phone to add books which all get pushed in your machine without the need to choose. 
+
+Takuro – when the OUT_OF_BAND is indicated in the current specification, from the client OUT_OF_BAND means it has to issue the new titles to the issue list. So this is the meaning of OUT_OF_BAND for the client. I’m aware we discussed the old, new, expired lists merged into the one bookshelf, so after this discussion on the client side OUT_OF_BAND is already meaningless, because the old titles that are already in this bookshelf and client only have to issue when playback is started. On the bookshelf, books are added by dynamic menu or by the library, but this makes no difference to the client, the result is just the same if it is on the bookshelf, so I think we can group the idea of OUT_OF_BAND indication in the specification because the behaviour is the same. 
+
+Claudio – I concur with Takuro, basically that was what I was proposing, that OUT_OF_BAND no longer has any meaning since we dropped GetContentlist Issued, and also I don’t think that we can differentiate or need to, between content added by an agent, or the user themselves adding content from a website. I don’t think we can tell between those, maybe we could if we really wanted to, but I don’t see a particular use case for that compared with content that a user chooses from a dynamic menu. I don’t see how we need to differentiate the two, at the end of the day you have a bookshelf, and how the content got into that bookshelf is not really all that important. If a library has a system of automatic profile allocation, and the user agrees to this system, then it is assumed that the books the library has given you are as important as any other book, and if you don’t like it you are free to return it. If a library would like to push a large amount of content to the client which they may or may not like, then perhaps they should do it through the new system we developed – the new titles feature of the dynamic menus if they don’t want the user to have a very large bookshelf, but perhaps they should limit the number of titles allocated. We have such a system, and it works by adding 5 titles to a user’s bookshelf if the user has a profile on their account. So a user can tell us we like modern history but we don’t like a certain author, the system will select books they may like based on that profile, and a certain amount of them per day if the user has less than a certain amount on their bookshelf, so it won’t add 5 every day. So far we haven’t seen a need to distinguish those from books selected by the user. Does anyone see the need to differentiate?
+
+Fredrik – I agree with you on this. 
+
+Dominic – the only comment I would make is that some libraries want us to consume all the bookshelf automatically, and others don’t want to expend bandwidth so let the user choose, but it could be addressed for us on a case by case basis because it’s a configuration of the players, so the player could be configured to automatically download the books or allow people to browse their own bookshelves and tag the books they are really interested in. It’s a case we’ve been seeing in a few libraries. 
+
+Fredrik – the next requirement we will be talking about will be to have a download list, which could actually solve this, because if a library would like to enforce downloads they could simply add everything to the download list. 
+
+Claudio – is there a reading system out there that automatically downloads all the content on the bookshelf? Because of the reading systems we have used, the user selects which of the titles on the bookshelf they want to download. I don’t think the user would like to download a very large bookshelf of books they don’t want. While I could see that having an impact on the service as a matter of course. I would think that the user themselves would choose not to do it, since it would take them a very long time to download a large bookshelf they don’t want, and it wouldn’t help them find the books they do want any sooner.
+
+Fredrik – It is unfortunate that Dominic had to leave just now, I know that for our newspaper service we are always presenting the latest papers, and if there is a Stratus player connecting they will be downloading everything on the list. They are following the Newlist so we could modify that in the new Bookshelf, but everything is downloaded.
+
+Claudio – you could also control that with the new attribute we put on this to see if it has previously been accessed, so that it doesn’t automatically download everything, but it does sound like a work-around. I think we should go around that by adding the tag as discussed on getBookshelf indicating previously accessed content. 
+
+Dave – so the proposal Claudio was to remove OUT_OF_BAND?
+
+Claudio – the proposal I think we’re arriving to is to remove OUT_OF_BAND from the specification, and to replace it with an attribute which indicates whether search or basically a browse method is enabled on the service. This is purely to indicate to the reading system if the service supports search by dynamic menus, and we can rename that from browse to search so it is more meaningful. We can additionally discuss the recommendation for libraries to pass the previously accessed attribute if they feel they need to prevent something from automatic download, but perhaps that can be clarified in the following point. 
+
+Jelle – in the current spec there is already a supports search attribute which comes from the server which indicates that the server supports search, so this is not needed. 
+
+Claudio – so in other words we don’t need browse either?
+
+Fredrik – what was the purpose of this attribute in the original spec?
+
+Jelle – because search is performed through dynamic menus, this defines which dynamic menu options are available. So the default dynamic menu should be present if the service has dynamic menus, if it supports search there should be a search entry which returns the search menu to the playback system. So there are three reserved names: default, search and back.
+
+Fredrik – then I think this is good to keep this as it is.
+
+Jelle – I would also be conservative about reserving options, and think it might be good to mark OUT_OF_BAND as try not to use. 
+
+Claudio – what purpose do you see OUT_OF_BAND having now, because I don’t see a purpose for passing this tag at all.
+
+Jelle – I fully agree, we don’t use it because we always render it centrally, when feeding the URL to the player we also specify to our radio how it should behave to the server. I guess it is an indication how it should behave however we have found it to be untrustworthy so we always inform the player how to behave. 
+
+Claudio – in this case the primary action from OUT_OF_BAND was to issue the content, therefore I think we shouldn’t be keeping the content that is obsolete and confusing to people. I don’t see a good reason to keep this in the specification.
+
+Fredrik – I see this as a good time to drop something which is obsolete. 
+
+Jelle – I’m fine with that if everyone else is fine with it.
+
+Dave – any objections then to the proposal to remove OUT_OF_BAND?
+
+No objections recorded.
+
+Decision: Requirement 25 accepted as proposed, with OUT_OF_BAND being removed.
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+Potential face to face at CSUN – to be confirmed. Information about the conference can be found at:
+
+[http://www.csunconference.org/ http://www.csunconference.org/]
+
+
+== Next meeting ==
+Monday 8 December 11am UTC.
+
+
