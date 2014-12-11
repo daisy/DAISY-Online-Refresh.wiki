@@ -1,4 +1,4 @@
-= Introduction =
+__NOTOC__= Introduction =
 These are changes to the protocol to be reviewed for inclusion into a future version of the protocol which will involve more significant changes requiring more time and resources. These will therefore not be addressed in the current update.
 
 == REST related topics ==
@@ -11,4 +11,8 @@ These are changes to the protocol to be reviewed for inclusion into a future ver
 
 4. Ensure support for foreign language streaming for EPUB3 (EG: Arabic, Japanese).
 
+== Other topics ==
+5. Support for different Bookshelves for different Reading Systems within one user account. A User with multiple devices may want to read and manage different types on content on each.
+Discussed as part of a conversation on returning loaned and purchased content on the call Working Group Call 8 December 2014:
+https://github.com/daisy/DAISY-Online-Refresh/wiki/Minutes-of-the-call-8-December-2014#requirement-26-clarification-of-returncontent-for-purchased-vs-borrowed-content
 
