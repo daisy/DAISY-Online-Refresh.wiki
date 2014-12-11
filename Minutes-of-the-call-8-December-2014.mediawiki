@@ -1,0 +1,138 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 8 December 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Jelle Martijn Kok, Hiro Fujimori, Daniel Ainasoja.
+
+Regrets: Dominic Labbé, Per Sennels
+
+== Actions: ==
+'''Action Shinano Kenshi:''' draft guidance on best practice for searching via dynamic menus.
+
+'''Action Dave''': Add support for different bookshelves on different devices to the 2.0 ideas bucket.
+
+
+== Progressing Specific Requirements: ==
+=== Requirement 1-2 (previously discussed under issue 45): Setup of user credentials – automated authentication for standalone reading systems ===
+Issue Trackers: 
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/1 https://github.com/daisy/DAISY-Online-Refresh/issues/1]
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/2 https://github.com/daisy/DAISY-Online-Refresh/issues/2]
+
+Dave – this topic was discussed last week under issue 45, but as agreed it has been mapped across to issues 1 and 2. I believe last week we had an agreement in principle for the change, hopefully we can wrap this up this week.
+
+Claudio – I have updated issues 1 and 2 with the relevant information, primarily inclusion of the public encryption key which is now added to the discovery list which will be centrally hosted by DAISY. In it I propose information regarding the reading system manufacturer, optionally about the models the manufacturer supports, assuming the manufacturer wants to keep different keys for different models, and as a required field the encryption key address. I also updated requirement 1 to say the service provider will retrieve this list and find the device manufacturers public encryption key, encrypt the information regarding the user credentials with that key and send that to the players. Any questions?
+
+Dave – this is the third week we’ve discussed this on the call so I think we’re nearly there.
+
+Claudio – I agree, it is unlikely there will be any objections, but just to check if any details are missed? I did add the calls to the XML sample in issue 2 if people would like to look at those.
+
+Dave – last week we had an agreement in principle subject to these edits, if nobody has any comments or questions we can see if there are any objections?
+
+Jelle – one thing, it doesn’t describe the form of encryption in the sample. The encrypted data probably needs to be wrapped inside some CML which is base64 encoded I guess. So it might be useful to advise the format for the wrapping.
+
+Claudio – ok, I can add that to Issue 1.
+
+Dave – so, we’re back to any objections or final comments or questions, otherwise we’re going to call this as through?
+
+No objections recorded.
+
+Decision: Requirements 1 and 2 accepted as proposed with a minor amendment. 
+
+
+=== Issue 44: Support for download content lists ===
+
+What: A reading system may call getContentList() with download as identifier. A reading should do this if it connects to the library without any user interaction. For example: download at night or background process on a PC.
+
+Why: A library will explicitly know that any content items on this list will be automatically issued and downloaded by the reading system. It might give the library some fine tuning in presenting content lists.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/44 https://github.com/daisy/DAISY-Online-Refresh/issues/44]
+
+Fredrik – we’ve spoken about this previously as well, and it was brought up when we discussed the new GetBookshelf command and the intention here is to have a call that can be used by automatic reading systems that download everything. The suggestion has been to add a new call called GetDownloadlist for example. The question is if this is necessary, or if we could manage with what we have already. Because we have introduced with GetContentresources a methodHint where a reading system can argue if it is going to be streaming or downloading, but this is only a hint and may not be sufficient. One way to do this could be for the GetBookshelf command to also have MethodHints indicating if this would be a download or streaming, and if download the server can know and could take action and return alternate URLs if they wish. Do people think this is good to have as a separate command, or should we include it with MethodHint, but it is not as strong as a dedicated call.
+
+Claudio – Jelle can probably answer this better, but I think the purpose of this is not for the reading system, because if the reading system wants to download a selected list of content it has the means to. The spirits of this is mostly about enabling the service to tell the reading system that it wants a particular subset of a bookshelf to be downloaded automatically, perhaps in the background, as opposed to on request from the user or streamed. The methods we’ve got don’t address this, they simply inform the reading system of the allowed actions it can perform, but it doesn’t inform of the preferred action it should take. So basically we have a potential device which downloads overnight, or a software service that runs in the background on a PC that automatically downloads content for you. But the control here is from the service provider end, so in order to enable this I think we need an attribute in ContentMeta indicating what the preferred action for this title would be. When the device calls GetContentlist it get ContentMeta for all of the titles, and some of them would contain a new attribute which contains a preferred action, which could be BackgroundDownload or something similar. Jelle is this what you meant?
+
+Jelle – yes, it runs in the background or at night when the load on the libraries is lower, so at that time the player would download the content. It is an indication for the library that the reading system is in automated mode. You can imagine that the download list might be ordered in a different way, with newspapers first, or is more limited than the full bookshelf. You suggested that it might be an attribute on ContentMeta, but it might be one step higher, you could imaging the reading system informing the library after logon that it is an automated download system so if it requests a bookshelf or download list know that everything on the list will be downloaded. So this may be a reading system attribute because it is more global.
+
+Claudio – this sounds like something different then. You are describing a reading system that behaves in a particular way, presumably as a single function reading system talks to the server and informs it that it is an automated download type reading system, and requests the list of content to be downloaded. I think that the method by which we can tag content to be downloaded is a bit more elegant to reduce the number of lists. This allows for hybrid systems like a physical reading system which has this feature, the library might choose to allow some content to be downloaded and other kinds not. So I think it would be wise to allow such a reading system to the client but indicate to the reading system which titles the library wants to download automatically. I think this fits more with the method we have been describing, but if you would prefer to make it a separate call that would be interesting.
+
+Fredrik – I would be in favour of keeping it in the same call as you describe, but there is one thing mentioned, that possibly we would want another order to those items, but perhaps we could combine this with a new property or attribute in the reading system attributes where the reading system can indicate that it is an automated reading system so the server has the possibility to reorder the list, in addition to adding to the contentMetadata, we could use a combination. 
+
+Claudio – absolutely, that could be part of the reading system attributes, however I wonder if it is necessary, if the library know of the type of device perhaps just passing on the device name might be sufficient. For example if “Player X” behaves this way, when it connects and presents that name we know that it is an automatic downloader. Perhaps an attribute within set reading system attributes is a bit more elegant, that way the library doesn’t need to know what the reading system does, the reading system just informs the library what it can do, so I agree to adding an attribute.
+
+Fredrik – I think an attribute might be better because otherwise servers would need to know about all new reading system.
+
+Claudio – absolutely, I think the new attribute is warranted. 
+
+Jelle – I think this is also preferable, and supports hybrid players. For example a player that turns on at night and downloads content, but in the daytime you use it interactively. So the behaviour is not device specific, but could be a mode.
+
+Fredrik – so we have a suggestion to add an attribute to the reading system attributes where the reading system can indicate if it is an automatic device or not, and this could be a runtime behaviour so reading systems could behave differently at different times of day. In addition we would add a new property to content metadata for each item, indicating if it is for automatic download. With those two mechanisms we think it should be possible to support this automatic download behaviour.
+
+Dave – any objections to accepting this proposal?
+
+No objections recorded.
+
+Decision: Issue 44 accepted as proposed.
+
+
+=== Requirement 26: Clarification of returnContent for purchased vs. borrowed content ===
+What: We require a Best Practice statement to clarify ReturnContent usage for Purchased Content and for Non Loaned Content - eg. Subscription Issue. eg. the use of the RequiresReturn attribute and method ReturnContent. This needs to also clarify how content (Purchasable or Not) can be removed from the Bookshelf but still be available in the future).
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/26 https://github.com/daisy/DAISY-Online-Refresh/issues/26]
+
+Claudio – this is about best practice for borrowed or purchased content. Currently we have a system by which purchased content cannot be returned, similarly acquired content like newspaper issues cannot be returned. We don’t see a reason why we should prevent clients removing things from their bookshelf irrespective of how they acquired it, so the first part of the proposal is to enable all kinds of content to be returned regardless of being acquired or borrowed. The only difference is content that is borrowed usually has a return by date, whereas purchased content does not, but the user always has the option to return any type of content on their bookshelf. The secondary question is how does the user access again content which has been purchased but removed from the bookshelf. I think we have resolved this with the new history function in dynamic menus, where the user can see a history of acquired content. My recommendation here would be that content within that list which is purchased appears at the top of the list, so first to be presented to users. For reading systems that are not graphical that is probably the best we can do, but for more interactive types of reading system like an app or software, these would be displayed to the user as purchase content, and this can exist in content meta and be displayed in a separate list within an app for the user to access. 
+
+Fredrik – would there be any implications with purchased material if a user has 2 devices and they wish to return the content from one device, would the content exist on the second device?
+
+Claudio – with this type of content, if you return it from one device and remove it from your bookshelf, the assumption is that it has been removed from all devices which have an online bookshelf system – but it is not permanently gone, you can always get it from other sources. In terms of how you handle different bookshelfs for different devices it is an interesting question. I don’t think this is a use case we can support at the moment, but perhaps in a future version of the specification we can support something like that. My suggestion would be for a user to save content to an SD card if permitted, or leave it on the bookshelf for all devices.
+
+Fredrik – I would agree.
+
+Dave – as we have a couple of people missing from the call this week, should we tighten up the proposal for sign-off next week?
+
+Claudio – I would be comfortable running through the summary of what we’ve agreed next week and sign it off then. In summary we have removed the required return attribute, so all content is now returnable regardless of acquired, borrowed or purchased. The purchased content will be added to the user’s history at the top of the list, and tagged with appropriate meta to allow smart reading systems to display it as such. It is assumed that when content is deleted from one device it is gone from all devices, and the library can advise a client that if they which to preserve the content on a different device they should save it to an SD card. 
+
+Dave – thanks, we will revisit that next week. As a side note I will add support for different bookcases for different devices into the ideas bucket for subsequent updates.
+
+'''Action Dave''': Add support for different bookshelves on different devices to the 2.0 ideas bucket.
+
+
+=== Requirement 20: Best practice for searching via Dynamic Menus ===
+What: We require clear guidance on how to use Dynamic menus to support search functions also promoting a standard approach. This would cover support for subscribable content.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/20 https://github.com/daisy/DAISY-Online-Refresh/issues/20]
+
+Claudio – when preparing this I am mindful that Vision Australia has not implemented search by dynamic link menus, and neither has Sweden, therefore we have very little experience doing this, partly because the specification for this area is very complex and not at all clear. What we discussed was the need for a best practice guide for how to implement this, so I’m asking for someone who has experience in this area to compile such a recommendation for us to include in the protocol. I understand Japan has a very elegant implementation of search via dynamic menus, the public libraries in Japan use this all the time. So perhaps if Hero were willing to help us with that it would be very helpful. 
+
+Hero – the Japan public libraries implemented dynamic menus to search their book catalogue, so it provides a list of items, so we have experience of that implementation, so we can help on this item. 
+
+Claudio – excellent. If anyone else on the call has experience implementing this it would be really helpful if they could review the documentation if Shinano Kenshi is willing to provide us with best practice based on their experience in the Japan library. I think that will help other organisations such as ours with a consistent implementation of dynamic menus, and make the protocol much better defines so that all reading systems know what to expect.
+
+Hero – Just one comment, the dynamic menus define several question items, we have experience of dynamic menus except for multiple choices. But we are willing to help.
+
+Dave – it might be one of those situations where if you are able to start the document others may be able to contribute, but we need to start somewhere so thank you for your offer. 
+
+'''Action Shinano Kenshi:''' draft guidance on best practice for searching via dynamic menus.
+
+Claudio – suggest we leave this requirement open so it has visibility and others can contribute. I would call it closed in principle but I think it is better to remain open for the moment.
+
+Dave – I completely agree, so we’ll leave that open until we see some progress on the draft best practice guidance.
+
+
+== Next steps ==
+Using the GitHub Issue Tracker to progress requirements. Specifically proposals for implementing the requirements.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues https://github.com/daisy/DAISY-Online-Refresh/issues]
+
+
+== AOB ==
+=== Meetings for the remainder of the year ===
+There was a brief discussion about scheduled calls for the remainder of the year. It was agreed that we would aim to clear the issue tracker of items which could influence the protocol next week (15 December) – even if the call takes longer than usual to conclude. There would then not be a meeting for the following two weeks, with the next call scheduled to be held on 5 January 2015.
+
+=== Face to face meeting ===
+Details of the face to face meeting at CSUN ([http://www.csunconference.org/ http://www.csunconference.org/]) will be circulated as soon as they are confirmed.
+
+== Next meeting ==
+Monday 15 December 11am UTC.
