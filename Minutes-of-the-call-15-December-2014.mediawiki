@@ -1,0 +1,210 @@
+__NOTOC__
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 15 December 2014 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Jelle Martijn Kok, Keith Creasy, Per Sennels, Andrew Furlong.
+
+Regrets: Takuro Shiroki, Hiro Fujimori, Dominic Labbé.
+
+== Actions: ==
+'''Rolled Action Shinano Kenshi:''' draft guidance on best practice for searching via dynamic menus.
+
+'''Action Keith:''' add historical namespace conflicts to Issue 42
+
+'''Action Claudio:''' create a new EPUB3 support Issue
+
+
+== Progressing Specific Requirements: ==
+=== Requirement 26: Clarification of returnContent for purchased vs. borrowed content ===
+What: We require a Best Practice statement to clarify ReturnContent usage for Purchased Content and for Non Loaned Content - eg. Subscription Issue. eg. the use of the RequiresReturn attribute and method ReturnContent. This needs to also clarify how content (Purchasable or Not) can be removed from the Bookshelf but still be available in the future).Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/26 https://github.com/daisy/DAISY-Online-Refresh/issues/26]
+
+Dave – last week we were almost at a point conclusion with this requirement, and just gave it a week of breathing space before bringing it back this week to hopefully sign off now. 
+
+Claudio – Basically we arrived at the decision that the best solution we can reach is to remove the required for return attribute which previously prevented a user from returning any title that was purchased or subscription or acquired content, and essentially enable every type of content to be returned – with the proviso that any purchased content would be added to the new dynamic menu we’ve created containing the user history, with purchased content on the content meta in order to assist any app created that highlights purchased content. For other reading systems, these items will be the first shown on any user history so they are easy to add again. We have also added some notes that users should be advised by libraries that they can copy purchased content to an SD card if they wish to keep it for later but remove it from their bookshelf. 
+
+Dave – last week that was where we go to and I think everyone was on board. Has anyone got any further questions or observations? In which case has anyone got any objections to us accepting this as proposed?
+
+No objections recorded.
+
+Decision: Requirement 26 accepted as proposed.
+
+
+=== Requirement 20: Best practice for searching via Dynamic Menus ===
+What: We require clear guidance on how to use Dynamic menus to support search functions also promoting a standard approach. This would cover support for subscribable content.[https://github.com/daisy/DAISY-Online-Refresh/issues/20 https://github.com/daisy/DAISY-Online-Refresh/issues/20]
+
+Claudio – This one concerns the best practice guide we were trying to implement for dynamic menus, however none of us editors have experience implementing dynamic menu search, so we asked Shinano Kenshi to write a draft best practice guide based on their experience of the Japan Braille Library which has a successful implementation of the dynamic menus based search. We’re still waiting for that document.
+
+Jelle – Dedicon in the Netherlands has implemented search as has Solutions Radio, so we are happy to answer any questions. 
+
+Claudio – in that case I would ask that you contribute to the work that Hero will be doing compiling the best practice guide. Essentially the idea here is to unify the experience that people may have implementing dynamic menu search and add that to the documentation. No change to the protocol is recommended here, simply an increase in the documentation around dynamic menus. Given that we have not received the document yet, what I propose is that we accept in principle the concept to enrich that section of the specification, and deal with the content at a later time with contributions from Shinano Kenshi and Dedicon.
+
+Dave – I think there will be lot more guidance that will need to be developed to support the full protocol, it was one of the things that was identified as an objective from users of protocol, and so I see this as being part of a larger piece of work. Hero has said he is working on this and I have asked him to circulate the document to the mailing list when it is ready so others can review and enrich that document. One of the areas of focus from January moving forward will be to collate good practice documentation to support the new protocol, so I’m happy for us to close this as an issue as it does not directly affect the protocol. Is everyone happy with that approach?
+
+General agreement.
+
+Decision: Requirement 20 closed as guidance in development and now forms part of a larger piece of good practice guidance development.
+
+Keith – we’ve also implemented search using the dynamic menus, so I’ll run this by Mark Klarer here to see if he has anything else to add.
+
+
+=== Requirement 17: Reduced function call sequence for accessing protected content ===
+What: We Require the complexity to secure downloadable resources to be reduced. i.e Currently authentication is required to be supported by the Content script as it occurs outside of the DO session.
+
+Why: This is an attempt to increase performance of content delivery while maintaining secure access to content.
+
+Suggested options: 1. Current method - Content script authenticates for each resource call or hashed links are used.2. Bring downloads into DO, therefore negating need for authentication as it is inside the active session.3. Investigate use of Content Delivery Networks and potential to support them.
+
+Issue tracker: [https://github.com/daisy/DAISY-Online-Refresh/issues/17 https://github.com/daisy/DAISY-Online-Refresh/issues/17]
+
+Fredrik – this is a new one for us, and is about dealing with the download of resource which are not part of the protocol. The idea here is to see if we can find a way to incorporate the security of the DAISY Online protocol when also downloading resources. If we take suggested option 3 first I doubt that it would improve the situation because it doesn’t help with authentication, and instead would further spread the download of the resources so would not help progress the authentication issue. Option 2, bringing this within the protocol, there are a few things to consider, the most important is that it would mean we would be doing this inside the active session, that means the download scripts would need to have knowledge of the session. This could be done in several ways, one way would be that the download scripts would make use of the cookie that the server would set, which could be possible normally only if you are on the same domain, it could happen in some server installations, but I think we can be sure that the download scripts are always on the same domain, which is more tricky to make use of the cookie. Another method could be to work with tokens within the protocol, which is a common way to do this. That would mean that in the login call the service would return the token. The token could then be sent in all subsequent calls in the protocol, and possibly be updated and retuned in the answer to all the calls. Basically it would bring along a token all the time, and that would be service dependant, it would not be part of the protocol. But then the question is how to send that token to the download script, and we don’t have any specification, there is nothing in the protocol today stating anything about how the download links should look. That means we would need to bring that within the specification as well. I also think if we bring the download of resources within the protocol we might get problems in some clients because some on the more advanced platforms can make use of the existing methods on the platforms for background downloads, which can take place any time and even continue after a reboot. If those downloads would need to take place inside a valid session that could become quite complicated. Personally I think this is fairly complicated if we do this. I have not seen any simple solutions to this. You can bring the downloads into the protocol and have a new method for download content, in that case you would need it base64 encoded, there are some standards W3C standards on optimising this, but in many clients the download of the resources is fairly separate from protocol communication, so I am a little hesitant on this suggestion. 
+
+Jelle – in my opinion this is very bad, bringing download into the protocol would seriously hamper the overhead because of the base64. It will also burden the service quite hard because it would need to feed the files to the clients. If you use a plain HTTP server which is specialised in pushing content it is much more efficient. In my opinion I think method 2 is a no-gain option, and options 1 and 3 are similar. With content delivery networks are we looking at AWS for example, because the Amazon cloud has some sort of protected keying, so users host their content on Amazon they could protect their content with a hash and that is linked to an IP address, so content could be opened to a specific client based on their IP address. I guess the beautiful thing about splitting the content delivery from the DAISY Online service is that you could choose a much more efficient engine, because the DAISY Online service is running on a webserver which might be quite heavy because it needs to know ASP or PHP or similar script, while the content delivery service can be a very small lightweight efficient server, or even supplied from an external party, and content protection is up to the library, you could protect by hash code or even passwords. What we encountered with Dedicon is on each logon the content will be rotated to another URL encoded path, and we have done a similar thing for other libraries. So each time you logon or logoff the content is rotated away from the old URLs, so URLs are not available after a user logs off. This is flexible and up to the library to define, and there are hard and simple ways to do this, and you could use an external service like Amazon – I guess that’s the nice thing about having the content split from the DAISY Online service.
+
+Fredrik – we have a similar implementation here as well. If we want to do something about this there could be a middle way, we could state in the protocol that there should always be a valid session with the server when download takes place, and that is all we say in the protocol. Then the service could make use of a cookie if it wanted to, and use this for security, but the mechanism would not be stated. If a service did not find a valid session it could just return a normal http “unauthorised” for example. That’s one way we could do it if we want to.
+
+Jelle – yes, but cookies will not cross over domains, so if your service is on one domain and you use Amazon for content delivery then cookies will not be brought to that domain.
+
+Fredrik – exactly, I was just thinking if there are services on the same domain that could be possible. So then the question is do we want a requirement on a reading system to always have a valid session when downloading? It could be very complicated when using an automatic download mechanism in the system, it could be outside of the application making it very complicated.
+
+Claudio – I agree, I’m also concerned about what that might do to streaming which can have very long sessions which normally time out after a certain amount of time, streaming a title can take 8 hours in some cases. So I think that recommendation could cause more harm than good. I tend to be with Jelle suggestion, that libraries should implement the kind of protection they see fit, but that should be separate from the protocol.
+
+Fredrik – yes, this is my suggestion also.
+
+Dave – so this requirement has been left on the list until the end of this process, and nobody has passionately championed this to move it forward.
+
+Jelle – I know this was discussed in the version 1 protocol as well, and the second option was discussed but after a lot of discussion we ended up with allowing the library to choose. 
+
+Dave – So the proposal is to remove this requirement. Are there any objections?
+
+No objections recorded.
+
+Dave – do we want to add this to the 2.0 bucket list to revisit next time, or is this simply not an issue?
+
+Fredrik – I would say no, it’s not an issue.
+
+Claudio – I agree I don’t think this is essential either.
+
+Decision: Requirement 17 removed as not practical.
+
+
+=== Issue 42 Conflict in namespaces DODP and Bookmarks ===
+What: Generating code from the current WSDL may result in conflict with type names from different namespaces. Include a known issues section in the documentation and provide work arounds for them if possible.
+
+Why: There is a conflict between audio types from the DODP namespace and the bookmarkSet namespace.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/42 https://github.com/daisy/DAISY-Online-Refresh/issues/42]
+
+Claudio – this was prepared by Johan before he left, but it isn’t something that I’m familiar with. 
+
+Fredrik – we have not worked with this either. Has anyone else on the call encountered this problem?
+
+Jelle – we haven’t used bookmarks that much, but I have not encountered namespace issues, they may be present but I have not encountered them.
+
+Keith – we did encounter a problem with the namespaces in the schemas, is that the same thing? When we used a tool to generate the service there were some conflicts in the namespaces of the schemas for DOD type definition. I don’t recall exactly what these issues were but can look them up. I had to go into the schemas to do some editing to make it work. I don’t know how serious an issue it is, but there were some conflicts. 
+
+Fredrik – perhaps this is something we can work on as we write the specification, bring this issue along and check to ensure we don’t have any conflicts. This is not really a change to the protocol.
+
+Keith – I think this goes back to a suggestion I made before we started, that before we release the next version we should test it against the tools to ensure it works with them, and does not present any namespace conflicts. I’m not sure if that was done originally but the tools have changed over the years. 
+
+Dave – that sounds like a great idea. 
+
+Fredrik – we could write a comment here that this is about checking we produce something which is valid and works in practice with the current development tools. This would address the comments here, but could pick up other potential issues that arise. If anyone has experience it would be helpful if people could document them.
+
+Keith – I can certainly go back and see what we changed. I think it was a problem with a name in the bookmark schema which conflicted with a name which was included. I was able to fix it by editing it, but I don’t remember exactly what I did, so I’ll find out what I had to change to make it work.
+
+'''Action Keith''': add historical namespace conflicts to Issue 42
+
+Dave – so the proposal is we turn this issue into a collection of previously conflicting namespaces, and check against the current development tools when we’re a bit further down the line to check for any other conflicts or issues. Any objections to going with this approach?
+
+No objections recorded.
+
+Decision: Issue 42 to remain open to collect details of previous namespace conflicts.
+
+
+=== EPUB3 support  ===
+Unscheduled initial discussion.
+
+Dave – we have a few minutes so we can maybe hold an initial discussion on this now. Fairly early on in this process we identified that EPUB3 support was going to be out of scope for this update. Since then this update has become quite a bit more adventurous with some more significant changes. So I just wanted to suggest we revisit the topic of EPUB3 support to see if it is still out of scope, knowing how important the format is going to be to DAISY and libraries in the not too distant future. So I’m happy to bring in other people from other working groups, but one of the things I suggested to the editors was that we may want to develop a list of potential issues or things which need to be addressed to enable DODP to support EPUB3. We could dedicate an entire meeting to this, but I’m interested in your initial views.
+
+Fredrik – have we defined what we mean by EPUB3 support? Because just downloading and EPUB3 is available already, so I guess it would mean we break down the EPUB3 file into content for streaming purposes. 
+
+Claudio – it would be able enhancing the streaming capabilities. 
+
+Dave – I guess it depends on the type of EPUB3 you’re dealing with. If you’re talking about a fully accessible EPUB3 with media overlays that’s going to be a big file it will need to be broken down, however a text based EPUB3 which is relatively small could remain as a zipped item.
+
+Keith – thinking about this I don’t see any reason why the protocol can’t support EPUB3, and based on the files I’ve seen it might work better than DAISY does. There may be some implications here, but I basically think it should work. The EPUB3 do tend to be broken up a little better than some of the DAISY books that people work with, they’re designed in a way which is more efficient than most of the DAISY books, for instance the textual and graphical content is broken up into separate files rather than one big text file. Of course the audio could be anything, it could be one big file. 
+
+Jelle – from a reading system perspective we need to support both EPUB3 and DAISY, so from our view it should both be in DAISY Online, but I agree it is already implemented if an EPUB file is served as a single entity within a content list then the reading system has to download and unzip it. But if the files are unzipped at the server end and provided separately then the reading system can stream it. My opinion here is there is no need to explicitly enable the protocol for EPUB3 because it already is.
+
+Andrew – are you suggesting that to provide an EPUB3 file you unpack it from the container prior to delivery to the player? 
+
+Jelle – it could be the choice of the library, but I think we are one of the few players that can stream a zip file, we can play parts of the zip without download the entire file, so from our perspective it doesn’t matter, but it might be preferable for other players to store it unzipped. 
+
+Fredrik – if we talk about this on the server, I think there are good libraries for directly accessing the zip files without unpacking them first so the service can return a specific file from inside the zip archive. Such implementations can be done quite efficiently if needed. I also feel perhaps we already have support for this. 
+
+Claudio – since the protocol is already setup to serve almost any type of file, it already supports EPUB3. I think the question around streaming was what you already mentioned.
+
+Jelle – I think that any content definition is out of scope, because DAISY Online can carry any content, it could provide anything as long as it is behind a URL and has a content type definition then the reading system will know what to do with it if it supports the content. One of the projects we did in the Netherlands we build a service for Plextor players and built a system where they can access TV subtitles using DAISY Online, so you could even provide propriety protocols over DAISY Online if it has a document type definition then it can be sent by DAISY Online.
+
+Claudio – essentially a lot of this is around adding the EPUB community to the DAISY community, we have an opportunity here, even though we know the protocol can serve any kind of file, a lot of people think it cannot and that it is only intended for DAISY. We have an opportunity here to fill a void in using the protocol to further the goals of the EPUB community which is more mainstream, and I think it would be a good move on our part to take. The changes we would need to make are not huge, it could be as simple as adding some guidance on how a library might transfer EPUB content. Early on I heard suggestions from some that we should change the name of the protocol to include EPUB as a more central topic, since the consortium itself it moving from DAISY to EPUB in the future. Part of the reason it was considered out of scope was because initially we were looking at this as a more relaxed change to the specification, and we thought EPUB would add too much to the discussion. But really the changes that need to be made are not huge, they are around recommending to libraries how to stream this content. Most of us prefer to stream rather than download, and the idea of having to fully download a zip file before the user can consume it is not an attractive one. This is as simple as sending the content already unpacked for the reading system to consume. It is really about documentation rather than anything else to support this, but really what this is about is bringing the EPUB community together onto this protocol.
+
+Fredrik – I think it is interesting to consider the name of the protocol, the current name is clear what it was intended for and I think that is an important step to take, it we want to include the EPUB in the name, or even make it a little more general.
+
+Dave – well we deliberately haven’t addressed the numbering system yet, so we could add that as part of that discussion to look at naming and numbering together.
+
+Keith – I think DAISY Online Delivery has more to do with branding than saying this is for DAISY books. I know that in early discussions it was important it could deliver content in addition to DAISY books. But the fact that DAISY is moving to EPUB3, and emphasising that the protocol is for multiple types would go a long way. I think including some people from the IDPF EPUB community would help. Maybe they could join us to help identify any issues.
+
+Dave – rather than get hung-up on the naming right now we can capture that as something to revisit, and something where we could make a proposal to the Board, but ultimately because it’s a branding topic it is down to people with marketing skills to look at. In terms of getting some of the EPUB3 people onto future calls, would it be helpful if we identified areas where we want their help first, or at least a framework of what we think is possible and where the difficulties might be to help focus the conversation? Otherwise there is a risk we will get EPUB3 people in who can talk around the topic, but it may not be the best use of their time or our time.
+
+Keith – I’m on the EPUB working group, I can broach the subject and see if anyone is available to help us.
+
+Dave – that sounds really good, but I don’t think we’re there quite yet, but when the time is right that would be great to explore. There’s also the DAISY production working group around EPUB3 adoption.
+
+Claudio – I think, as you said prior to taking it to that group there is some work for us to do to identify the purpose. We need to have a dialogue with other who are not here today, namely Shinano Kenshi and Humanware, around what their concerns might be for bringing EPUB to the reading systems, to identify any technical problems with what we are proposing, but also if there is a need for what we are trying to do with branding and being more inclusive of the EPUB community. So perhaps we should discuss this on the next meeting to compile the list of issues.
+
+Keith – the one thing we do need to think about, is that if we state that DODP supports EPUB we need to make it clear if we are suggesting that reading systems should also support EPUB, or is it optional? The reading systems need to support EPUB or the fact we can deliver it becomes irrelevant. 
+
+Dave – I’m recalling what we’ve heard Dominic say several time, that if there is a market for it then they will develop it. So the strategic move for the DAISY Consortium to migrate to EPUB3 there will in time be libraries interested in delivering EPUB3 content, resulting in demand for reading system support. I suspect any investment will depend on the speed of that adoption process by libraries, but everyone can see this coming, so it will probably be on their development list already, if they’ve not already started work on it. But it’s right that we hold that discussion, and it will be a great use of the call on the 5th January for us to pull this apart a bit more and collect everyone’s thoughts on this. So I’ll add that as an agenda item for the next meeting, but it feels much more feasible than we had envisaged a few months ago. Claudio are you happy to create the issue for us to record the EPUB3 support discussion?
+
+Claudio – No problem. 
+
+'''Action Claudio:''' create a new EPUB3 support Issue
+
+
+== Next steps ==
+Dave – We will have a slightly different approach when we come back in the new year. We’ll be looking at progressing the documentation around best practice and guidance. One of the suggestions is that we return to the presentation style approach as we had at the beginning of the process, where people can pick a topic and present best practice for that topic, which will then further enrich the documentation. At the same time there will be work on the protocol.
+
+Claudio – we’re going to be fleshing out the requirements now they have all been approved. Mostly this will be accomplished by Fredrik and myself in the background. This aims to integrate the changes proposed into the original documentation. We will be doing this with the assistance of Kenny who worked on the first protocol and has a lot of experience working on this type of international standard. After that we will consolidate that into a draft and make it available for review so we can get some feedback, proof read it and adjust any problems we may find. 
+
+Dave – we’re hoping that the first draft will be available towards the end of January. 
+
+
+== AOB ==
+=== Face to face Meeting 2-3 March 2015 ===
+Dave – We propose holding a 2 day face to face meeting just before the CSUN conference in San Diego, California ([http://www.csunconference.org/ http://www.csunconference.org/]). Venue to be confirmed, but will be near the conference hotel. I have spoken to Claudio and Fredrik about this already, does anyone else on the call know if they would be able to attend? 
+
+Keith – yes tentatively, I have to get approval.
+
+Per – there will probably be someone from NLB but it hasn’t been decided yet.
+
+Jelle – I would love to attend, but will need to get approval.
+
+Dave – I’ll progress the discussion about finding a venue, but at least if we can fix these dates people can hold the relevant discussions with their line managers.
+
+Andrew – it might help organisations if there was a clear purpose and outcome for the meeting that people can use to justify the expense.
+
+Dave – I agree, however right now that’s tricky to pin down. I hope we will be fine tuning the documentation and finalising things, but it’s difficult to say too much more right now.
+
+Andrew – that will depend on work scheduled to take place in January.
+
+Dave – for people who have attended other meetings like this how far in advance have you known the agenda?
+
+Andrew – I’m not sure about the agenda, but practically we would need to be making travel arrangements by the end of January.
+
+Dave – if we recommend the dates now, and suggest the meeting will be to progress and hopefully finalise the documents, and the agenda will be firmed up in January, I think that is all we can say right now. Understandably some people might want to wait to see the agenda before committing. 
+
+
+== Next meeting ==
+Monday 5 January 11am UTC.
+
