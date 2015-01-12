@@ -1,0 +1,135 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 5 January 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Jelle Martijn Kok, Keith Creasy, Per Sennels, Edmar Schut, Takuro Shiroki.
+
+Regrets: Andrew Furlong 
+
+Actions:
+
+'''Rolled Action Shinano Kenshi:''' draft guidance on best practice for searching via dynamic menus.
+
+'''Rolled Action Keith''': add historical namespace conflicts to Issue 42
+
+'''Action Dave''': ask Dominic about EPUB3 support at Humanware.
+
+
+Abbreviated notes.
+
+== Topics for discussion: ==
+=== EPUB3 Support ===
+Continuing the discussion started on the last call around supporting EPUB3, and specifically streaming content: 
+
+* Potential reading system support for EPUB3
+* Known problem areas with supporting EPUB3
+* Recording specific questions we would like to ask EPUB3 experts
+* Potential impact on timescales for this Working Group
+
+Streaming from within a zip file:
+
+Fredrik – there are libraries available that can easily read the individual parts from within a zip file or EPUB3 without unpacking them, so it would not be a problem for a server to access the individual files for streaming. 
+
+Reference those individual files from an EPUB within the protocol:
+
+Edmar – you can still open the OPF file and find the references to the other files, so you don’t need complete content resources for the EPUB. 
+
+Fredrik – you can always start with the OPF file once you have received it. As a client if you decide you want some of the resources from the OPF file, then there needs to be a way through the protocol to ask for content from within the EPUB3 file. 
+
+Keith – for our service most of the DAISY files we serve are actually zipped, we’re already serving them from a zip archive so there really won’t be any difference for us other than its an EPUB file.
+
+Fredrik – it’s actually the same for us with newspapers, we’re also serving zip files. So should we only put the EPUB file in the resources list and ask the client to download the OPF file, or should we expose all the internal resources in the EPUB3 file in the resources list?
+
+Keith – that’s what we’re doing with our DAISY content. We unzip enough to get the resources and list them in the resource list, and then they get pulled as needed for streaming. 
+
+Fredrik – so it’s probably just about how we want to expose the EPUB, what should be in the resources list? Perhaps this is the first place it differs for download or streaming. For download the server could return the list of resources containing the EPUB3 file itself. If it is streaming instead the resource list could contain the internal resources from the EPUB file.
+
+Keith – I don’t see a problem, but we probably need to differentiate between what we do when the player is download vs streaming. 
+
+Fredrik – I think this is mostly about documentation in that case, how EPUB3 files will be made available through the protocol. We have all the tools we need to make them available.
+
+Dave – that sounds very positive. Are there any other issues we’re likely to encounter?
+
+Claudio – I think this is the only way we can proceed, as everything else will probably take a long time. If we consider a name change or include the IDPF guys on it, it may complicate things more than we want. When you use the method of pointing directly to the EPUB resource, does the machine download the entire resource before beginning to consume it, or it is able to target specific files within the package? Because it makes a huge difference when the content has audio. Does anyone have experience of sending a zip file with audio content inside?
+
+Keith – we are doing that with books and magazines, if you’re downloading it takes a good bit of time because of the size of the audio files, streaming can pull down the audio as needed. So yes we’re doing that.
+
+Dave – so it sounds like there aren’t any clear problem areas that we can identify right now. 
+
+Potential reading system support for EPUB3:
+
+Dave – Jelle, you indicated on the last call that Solutions Radio would probably be supporting EPUB3 anyway, correct?
+
+Jelle – we currently support EPUB3 text, but the layout of the files can be messy.
+
+Dave – is there anyone else who would like to announce that they’re planning support?
+
+Edmar – Dedicon will implement EPUB3 support in their app, I’m not sure when but we will be doing this, supporting text only and with media overlays.
+
+Per – NLB we already support EPUB3 in the app which most of our users access content through, supporting both text only and media overlays. Starting this year we are using EPUB3 as the source file for all our production, so we’re moving into EPUB3 this year and we would really like to see EPUB3 supported in this version of the DAISY Online Protocol. When we’re talking about EPUB3 support, are we talking about all types of EPUB support including with media overlays?
+
+Dave – I don’t think that is something we have formally agreed, but my understanding is it would be text only and media overlay support.
+
+Fredrik – I think for the protocol there is no difference.
+
+Claudio – we are simply pointing to an EPUB file, it doesn’t matter what it contains, it’s down to the reading system to interpret the media. From our point of view it is exactly the same to provide text only or audio EPUB. 
+
+Dave – in that context we’re probably better off not defining the type of EPUB, so that it leaves it open, so in time it could also deliver embedded video or other multimedia, as long as there is a reading system that supports it.
+
+Dave – Takuro are you able to give us an indication about EPUB3 support at Shinano Kenshi?
+
+Takuro – I don’t have this information, but can forward the discussion. 
+
+Dave – perhaps if we bring this back next week then it would be helpful if you could get us a view on EPUB3 support, and I’ll ask Dominic so he can also answer on behalf of Humanware next week.
+
+Action Dave: ask Dominic about EPUB3 support at Humanware.
+
+
+Dave – are there any questions we would want to ask of EPUB3 experts?
+
+None recorded.
+
+Dave – Fredrik, we’ve come a little way since we initially thought about inviting people onto the call. Are we now comfortable that we can support this mostly within the protocol.
+
+Fredrik – I can’t see any trouble here. It is basically a zip file with content in it.
+
+Dave – the final item on the agenda for this topic was to look at the timescales. If we’re no longer talking about any real changes to the specification, presumably we’re not going to impact the timescale. There may be further documentation, but we’ve still got the majority of the work to do in that area anyway.
+
+Keith – we may want to consider is the language of the documentation, so it is not focused on the DAISY format. We might need to make parts of it more agnostic about the type of content being made available.
+
+Fredrik – we might want to go through the entire specification, not just the parts we are changing.
+
+Dave – that’s a good point, I’ll add that to the workflow for us to check language for consistency. 
+
+
+Keith – do we have a way to request a range of audio, rather than the whole file?
+
+Brief discussion, not recorded.
+
+Dave – I don’t believe this was on the requirements list when we conducted the survey, and it hasn’t been raised in conversation in the six months since. The requirements list is now closed and we’re now moving forward with editing the specification. To ensure this specification update doesn’t keep growing in scope we probably need to get tougher about new requirements coming in. If this is something which can be picked up in documentation we can absolutely do more work in that area. If however this something which requires more effort and ultimately a change to the specification, we may need to call this as coming in a bit too late. So I don’t want to cut you off Keith, but it may be something best addressed by raising a new issue documenting your thoughts, so we can schedule a proper discussion. If you’d like to continue the discussion please raise it as an issue and we’ll bring it back here.
+
+
+== Next steps ==
+=== Process and timescale for updating the specification ===
+Claudio – over the next few weeks we will be compiling all the requirements now that have been finalised, and we will be working on the documentation, mostly behind the scenes with the help of Kenny who worked on the first version of the protocol. We will be going back to the original specification to see what has changed, and add all our requirements into the working document. Once that has been completed it will be presented to this working group for review, and we will be looking for feedback at the end of this month for the review to take place in February. 
+
+=== Supporting documentation preparation - practice presentations / guidance. ===
+Dave – one of the things identified in the original survey at the start of this process was around consistency of implementation of the protocol, and there was a lot of feedback that some additional guidance on implementation and good practice would be beneficial. As a parallel activity I would like to suggest we go back to weekly presentation to start collating best practice guidance. Is there anyone who would like to pick a topic to present?
+
+Takuro – we will have our guidance ready at the end of next week.
+
+Dave – great, so I can put you down for the meeting on 19th. Any other volunteers? Ok, we can pick this up off list, and after that we can start allocating topics to people.
+
+
+== AOB ==
+=== Face to face Meeting 2-3 March 2015 ===
+To be held prior to the CSUN Conference in San Diego, California. Venue to be confirmed, but will be near the conference hotel. We will be using this time to finalise the documentation, reviewing feedback and addressing key issues to wrap things up. 
+
+Details will be confirmed next week.
+
+== Next meeting ==
+Monday 12 January 11am UTC.
+
+
+
