@@ -1,0 +1,88 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 12 January 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Jelle Martijn Kok, Per Sennels, Edmar Schut, Hiro Fujimori, Dominic Labbé, Daniel Ainasoja.
+
+Regrets: Andrew Furlong 
+
+Actions:
+
+'''Rolled Action Shinano Kenshi:''' draft guidance on best practice for searching via dynamic menus.
+
+'''Rolled Action Keith''': add historical namespace conflicts to Issue 42
+
+'''Action Dominic''': circulate a starting list of topics within the specification which are known to require guidance. 
+
+'''Action ALL''': let Dave know if you are planning to attend the face to face meeting in San Diego.
+
+== Topics for discussion: ==
+=== EPUB3 reading system support ===
+Dave – Last week when we were talking about EPUB3 support in reading systems we heard from Dedicon, NLB in Norway and Solutions Radio that they already either currently support EPUB3 or have plans to roll out support soon. We left it open for anyone else to share their plans in this area with the group, but I’m aware it can be a tricky to share firm information about upcoming developments – so I’m not looking for anything concrete here, but more an indication that something is coming to give people more confidence in this direction.
+
+Dominic – For Humanware EPUB3 is definitely something interesting, at the moment there is no schedule, we’re still looking at who is going to produce books? Is there a complete transition from DAISY NISO to EPUB3 or simply an additional format? Once we have a bit more information about the timeline of our partners we will have a timeline on our side, but at the moment we’ve heard a lot about experiments and people looking, but nobody has really indicated that they were converting their format so it’s hard for me to get the budget and approval to go ahead while there are other requests that are substantiated by user requests.
+
+Dave – thanks Dominic, and I guess it will be reassuring to hear it is definitely on your radar and development list.
+
+Dominic – and I encourage libraries to share their timelines with Humanware as it would definitely help me raise the priority of EPUB3 support if there are plans with specific dates.
+
+Dave – I also left the question of EPUB3 support with Takuro last week, Hero are you able to comment on that?
+
+Hero – right now we support EPUB2, we have no concrete plans yet for EPUB3 but are looking at it. 
+
+
+=== Supporting documentation ===
+Dave – we’ve talked around this a few times. Early on there was a lot of feedback about consistency of implementations, and how that could be improved with additional guidance. We’re now coming to the point where we’re able to be active in this area and start documenting guidance, so for the last two weeks I have asked to see if anyone would like to start this process by talking through a specific topic within the guidance, and I’ve not had any responses. So I’m bringing it back here to see if there’s a better way for us to be capturing this guidance, or if it isn’t a good time yet, or if there are just a few key areas where we need to focus guidance. Dominic, I was looking back through the email you circulated a while ago which detailed areas where guidance would be beneficial. Hopefully a lot of that has been addressed through discussion already, but there are a few areas where it might be helpful to have further documentation.
+
+Dominic – I think we need to see the spec first to see what requires additional information, the guidelines are really how to apply the spec, so it will be easier once we have a draft of the upcoming spec. 
+
+Dave - I completely agree. I had hoped we might be able to accelerate part of that process by looking at areas of the spec which we know won’t be changing but still require guidance.
+
+Dominic – I’m not sure we’d gain that much, and the last thing we want is inconsistency between the guidelines and the spec.
+
+Dave – so I guess as soon as the draft spec if available we can start looking at the guidance.
+
+Dominic – usually the internal and public review is quite long, and the guidelines as a less official document can be circulated and processed in parallel.
+
+Dave – one of the things I’m very conscious of is that both Fredrik and Claudio will be involved in the specification editing, and that is the best use of their time, so it would be ideal if other people could be more active on the guidance to allow Fredrik and Claudio to focus on the specification at least in the early stages. If there is anyone who would like to volunteer to help coordinate some of the guidance it would be very welcome. 
+
+Dominic – maybe I could go back to my email and circulate at least a bullet list of items for us to agree the major topics which require guidance, so we could start developing something which might result in a table of contents, which would be an agreed list of items which need to be clarified in the guidance.
+
+Fredrik – I think it would be valuable if you could do that now because some of those parts might be considered to be in the spec.
+
+Dominic – let me take that as an action. 
+
+'''Action Dominic''': circulate a starting list of topics within the specification which are known to require guidance. 
+
+Dave – thanks Dominic, that sounds like a great way forward. Feel free to use either the email list or start a new GitHub Issue for Guidance.
+
+
+=== Face to face meeting 2-3 March 2015 ===
+Meeting will be held prior to the CSUN Conference in San Diego, California.
+
+Dave – this has been on the list for the last couple of weeks to raise awareness of the potential meeting, but I can now confirm it will be taking place on 2-3 March in San Diego. I’m exploring options for a venue so it would be helpful if people could let me know if they will attend.
+
+'''Action All''': let Dave know if you are planning to attend the face to face meeting in San Diego.
+
+Current attendees: Dave, Fredrik, Vision Australia (Claudio and/or Andrew), Shinano Kenshi (either Hero or Takuro), Solutions Radio (Verner?)
+
+Hoping to attend: Edmar, Dominic.
+
+Dave – At the meeting I hope we will be processing the feedback from a public review of the draft protocol, and we have an Editors call this week where we’ll be looking at the timeline in more detail. The timescales are very tight, but I hope we can wrap-up the changes to the specification at the face to face meeting, but even if we’re not able to complete the process we will be able to cover a lot more through some focused time with us all in the same place. We will be able to clarify the exact agenda nearer the time. I’ve had confirmation from George that he hopes to spend some time with us there, and I hope Richard Orme will also be able to at least say hello.
+
+
+== Next steps ==
+=== Specification editing update ===
+Dave – Claudio outlined the next steps for editing the specification last week, and I’m not sure that anything will have changed.
+
+Claudio – that’s correct. We’re dividing the topics between the editors, and we have a meeting with Kenny later this week to run through the Issues before he helps us edit the specification. I’ll update the group next week.
+
+
+== AOB ==
+-
+
+== Next meeting ==
+Monday 19 January 11am UTC.
+
+
