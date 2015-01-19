@@ -25,3 +25,4 @@
 
 **Other Documents**
 * [[Future Changes to DAISY Online Delivery Protocol]]
+* [[Specification for the DAISY Online Delivery Protocol V2.0]]
