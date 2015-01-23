@@ -1,0 +1,99 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 19 January 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Jelle Martijn Kok, Per Sennels, Edmar Schut, Dominic Labbé.
+
+Regrets: Takuro Shiroki, Hiro Fujimori, Andrew Furlong 
+
+Actions:
+
+'''Rolled Action Shinano Kenshi:''' draft guidance on best practice for searching via dynamic menus.
+
+(update received – guidance will be circulated by the end of this week)
+
+'''Rolled Action Keith''': add historical namespace conflicts to Issue 42
+
+(update received – not as straightforward as envisaged, but working on it)
+
+'''Rolled Action Dominic''': circulate a starting list of topics within the specification which are known to require guidance. 
+
+(update received – work in progress, hopefully in the next week)
+
+'''Action ALL''': let Dave know if you are planning to attend the face to face meeting in San Diego.
+
+'''Action Dave''': rename the 2.0 bucket to “future bucket”.
+
+== Topics for discussion: ==
+=== Areas requiring guidance  ===
+Dominic – I’ve not been able to progress this over the last week, but I definitely will find time this week to start the process of capturing items which might need guidance.
+
+Dave – That’s great, I had hoped we’d be able to progress some of the guidance while we weren’t as focused on the specification, while it is being edited in the background, however we do need to ensure the guidance matches the specification, making this not very straightforward to progress without the draft specification. Hopefully we’ll be able to move forward with the initial guidance in the coming weeks.
+
+
+=== Protocol name and number update ===
+Fredrik – there are two things here, so let’s start with the name. We had an Editors call last week where we discussed this, and continued the discussion about the relationship with EPUB3 because we clearly have an interest in using the protocol for EPUB3 material, which we’ve discussed in several meetings. So it is tempting to somehow introduce the EPUB3 name into the protocol, but in discussion we identified some practical problems. We would need to talk with EPUB3 people, and verify the protocol from their side, which would involve more work, and most likely delay the process by at least a few months. If we want to keep the time frame that we have now it’s not feasible for us to do this right now. Since this is a standard which is being made by the DAISY Consortium we think it is most wise to keep the name as it is, and for the next update we can involve a wider group and consider the name change. So I think it is our recommendation to keep the name as it is, but of course we should bring in EPUB3 examples throughout the specification, and not use just DAISY materials when we write examples. Changing the name itself to include EPUB3 in the name could be too complicated at this point. Does anyone disagree?
+
+Dave – I would just add that I think a name change could be beneficial to the protocol in the long run, and it might be something that we opt to submit as a recommendation to the DAISY Board when we submit the updated protocol, something like – to get this protocol updated within the timescales we’ve not recommended any name changes right now, but this is something the board might want to consider, to make it clear we have considered this within the working group and leave it open for them to discuss.
+
+Edmar – I agree with that. Adding EPUB3 to the name might not be a good suggestion. The protocol is ignorant of the file format, so if you’re going to name the protocol after a file you might exclude other formats which you want to include. So I’m not sure we should add EPUB3 to the name at all.
+
+Fredrik – I agree with that, in the future we should probably consider a more neutral name.
+
+Claudio – I think we have the problem currently where people assume because of the DAISY name it is restricted to the DAISY format, whereas it can already support all other types of files.
+
+Within the blindness community we have already overcome that problem. The idea of putting EPUB in the name was to help sell the protocol to mainstream organisations like public libraries, publishers, book retailers etc. and try to expand the appeal of the protocol in to the mainstream through the name change. I think that there could be an advantage for us if the protocol became the standard by which files are transferred, it would benefit us all. There isn’t currently a standardised way for public libraries to communicate with reading systems and there needs to be. But I agree it shouldn’t happen right now because of timing.
+
+Fredrik – I think we could explore this as a separate project after this work is complete. We could create a new protocol with a new name which could be technically identical to what we have in this protocol, so it wouldn’t require technical changes, it could be more non-technical work.
+
+Dave – so I think we’re all saying that we’re not looking at proposing a name change right now, but will raise awareness of the option and benefits of a name change further down the line, and maybe add something into the top section of the protocol and guidance which says that it can support a range of different content types. Any objections to this approach?
+
+No objections recorded.
+
+Decision: we will not be proposing a name change to this protocol right now.
+
+Fredrik – This leaves us with the numbering part, which is currently 1.0 and we have until now used the working numbering of 1.1. I circulated a link to semantic versioning ([http://semver.org http://semver.org]) which is a standardised way to determine the version numbers of projects. This is maintained by one of the Github founders. It basically says when you should alter the major number or minor number. It says you should change the major number when you make incompatible API changes, the minor version when you add functionality which remains backwards compatible. I think it is clear that we are making changes which are not backwards compatible, so we need to rename the protocol 2.0 to indicate this. We have some future items which currently live in a file called 2.0 bucket, which would need to be retitled 2.1 or 3.0. The recommendation is to rename the current working protocol 2.0. 
+
+Per – We spoke about this several months ago and decided not to change the name at that point, does anyone recall what the argument was for not changing the name?
+
+Fredrik – I think we just delayed the decision until we could see which changes we were going to make, as we couldn’t at that point be sure if it would be backwards compatible. 
+
+Dave – yes, we simply postponed the conversation to now, when we knew what the update would contain. Any objections to us numbering the protocol 2.0?
+
+No objections recorded.
+
+Decision: This protocol update will be numbered 2.0
+
+Action Dave: rename the 2.0 bucket to “future bucket”.
+
+
+=== Specification editing update ===
+Claudio – I have uploaded a document to the wiki which contains the shell of what used to be in the protocol is still relevant, and is not being changed for this update. I have removed everything which needs to be updated. The process is we’re updating the issues and then transferring them into the protocol document. We’re working on this every day right now, so you’ll see this being updated on a regular basis. Right now issues 1, 2 and 3 have been updated which encompasses automatic configuration system, which is fairly complex and contains a lot of new concepts and methods. The format of the document remains the same, methods and types are explained in sections 4, 5 and 6 as it was in the previous protocol. If you could all read and comment on the new document, let us know anything you find about formatting or anything else you find, all comments are welcome. Over the next week we will update the document with the next few issues, including the merger of getContent into getBookshelf and merger of those content lists with getContentMeta command, which is also one of the biggest changes to the protocol. Then we will then add the much simpler changes to the document. The idea is that we want to have a document containing clear explanations and examples for all the methods and expected responses, so where the protocol lacked some of those examples and explanations it should now have them. We’re going to update the sections we haven’t touched in this revision with examples as well, so that the document stands on its own for someone visiting the protocol for the first time. We hope to have the first draft ready for the meeting next week, and we’ll keep updating the protocol until it is ready for external review. Please engage on this draft as much as possible, as we’re going to be editing this fairly quickly and investing a lot of time on this over the next 2 weeks.
+
+Dave – Thank you Claudio. As people will have seen from the message last week, all of the Enhancement Issues have been made live again for us to work through and ensure that everything has been added to the updated protocol. We will keep everyone informed of updates on email. The theory behind this is that we will circulate the document as it is being edited for internal review. This will help us reduce the length of time taken for internal review, as we’re conscious we would like external review feedback for the face to face meeting at CSUN, so the timescales for internal review are a little tight. As the protocol is edited an email will let you know which areas have been updated to help focus your attention, and we’d appreciate comments as soon as possible so we can make amendments and corrections as the document develops. There will still be time to review the completed document in its entirety, but hopefully that process will be quicker as a result of everyone reviewing the edits as they take place.
+
+
+== Next steps ==
+=== Specification editing update ===
+Dave – as discussed, please watch out for email updates throughout the week and do let us know your feedback.
+
+== AOB ==
+=== Face to Face meeting  ===
+Current attendees: Dave, Fredrik, Per, Keith, Vision Australia (Claudio and/or Andrew), Shinano Kenshi (either Hero or Takuro), Solutions Radio (Werner Haan).
+
+Also hoping to attend: Edmar, Dominic.
+
+Fredrik – Are people attending the face to face staying for the duration of the conference, or just the two days of the meeting? 
+
+General response - people are staying for the entire conference.
+
+Fredrik – what is the best place to stay?
+
+Dave – the Manchester Grand Hyatt is the conference hotel, and very large. The online booking for the hotel didn’t accurately reflect room availability when I booked the other day, so I needed to phone and mention the CSUN conference to get a room. Because sessions typically start early in the morning, and events run through to evening functions, I’ve always found it better to stay in the conference hotel. But if room availability becomes an issue there is a Marriot hotel next door, and a Hilton next to that, but if you can get into the Hyatt hotel I would recommend it. The meeting itself is likely to take place in the Hyatt hotel as well, but I will confirm that in the next week.
+
+
+== Next meeting ==
+Monday 26 January 11am UTC.
+
+
