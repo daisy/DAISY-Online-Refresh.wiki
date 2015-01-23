@@ -3,6 +3,7 @@
 * [[Specification for the DAISY Online Delivery Protocol V2.0]]
 
 **Meeting Notes**
+* [[Minutes of the call 19 January 2015]]
 * [[Minutes of the call 12 January 2015]]
 * [[Minutes of the call 5 January 2015]]
 * [[Minutes of the call 15 December 2014]]
