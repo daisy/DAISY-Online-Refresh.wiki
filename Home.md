@@ -7,6 +7,7 @@
 
 The latest meeting minutes are available below: 
 
+* [[Minutes of the call 26 January 2015]]
 * [[Minutes of the call 19 January 2015]]
 * [[Minutes of the call 12 January 2015]]
 * [[Minutes of the call 5 January 2015]]
