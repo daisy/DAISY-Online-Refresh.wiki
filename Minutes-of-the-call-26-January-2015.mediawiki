@@ -1,0 +1,73 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 26 January 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Takuro Shiroki, Hiro Fujimori, Jelle Martijn Kok, Per Sennels, Dominic Labbé, Keith Creasy.
+
+Regrets: Fredrik Schill
+
+Actions:
+
+Rolled Action Shinano Kenshi:&nbsp;draft guidance on best practice for searching via dynamic menus.Update – actively editing document.
+
+Rolled Action Keith: add historical namespace conflicts to Issue 42Update – not as straightforward as envisaged, will continue if possible. Action to be removed.
+
+Rolled Action Dominic: circulate a starting list of topics within the specification which are known to require guidance.Update – still work in progress.
+
+Action ALL: let Dave know if you are planning to attend the face to face meeting in San Diego.
+
+'''Action ALL: review the draft and submit feedback by the end of Wednesday this week.'''
+
+== Topics for discussion: ==
+=== Areas requiring guidance  ===
+Dave – This is a topic which will be more relevant from next week, as there is not much to progress right now.
+
+=== Specification Timeline ===
+To have feedback from the public consultation ready for the CSUN face to face, we’re on a very tight schedule. An extraordinary meeting is proposed Thursday 30 January 11am UTC to sign off the document for public consultation.
+
+Dave – you’ll all have seen the updated protocol which came around with the agenda, and you will have seen the activity over the last week. Many thanks to Claudio, the team at Vision Australia, and to Fredrik for progressing the document so fast. The reason this has been progressed so fast is due to the identified timeline if we want the face to face to be meaningful in processing responses to the public review. The DAISY process for reviewing standards require a minimum of a 30 day public review period, which means if we want the feedback to close the day before our face to face meeting the public draft needs to go out at the end of this week. We have until Friday to ensure we are happy enough with this version of the draft that we want public feedback on it. This is a tight timescale, but the work conducted over the last week has put us in a very good place. We know that the document still needs a bit more work, and we’ll address that in a second, but this means the time for internal review prior to public review is a bit more limited. The proposal is that, to make this timeline, we continue to update the document which was circulated today. For members of the working group to provide feedback which is edited into the document, and we hold a call this Thursday at 11am UTC so that we can agree the final edits to the document, and confirm it is ready for public review. 
+
+Takuro – covering all the examples before public review will be very difficult indeed. Claudio, what do you think?
+
+Claudio – At the moment we have added all the issues from the issue tracker, and finalised it to a point where we’re happy the issues have been covered in the document, as well as bringing it into line with the original document content. There’s still quite a lot of editing work which needs to be done, but we don’t believe this is around content, it is regarding structure, layout and link backs. We’re quite happy with the content in the document which is the main part of it. I recognise that it would be quite difficult for this team to drop everything they are doing to look at this, but as Dave pointed out it is the best choice we’ve got to achieve this timeframe. It also doesn’t mean that when we finish that the document is ready, it just means that we consider it ready for external review. We then have time to continue exploring the document and continue enhancing and refining it. I guess the question is can people spend the next few days providing feedback on this document?
+
+Takuro – once we release this document to the public review, so we have to maintain the changing history after that?
+
+Claudio – I’m not sure of the formal process, but there would be time after we’ve done the changes to have another public review following feedback. Dave can you clarify the process?
+
+Dave – I don’t believe we need to do a second public review. I have had email from George but haven’t spoken to him. What I think we can do is put a document out for public review, then take the document forward in parallel. So long as we give feedback and respond to everyone who has submitted comments, and they can see those changes moving forward, then we can progress the document in parallel. Then so long as the Working Group are happy with that final document it goes through to the DAISY Board. I don’t believe we need to do a second public review, and I certainly don’t believe it is in our interest to get into a position where we need to do one. In terms of the content and changes we’ve agreed within the working group, we believe all of those edits have been made to this draft. The question Claudio raised is perhaps the most pertinent one, will people have time to review this document in the next couple of days, to provide feedback which can be edited before the call on Thursday?
+
+All participant on the call indicated they could review and comment on the document this week.
+
+Dave – This is looking realistic, but tight. We will hold the call on Thursday at 11am UTC, where we can decide if the document is ready enough for public review, with the understanding that it will not be the final version of the protocol, we will continue to refine and polish the document until we are completely happy with it. The question is really, does this draft sufficiently cover the changes to the protocol which we are proposing, to make people aware of the discussions we have held to this point. Hopefully as many of you as possible can join us for the call. For speed feedback on the current draft can be returned in whatever form is easiest, be that email to the list or comments on the issue tracker. 
+
+Action all: review the draft and submit feedback by the end of Wednesday this week.
+
+== Next Steps ==
+Dave – we’ve really just talked through the next steps, I’m working on awareness raising for the public review, which will hopefully include DAISY TechWatch this week. We will then have a bit of time to continue to edit the document, and review feedback as it comes in, as well as making final edits at the face to face meeting. From next week we will also have the breathing space to work on the supporting guidance documents. 
+
+
+== AOB ==
+=== Face to Face meeting  ===
+Per – since we’re making such good progress, what remains to be done in San Diego when we meet?
+
+Dave – I’m expecting people to submit feedback to the public review at the deadline. It’s great if people can submit before then, but I’m not anticipating much feedback before the deadline. As that feedback comes in at the deadline, we can review it around the table and make decisions and edits whilst sat around the table. It’s the quickest and most effective way for us to process the feedback.
+
+Keith – will there be an opportunity to dial in to the meeting, or connect via skype?
+
+Dave – good suggestion, I’ll look into it, but I suspect it will be very difficult for people to join for the entire 2 days on the phone. We may want to explore specific time slots when people can connect to the meetings. 
+
+
+Current attendees: Dave, Fredrik, Per, Vision Australia (Claudio and/or Andrew), Shinano Kenshi (either Hero or Takuro), Solutions Radio (Werner Haan).
+
+Also hoping to attend: Edmar, Dominic.
+
+
+== Next meeting – Public review sign-off ==
+Thursday 29 January 11am UTC.
+
+== Next regular meeting ==
+Monday 2 February 11am UTC.
+
+
