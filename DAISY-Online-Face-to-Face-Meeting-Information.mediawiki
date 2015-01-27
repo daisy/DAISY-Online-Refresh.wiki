@@ -11,7 +11,7 @@ The meeting will be held in the [http://www.manchestergrand.hyatt.com/ Mancheste
 
 
 == Why? ==
-The primary remit for the face to face will be to review, reply to, and edit the protocol based on feedback from the public review which closes the weekend before the meeting. Subject to time we will also be performing a detailed review of the specification and guidance documents, with a view to making final edits and signing them off as complete. If time is limited we will be identifying the final edits, with a view to completing the document soon after the meeting. 
+The primary remit for the face to face will be to review, reply to, and edit the protocol based on feedback from the public review which closes the weekend before the meeting. Subject to time we will also be performing a detailed review of the specification and guidance documents, with a view to making final edits and signing them off as "Proposed Final Draft". If time is limited we will be identifying the final edits, with a view to completing the document soon after the meeting. 
 
 
 == Who? ==
