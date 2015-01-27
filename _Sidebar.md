@@ -1,6 +1,5 @@
-**Current Documents**
+**Current Topics**
 
-* [[Specification for the DAISY Online Delivery Protocol V2.0]]
 * [[DAISY Online Face to Face Meeting Information]]
 
 **Meeting Notes**
