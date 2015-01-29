@@ -12,7 +12,7 @@ This mailbox will close at the end of the public review period.
 All feedback will be reviewed and responded to in accordance with the [DAISY Working Group Process](http://www.daisy.org/intellectual-property-policy-licensing-and-working-group-process.html).
 
 ## Duration of review period ##
-The public review is open for 30 days and closes on Saturday 29 February 2015. 
+The public review is open for 30 days and closes on Saturday 28 February 2015. 
 
 ## Downloads ##
 The public draft is available to download in the following formats:
