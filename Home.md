@@ -1,7 +1,9 @@
 # Working Group for the DAISY Online Delivery Protocol update
 
 ## Current activity
- The call for requirements has closed, and the identified requirements are now being progressed through discussion on the Issue Tracker. Please contribute to the [Issue Tracker](https://github.com/daisy/DAISY-Online-Refresh/issues) discussion for specific requirements, which will ultimately help populate the [[DODPRequirementsAnalysis]].
+Public review period for the draft specification is now open. For further details please see the
+[[DAISY Online Protocol V2.0 Public Review]] page.
+
 
 ## Meeting minutes
 
