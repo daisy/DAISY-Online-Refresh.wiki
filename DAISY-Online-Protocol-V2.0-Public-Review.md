@@ -1,4 +1,4 @@
-We welcome comments and feedback from the DAISY community on the draft 2.0 specification for DAISY Online which can be found below.
+We welcome comments and feedback from the DAISY community on the draft 2.0 specification for the DAISY Online Delivery Protocol which can be found below.
 All comments and questions will be reviewed and responded to, with common questions and responses populating the project FAQ page.
 
 ## Feedback Process ##
