@@ -3,6 +3,7 @@
 * [[DAISY Online Face to Face Meeting Information]]
 
 **Meeting Notes**
+* [[Minutes of the call 29 January 2015]]
 * [[Minutes of the call 26 January 2015]]
 * [[Minutes of the call 19 January 2015]]
 * [[Minutes of the call 12 January 2015]]
