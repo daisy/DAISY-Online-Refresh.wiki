@@ -1,0 +1,93 @@
+___NOTOC___= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 2 February 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Hiro Fujimori, Jelle Martijn Kok, Per Sennels, Edmar Schut.
+
+Regrets: Dominic Labbé, Keith Creasy.
+
+== Actions: ==
+Rolled Action Shinano Kenshi:&nbsp;draft guidance on best practice for searching via dynamic menus.Update: working on it, 80% complete, will be circulated next week.
+
+Rolled Action Dominic: circulate a starting list of topics within the specification which are known to require guidance.
+
+
+== Topics for discussion: ==
+=== Public Review – update ===
+Dave – I wanted to start with an update on the events of week, just to let everyone know where we are. There was a call on Thursday last week where we reviewed the steps taken to edit the draft guidance document which was circulated, to discuss the feedback, and to see if that draft was suitable for public review. On that call we talked through the details and there was a unanimous decision that the document was suitable for public review, so that process was initiated last Thursday and continues until the end of the month. It is times perfectly so we should have feedback ready for the face to face meeting in San Diego.
+
+
+=== Areas requiring guidance  ===
+Postponed to next week. 
+
+
+=== Test Implementation plans ===
+Who is planning to implement test versions of the protocol, timescales and potential for cross testing.
+
+Dave – A while ago we discussed the various stages we needed to go through before signing off the protocol, and one of the later steps is to test it with ideally two implementations of the server and reading system which can be cross tested to ensure that everything works, and make any final amendments to the protocol as required. In discussion with the editors last week we thought it would be useful to discuss here, for people to share their development plans and the potential for them to help with a test implementation, and the timescales around those developments.
+
+Edmar – we are going to make an implementation of the new protocol, but that won’t be until the quarter 3 or 4 of this year, so not on short notice. 
+
+Claudio – Vision Australia will be making a test implementation of the service, and we hope to have it available in the first quarter, and are aiming to have it ready by the CSUN conference if possible, if not shortly after, and definitely before the DAISY Board meeting in June. So we will have a fully featured implementation to act as reference, and to test some of the new methods in a real service.
+
+Dave – that’s great Claudio. So that’s the service side, is there anything you’re planning around a reading system as well?
+
+Claudio – we don’t develop reading systems in house, so won’t be doing an implementation of the reading system, but we do have a test system which pretends to be a player and performs calls on the server, but just for analysis of the xml being sent and returned. We don’t have the capacity internally to create a reading system.
+
+Fredrik – we are also planning a test service at Textalk with our newspaper service. I’m not sure we will be able to manage it before CSUN which is quite a short time, but definitely prior to the Board meeting. We also have an Android App which we can test. The new feature of exchanging user credentials would be good to test with one of the hardware manufacturers, because it’s not that easy to have private keys in an App.
+
+Jelle Martijn – we will likely implement this protocol, however I would rather wait for a library to implement it, for example as soon as Vision Australia has implemented it we will pick it up so we can run against their library.
+
+Hero – I think we cannot implement this on hardware, but we will create a test program on Windows to check each API. It will be difficult for us to do by the end of this month, but it should be done by next month. 
+
+Edmar – we also develop Apps which communicate with the library services, and will implement a test version in our App as soon as another library has implemented the server side.
+
+Dave – ideally we would have learnt lessons from the test implementations by CSUN where we are hoping to do final edits, however I realise that is fairly tight and as several of you have suggested it is better to have a server up and running so that reading systems can be developed against them. It’s good to know of these development plans, we’ll check in on this process in a few weeks.
+
+=== Generation of FAQ  ===
+Dave – In anticipation of feedback I’m expecting there to be some questions which will come up time and again and I’m hoping we can pre-empt some of them through a Frequently Asked Questions page, ultimately making it easier to respond to feedback, and being further populated as feedback comes in. We can either do this on the call, or take it to the Issue Tracker or Wiki. Would it be a useful idea?
+
+Fredrik – I think it would be useful, but perhaps we should fill it in as we process questions. It may be difficult to anticipate what will come in. 
+
+Dave – one of the questions I had in mind relates to backwards compatibility, just to explain the journey we went on, there might be another on EPUB3 support. It would be a mechanism to convey the discussions we’ve held which might not be clear within the protocol, and are only clear to the working group and those who read all the minutes. 
+
+Claudio – I think it’s a good idea, but it is hard to anticipate what other questions people will ask. To me what may seem obvious may not be obvious to someone else.
+
+Dave – ok I might start to generate a list of questions, then together we can edit responses.
+
+
+=== Face to face ===
+Dave – I will be confirming the venue for the meeting this week, so I need confirmation from people. The hotel is very busy and the cost of the meeting rooms is high, so I have an option for us to meet in a suite which would accommodate a meeting, but is limited in seating around a table. Once I have final number so people attending the meeting I can confirm if that would work for us, or if we need to go somewhere else.
+
+Hero – at least one person from Shinano Kenshi will attend, either Takuro or myself, do you need to know a name?
+
+Dave – no, I just need to know the number of people attending to ensure we have an appropriate space. I have a space allocated for one of you already. Dominic confirmed earlier he is not able to join us. I will confirm the venue in the next week, which will either be in the hotel, or within walking distance, so I still recommend people stay in the conference hotel.
+
+Dave – The latest information will be posted on the meeting wiki page:
+
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DAISY-Online-Face-to-Face-Meeting-Information https://github.com/daisy/DAISY-Online-Refresh/wiki/DAISY-Online-Face-to-Face-Meeting-Information]
+
+
+== Next Steps ==
+Processing feedback, authoring guidance.
+
+Dave – In terms of processing feedback within the group, we haven’t agreed the process for resolving feedback yet, so what I’d like to propose is that feedback is reviewed by the Editors and where it is minor corrections they could be made to the working draft version, but where it is more complex or something which would be useful to discuss it is brought to the call and we have a feedback item in the agenda each week.
+
+Claudio – I think as time goes by we’re going to be doing a lot of work prior to the face to face meeting, so we will aim to save any changes which come in prior to the meeting so we can discuss them at the face to face, but go ahead and make changes and note talking points. 
+
+Dave – I’d also suggest to members of the Working Group that when you identify an issue you also where possible propose edits, so identify the change which needs to be made and propose the replacement text which addresses the issue you’ve identified. This would make the editing process much easier, especially with minor amendments and refining passages of text.
+
+
+== AOB ==
+Claudio – Dave can you give us an idea of when you expect the first feedback to come in from external review, and how it will come in, what’s the process?
+
+Dave – I’m not sure when feedback will come in, or the volume of feedback, but I suspect it will come in towards the end of the process since most people work to a deadline. I have given people 2 options for submitting feedback, by adding it directly to the GitHub Issue Tracker, or submitting it to a mailbox I’ve created which I will then transfer to the Issue Tracker and/or forward to the list depending on the nature of the feedback. Either way I will ensure all feedback is visible. While I’d like people to submit feedback sooner rather than later, I suspect it will be quiet for the next few weeks until we get closer to the deadline. What was the experience last time?
+
+Jelle Martijn – as far as I know the previous version did not receive much feedback from the public review. The developers that were active in the development of the first protocol did implement all the tests and I guess we did it without any feedback.
+
+Dave – ok that’s good to know. I guess we will just have to wait and see. I managed to squeeze and item in the DAISY TechWatch which went out last week, Varju kindly delayed the publication by a couple of days to accommodate us, and I’ve indicated that there will be another piece in the next TechWatch in a couple of weeks which will have more information about the key changes in the protocol. I’ll continue to do what I can to raise awareness and hopefully engage a few more people to submit feedback.
+
+
+== Next regular meeting ==
+Monday 9 February 11am UTC.
+
