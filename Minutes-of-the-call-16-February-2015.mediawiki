@@ -1,0 +1,175 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 16 February 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Takuro Shiroki, Jelle Martijn Kok, Per Sennels, Edmar Schut.
+
+Regrets: Dominic Labbé
+
+== Actions: ==
+'''Action Dominic''': provide further content for the guidance topics identified.
+
+'''Action All''': encourage partner organisations who are not active on the working group to submit feedback to the public review.
+
+== Topics for discussion: ==
+=== Public Review – feedback update ===
+Claudio – in the past week we have performed 2 tasks, updating from the feedback discussed last week from Humanware, and with my team we went through the specification and revised it from top to bottom to ensure what we have written makes sense, and to identify any problems with the application of the protocol. This is before we build the first 2.0 service, and we are in the process of building the XSD for the first service. Going through the spec we came up with a few things that we thought were not as clear as could be, or a few points where improvements could be made. The first point is around requirement 40, clarification of announcements. ([https://github.com/daisy/DAISY-Online-Refresh/issues/43 https://github.com/daisy/DAISY-Online-Refresh/issues/43]). A lot of these will be around legacy parts of the specification which no longer make as much sense in light of the changes we have made. In the case of announcements we used to have announcement types WARNING, ERROR, INFORMATION, SYSTEM and each of those types has a priority. Requirement 40 was about introducing what those priorities meant, and we introduced the 1, 2, 3 priority types definition. The problem is when we look at the original spec, there isn’t much information about what the announcement type is supposed to be, and the type of Warning, Error and Information doesn’t utilise the priority system. The conclusion we draw from this was to question to announcement type, is there a need for more than one type of announcement? If so what is the use case for announcement types we need to clearly define Warning Error and Information and why they are exempt from the priority system. Announcement types don’t make sense as they are not well defined. Does anyone have a use case for them?
+
+Edmar – we have noticed our App users never go back to the website of the service, so news items on the front page are never reached by the users of the DODP service, and we would like to present news items within the DODP service. It is not strictly related to the service, but information we want to push to the user.
+
+Claudio – ok, so you see a need for an announcement type which is different to a regular announcement type because you want to present it differently. 
+
+Edmar – so a type like News might be suitable. 
+
+Jelle Martijn – The current announcement types are levels of warnings rather than type of categories so we might need to be careful not to mix types and levels.
+
+Edmar – correct, but we could have a category for news, general information or system items. I don’t think we need things like error or warning. 
+
+Claudio – I don’t think the announcement system is used for fault finding, those are soap errors, therefore I don’t know what meaning warning or error would have within the announcement system. I can see how you might have a need for an announcement type which is rendered differently on certain reading systems because they are not the level of information you want to provide on the users account or modified news type information. So if that’s the requirement, does this type of announcement need to be part of the priority system, or does it not have a priority attached to it? My personal view is that both should probably have the same mechanics.
+
+Fredrik – I think you are correct, we can use the priority for any type of announcement, it doesn’t make sense to only have it for system announcements. 
+
+Claudio – in summary we would be removing Warning and Error in announcement types, and will define two announcement kinds, System Messages and News Messages, and define these in the specification attached to priorities. 
+
+Fredrik – I wouldn’t call it news, maybe information otherwise it could be misleading. 
+
+Edmar – agreed.
+
+Jelle Martijn – are we removing Warning and Error? There are minor differences
+
+Claudio – yes, my opinion is that there wasn’t a clear need for them. I struggle to think how these announcements are not system announcements. Do we need to distinguish between account expiration information and a permission message? Normally permissions (warning and errors) are instantaneous messages, so probably part of the SOAP system rather than announcements. Normally announcements on borrowing limit are make automatically, and that is a system announcement, but you could call that a warning. It’s all very ambiguous as it is right now. I don’t think we need 4 open ended types of announcement which are not defined in the specification for use. The only reason to have announcement types is to enable reading systems to display them differently to the user, so if reading system manufacturers have use cases for 4 different announcement types to render them differently then I think we should keep then, otherwise they are open to interpretation.
+
+Jelle – I can image that we need different levels, or priorities, one that a user might want to listen to, and an error or warning that you want the user to hear. 
+
+Claudio – so far we have System and Information. System for priority information which directly impacts the user. Information would be generic announcement which doesn’t prompt action. So System could be a monthly allowance warning, whereas Information might be about new books being added to the library. One is informational, the other is user specific.
+
+Jelle – I can see that, and agree 4 types are too much, however a system is more a type than a level, so you might want to have Warning and Information, but that might be a personal suggestion.
+
+Claudio – any other views on names?
+
+Edmar – I think System and Information.
+
+Fredrik – I agree System and Information.
+
+Claudio – I tend to agree, traditionally System has been used in the protocol. 
+
+Jelle – no problem.
+
+Takuro – the distinction between System and Warning depends on system design. So I wonder if the reading system should work from the priority. 
+
+Claudio – yes the priority is the more important aspect for the reading system, however if we can make more uniformity across the implementations in services then reading systems can choose to render the two kinds of announcements in a different way if that’s something they want to do. There’s nothing to say they need to be rendered differently, but it might be beneficial. 
+
+Takuro – the reading system may be simply grouping by the type, and the order will be based on the priority in the type, but it depends on the reading system. The priorities definition within the protocol will be announced as soon as possible when set to the high priority, even in the playback mode. 
+
+Claudio – yes.
+
+Fredrik – what do you think about naming the priorities high, medium and low instead of 1, 2, 3 which could confuse 1 or 3 as high.
+
+Claudio – fantastic idea. In summary, we basically have 2 clearly defined announcement types Information and System, with use cases for each. Priority High, Medium and Low will be applied to both types of announcement (renamed from 1, 2, and 3).
+
+Jelle – I see in the current spec the priority is optional, should that be required to the reading system knows how to render it?
+
+Claudio – yes. This started because the priority previously only applied to System, but will now apply to Information as well.
+
+Jelle – I now fully agree with you Claudio. 
+
+Dave – any objections to us going with this modification?
+
+No objections recorded.
+
+Decision: Announcement types will be Information and System, with Priorities of High, Medium or Low which apply to both announcement types.
+
+Claudio – requirement 44 support for download of content lists. We have some duplication here, that the reading system informed the service that it can perform an automated download, and we also have content metadata informing the system that something is available for automated download. I was wondering on the value of informing the service in the reading system attributes that the reading system can perform automated downloads. Shouldn’t we just utilise the information in contentMeta, and the reading system actions that information when automatic download is available they perform it. Is there really a value in passing on that information?
+
+Dave – I guess if I were managing a system and exploring creating an automated download system it would inform me of the percentage of reading systems that support it prior to investment.
+
+Fredrik – I think the main idea was not to use with contentMeta but later when the service presents the resources, if the service knows that the reading system can perform automatic download it may supply other resources that may be useful.
+
+Claudio – we’re actually managing that through methodHint to indicate low priority download or background task, so that’s the place in which we manage the priority of resources. It’s also a lot easier for the server to make a decision at the point where the action is being performed, and it gives the ability to better manage reading systems that can do both. For example if my reading system can do automatic downloads as well as streaming or normal downloads, we shouldn’t subcategorise that reading system to use the lower bandwidth simply because of the reading system it is. The intention is to relegate it based on the action being performed at that time, through the methodHint when download commences. Do we need to leave this in, as it appears to serve no practical function at the moment?
+
+Fredrik – I tend to agree with you, after checking I think you are correct. I feel it is enough with the request parameters that are getContentResources because it is only the actual action that the reading system wishes to perform that actually matters, by indicating low priority it suggests a background task. 
+
+Claudio – most reading systems will be hybrids.
+
+Fredrik – we could remove both, the information from the reading system in the attributes, but also available for automated download on the contentMeta, I’m not sure if that brings any information either because if it is there and a reading system requests a low priority download and for some reason the service can only deliver one priority will deliver that. I would therefore argue for removing both.
+
+Claudio – I’m not opposed to removing both. With contentMeta the only use that I can see would be for reading systems which might have a time based approach, one which begins to automatically download at midnight for example it might pass information like these are the titles I want to download in the background, so it’s a way of the server informing a reading system that those titles are the kind that an automatic downloader might download overnight. I can see some value in that for some services, where for example if you have a newspaper service and want to ensure certain content is downloaded overnight ready for the following morning, you can inform the reading system this is the content that you should download automatically. Would this be useful?
+
+Fredrik – personally we have a newspaper service and I would be happy if the clients would download overnight, but I would not restrict certain titles, I would allow everything in that case. 
+
+Claudio – if your service offered both books and newspapers and you wanted a certain type of content to be downloaded overnight, and the other content type only by user action.
+
+Fredrik – it is possible it could work. But I’m not sure how many hybrid services there are, most services are one approach.
+
+Jelle – I’m afraid that there won’t be that much difference. You mention that streaming might be high performance, and I guess that’s the whole idea behind it, but that’s not necessarily true. If you take a book that covers 10 hours of audio, live streaming will spread that out over 10 hours and use say 64kbps, the download will use the full benefit to download the entire publication, so actually the users that are happy on the network are the downloaders not the streamers because downloaders use more bandwidth than they use live. A lot of the time I hear streamers are high bandwidth, but the downloaders are high bandwidth, and that’s something to take into account. 
+
+Claudio – I couldn’t agree more, it is the streamers who we love as part of our service because they are consuming a predictable amount of bandwidth, that is clearly maxed out by the content we have available in the collection. From a service administrator perspective the streamer is your perfect user, whereas the downloader is going to take as much bandwidth as they can get. The original motivation for doing this was that download is actually an action that users desire, people want to download so that they can take their book with them when they go offline, or subject to network problems. From the perspective of managing the service, normally the fast lane is going to be the streamers to ensure a quality of service, and we know how much bandwidth we need to support our streamers, and what we don’t want is for downloaders to take that bandwidth to impact the service they receive, so the performance is balanced to benefit streamers in that case.
+
+Jelle – it might not be the solution in the protocol, but it might be in HTTP servers which can manage the bandwidth.
+
+Claudio – I agree, we can’t do much in the protocol about bandwidth management, that is a server issue and so far I haven’t found any intelligent ways of handling that, but we’re getting off topic. Essentially this was built to manage what people were getting and provide a type of service, and that type of service is to support overnight downloaders and bandwidth is a piece of that puzzle, therefore some management helps and that is integrated into the method hint. In reality this is not the perfect solution, but it is a way that we can manage the services. 
+
+Jelle – and hopefully a lot of web services will do this automatically, streamers will stop requesting more data as long as their buffers are filled, and downloaders will use the remaining amount of bandwidth. So hopefully it wouldn’t amaze me if Apache and IIS actually do rate limits by default.
+
+Claudio – please let me know if you find anything on that, especially smart throttling of downloaders to maintain streaming. We have 3,000 streaming machines in the field, and we do notice a degradation of service for them if we ever hit the roof on the pipe, so if the downloaders ever make our pipe reach its limit the streamers notice a degradation in service. We would love to intelligently manage the bandwidth to prioritise the streaming. 
+
+Fredrik – the solution may lay in the protocol, because the methodHint should be enough, because what I would do is when you see a request for getContentResources from a client indicating either downloading or streaming, the idea is you can provide different URLs to the resources and they can be hosted on different web servers, and that’s the best way of dividing the bandwidth. I think that’s the safest way to do it.
+
+Claudio – that method is a really useful way of managing the service.
+
+Fredrik – I’m wondering if that might be enough. I’m not sure if we need this performs for automatic download. It might be enough.
+
+Jelle – I think it doesn’t hurt to serve this. It’s good for a player to inform the service that it may decide.
+
+Claudio – from my point of view there does seem to be a use case for informing the reading system how to download something. If I’m building a download queue, from a user who wants to choose 10 books to download overnight, there is a use to pass information to the reading system that the content should be automatically downloaded, because if we remove it from contentMeta the only option is for the reading system to download the entire bookshelf or nothing. We can’t differentiate from the reading system to download some of it, or which ones to download. It would all have to be managed through the UI of the reading system. So that’s the functionality we lose by removing that. 
+
+Fredrik – I can actually see that there can be a value in keeping it. I have a small suggestion, as I think it is important that the property “available for automatic download” basically what it does is it connects back to them method hint and the priority when it calls contentResources. I would in that case rename this one to be “available for low priority download” to indicate that it should in calls to getContentResources specify download for the method and for the priority specify low value. That would connect those two, because the word automatic download doesn’t really say anything about what you should do.
+
+Claudio – I think it makes sense, and help apply consistent language throughout the document, which is something we have tried to do, so I completely agree.
+
+Fredrik – in which case we would rename those two into “available for low priority download” and “performs low priority download” if we keep that in the reading system attributes
+
+Claudio – agreed, but do we want to keep the reading system attribute?
+
+Jelle – it might be helpful for the service to know that it has no user behind it, so there’s no need for announcements. It may be a duplicate for method hint download, because if a device sets the perform automatic download flag to true then it likely will perform a method hint of download, so those are duplicates.
+
+Fredrik – yes, I would call to remove it from reading system attributes.
+
+Claudio – ok in summary, we will remove the preforms automatic downloads from the reading system attributes, and rename “available for automatic download” to “available for low priority download” in the content metadata.
+
+Jelle – I mentioned that they are duplicate, but guess that download is actually more valuable because it is more global it matches all operations of the device, so it is not only the getContentResource but also the getBookshelf command, the service knows that it was performed by automatic download, it is more like a global flag or setting.
+
+Claudio – what you’re saying now sounds like we can redefine performs low priority downloads as performs only low priority downloads. Because the problem I had with it is I don’t care if it can, because it can also do other things, so I can’t change the behaviour of what I’m sending because the user can choose a different download method, so that level of information is provided by the method hint. However if we redefine that as performs only automatic downloads, that informs the service it is an automatic downloader, it will not perform any calls on streaming or high priority downloads, and the service can react accordingly to offer only low priority titles etc. I see a use case for that if we want to redefine it like that.
+
+Jelle – I guess it can be wider than just downloads, you could have a service that sends announcements to the reading system but knows it will not be played on the player because it is unattended. 
+
+Fredrik – I agree, I think we should take a deeper look at how we name things, because currently we have supports download, supports streaming, supports restricted download, and performs automatic download. Perhaps the one we are talking about now that is currently named performs automatic download should be renamed supports automatic download to match the other names, and that we specify which combinations are permitted. Today I believe we are requiring download or streaming to be true, we don’t require both currently, and we have room for restricted download to be true or false. So I think we should look at all possible logical combinations of that. So a reading system that supports low priority download and also supports download, the service would know that it is not only for low priority, then perhaps we have the requirement that reading systems support at least one of download, streaming or low priority download. 
+
+Jelle – our reading system can do streaming and downloading at the same time. What it means is that if a user is listening to content the user can select that content to be downloaded. So just be careful not to restrict the categories, because we stream and download. 
+
+Fredrik – I think that would still be possible, that’s only a matter of the number of parameters which are set to true. If you have a reading system that is capable of streaming, download and low priority download you set all of them to true. If you have a reading system which can only perform low priority downloads then only low priority download is set to true.
+
+Claudio – it does tie up with another naming convention point. We’re currently using switches for supports streaming, supports download or supports restricted download. Essentially that system provides invalid combinations, so the suggestion is to move from Boolean for streaming, and three options for download – yes, no restricted. A simpler system would be that the reading system informs of one of five possibilities which cover all of the possible valid combinations. These could be stream only, download only, stream and download, stream and restricted download, and restricted download only. These would cover all the scenarios and would be much easier to resolve than having Booleans all over the place. 
+
+Fredrik – I agree, and think this is a good idea. I’d suggest we also move the low priority download here also.
+
+Claudio – I suppose low priority only would be one option, and then in combination with all the others. 
+
+Claudio – to summarise where we got to so far. We incorporate performs automatic downloads into the standard definition of what a reading system can do, and the redefinition of what it can do into 5 values instead of 3 Boolean switches, offering only the valid combination, and renaming available for automatic download in contentMeta to available for low priority download.
+
+Dave – ok, so any final comments on that. Any objections to adopting these changes as summarised?
+
+No objections recorded.
+
+Decision: as summarised by Claudio above.
+
+A brief discussion identified the most effective way to progress the remaining feedback from Vision Australia was through updating the issue tracker with the details, and holding a second call the following day.
+
+== Next meeting ==
+Tuesday 17 February 11am UTC.
+
+== Next regular meeting ==
+Monday 23 February 11am UTC.
+
+
