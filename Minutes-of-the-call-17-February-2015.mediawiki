@@ -1,0 +1,168 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Tuesday 17 February 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Takuro Shiroki, Per Sennels.
+
+== Topics for discussion: ==
+=== Vision Australia feedback ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/52 https://github.com/daisy/DAISY-Online-Refresh/issues/52]
+
+'''REQ7:'''&nbsp;Time framed content delivery We currently have methodHint we propose this is renamed to accessType for better clarity, (download, Stream) and priorityHint (Low, Medium, High) We believe there are only 3 valid cases: Steaming/High Download/High Download/Low/background This can be modelled in a single attribute (eg Background, Download, and Stream) rather than the current 2.
+
+'''Recommendation:'''&nbsp;Remove priorityHint and change the accessType to contain the possible values: Background, Download or Stream
+
+Claudio – This model didn’t have much clarity, and provided invalid combinations, eg low or medium priority stream. By definition every stream is high priority because a user wants to listen to content now. Equally there wasn’t much of a use case to have three priorities for downloading, which seems to be either high – I want to download this now, or low – I want to download this when convenient. Therefore we propose removing priority value and go from two types which were download and stream to three, which are background, download and stream. We believe these three capture the valid combinations of the six previous possible options, reducing complexity. The name methodHint was also confusing to people outside this group, and I propose a rename to accessType. 
+
+Fredrik – I think this is a good idea. I would prefer to name it streaming, high priority download and low priority download, to keep the names high and low. But I agree with this change, and accessType is a better name, but I think we still have the word low and high appear in some places, so high and low priority downloads make sense.
+
+Claudio – yes, that makes sense, it also could help describe background download in a wider variety of uses, rather than limit it to a background task, indicate it is a low priority performance of the same function. So I agree with what you propose.
+
+Fredrik – This also matches what we said yesterday about the properties of the reading system attributes, because they will use perform low priority download.
+
+Per – I support this.
+
+Takuro – I agree this is a good idea
+
+Dave – it sounds like everyone is in agreement, but for process and objection to moving forward with this?
+
+No objections recorded.
+
+Decision: Req 7 agreed as discussed.
+
+'''REQ15:'''&nbsp;Reduced function call sequence for building a Bookshelf. We could merge metadata, contentMetadata with ContentItem - the metadata and contentMetadata are not used by any other methods and appear to have a 1-1 mandatory relationship.
+
+'''Recommendation:'''&nbsp;We merge the contentItem and contentMetadata leaving the metadata element as it is.
+
+Claudio – we have an opportunity here to merge metadata, contentMetadata with ContentItem, currently these are separate functions and methods which are not used discretely by any other methods, and appear to all be mandatory. So they don’t make sense as separate elements, so the recommendation is to merge contentItem and contentMetadata into one single element.
+
+Fredrik – which would be contentItem?
+
+Claudio – yes, it will be simplified to contentItem.
+
+Fredrik – I think this is an obvious thing to do, we’re not using it for anything else.
+
+Dave – any objections to us moving forward with that.
+
+No objections recorded.
+
+Decision: REQ15 accepted as proposed.
+
+
+'''REQ19:'''&nbsp;Review modelling of&nbsp;<Resources>. Currently Zip file attributes are duplicated; this could be modelled so a Zip type existed with Zip attributes, and then contained within it 1 or more resource elements.
+
+Claudio – REQ19 is divided into two parts. The first part is the review of the modelling of resources for packaged content. Currently there is duplicated information when creating a resources list for packaged content, which is not very good modelling as duplicating content is prone to errors can lead to problems, and needlessly makes the package bigger than it needs to be. We propose a way of simplifying the format which was posted on the Issue tracker, after which Jelle and Fredrik proposed revisions of that, and Fredrik’s version resolved an additional issue with that proposed by Jelle, so the recommendation is that we go with the revised proposal from Fredrik as a much simpler way of presenting packaged content, and also reduces the package size.
+
+Takuro – I like Fredrik’s proposal and agree with this idea. Not a completely related question, but this package URI is optional item, so other resources URI is mandatory, so when the server provides package URI that is limited to the devices that indicate in the reading system attributes support for package URI. I wonder when the server is stream it has to provide both package URI and resource URI, which have we decided?
+
+Claudio – good question. The reason package URI is optional is because not all content is packaged or has packaged components. In terms of how the server will handle stream requests, some machines can handle packaged content through HTTP however normally what we prefer to do is pass the unpacked content for streaming, unless we know the players that we’re using can support streaming of packaged content without unpacking. This will probably present an issue in the future when we move on to EPUB3, when all content is by definition packed, and there is no other option than to pass it back in order to do streaming, and expect players to support range requests in order to support streaming of packaged content. Currently for DAISY we pass the unpacked content for streaming in our service, mostly because we’re unsure of the possibility of passing packaged content to all these devices and them supporting streaming with that kind of package. 
+
+Takuro – so in the specification for devices which do not handle packaged content, making the unpackaged resources available for streaming, do streaming doesn’t need to require package.
+
+Fredrik – I would say this was not the intention. One idea of the package was to be able to package the text resources into a zip for streaming, so I think a package could also be useful for streaming, but perhaps the resources might also be available outside the package. As described in the definition here, the package are only referencing the resources, so by definition the resources are also available as single files. In that case the reading system can choose, and a good reading system would identify it as an advantage to download the package, downloading 1 file rather than 500 small files.
+
+Takuro – I understand the benefits of this, but I’m concerned that people not familiar with the specification when preparing streaming content will only leave the package file.
+
+Fredrik – we should probably write some descriptions with this, I think that’s a good idea to document the intention of this.
+
+Claudio – we can write some guidance on how to utilise this so people don’t automatically package everything. 
+
+Dave – any objections to us accepting the revised proposal listed in the comment from Fredrik?
+
+No objections recorded.
+
+Decision REQ19a accepted in the revised proposal from Fredrik.
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/52#issuecomment-74532210 https://github.com/daisy/DAISY-Online-Refresh/issues/52#issuecomment-74532210]
+
+
+'''REQ19 (part 2)''': We have an element named supportsResourcePackages to define if Zip files (partial or Full) are supported. But this could be achieved simply by setting a contentFormat in ReadingsystemAttrributes of application/zip which is required anyway. The attributes supportsResourcePackages seems redundant.
+
+Recommendation: Remove the attribute supportsResourcePackages
+
+Claudio – this is hopefully much simpler. Essentially we have two attributes which seem to mean the exact same thing. The recommendation is that we remove the attribute supportsResourcePackages, and use the attribute applicationZip to derive if the reading system can support packages.
+
+Fredrik – I think it’s enough to use applicationZip to keep the protocol as clean as possible. 
+
+Dave – any other comments on this? Any objections with accepting this as proposed.
+
+No objections recorded.
+
+Decision: REQ19 part 2 accepted as proposed.
+
+
+'''REQ11''': Restrict user access to expired content (online) returnBy date is specified as UTC. Should all dates be specified as UTC?
+
+Recommendation: lastModifiedDate, firstAccessedDate, lastAccessedDate to be made in UTC
+
+Assumption is that the Player is able to localise Date/Time to display to the user.
+
+Claudio – the debate in the issue tracker was interesting, and I anticipated it to be simpler than it is because in a previous requirement 11 discussion we agreed to move the returnBy date to UTC time. This was to prevent content not being returned at the time it was supposed to. However when looking at the specification there are other functions that use date and we were wondering if it should all be communicated in UTC as well. The subsequent discussion on the issue tracker, especially from Jelle, indicated that we haven’t actually done right by moving to UTC, because the "xs:dateTime" element it time zone aware according to the schema. Therefore I’m going to ask if we should be using UTC at all, or stick with "xs:dateTime" as it is?
+
+
+After a brief discussion it was decided to suspend this conversation until the main call on Monday to allow more people to participate.
+
+
+'''REQ31''': 302 Moved Temporarily This looks like it is only retained in HTTP1.1 for compatibility reasons and should possible be using 307. Do we need to document the process of returning from a Temp move?
+
+Recommendation: Use HTTP1.1 code 307 and write guidance on process to return from a temporary move.
+
+Claudio – when we were doing some research on this it appears to be HTTP1 and in kept in HTTP1.1 for compatibility reasons only. When reading HTTP1.1 it appears that 307 is the code we should be using for a temporary move. Also there was a question if we should specify the sequence of events for returning to the original server from a temporary move, e.g. what code do we use from the reading system that the old one is available, do we then do 404 on the temp server? Writing some guidance around that. 
+
+Fredrik – I think that 307 is a good idea, it is a temporary move so the clients should continue to try on the original URL, so I’m not sure how much there is to document on the going back procedure. 
+
+Claudio – I’m really looking for guidance from the reading system developers. We write services, I have never written a client so I don’t know the best process for a reading system after the temporary move has happened to understand the service is available. Do they keep polling the original service? If you’re telling me we don’t need to do much as the reading system will continue to try the original URL then I’m happy to add that as 1 line in the document. 
+
+Takuro – I wasn’t involved in developing this part of the software, so I don’t have an answer on this.
+
+Fredrik – I’ve written a client and normally people use some sort of library for the http client, and normally this is built into that client to follow a 307, so the rest of the application is not aware of that taking place. We should probably also ask this of other developers, but I think the chance is that this is hidden beneath layers. 
+
+Claudio – so can we change to 307 and then speak to reading system developers on the guidance for a return from a temporary move. 
+
+Dave – ok, so can roll the discussion about guidance to a later date. Any objections to us implementing the move to 307?
+
+No objections recorded.
+
+Decision: REQ31 more to code 307 adopted as proposed.
+
+
+'''Review of Optional vs Required methods:'''&nbsp;Should addContentToBookshelf be optional? For example a Library manages its own content allocation and does not support the loaning of Content via the Service.
+
+'''Recommendation''':&nbsp;addContentToBookshelf be made optional
+
+Claudio – addContentToBookshelf is currently mandatory and is used for a client to borrow content from a library. Even though it is conceivable there is a library that performs only this task to loan content to a client, and the lending is not done through the DAISY Online protocol, should this be moved to the optional list, or should it remain on the mandatory list. From our perspective there is a considerable use case for a service to choose not to utilise this operation, so we should move this to the optional list.
+
+Fredrik – I support making it optional.
+
+Takruo – because this is mediated because of the optional functionality of the dynamic menus, this will be optional.
+
+Dave – any objections to us making this optional?
+
+No objections recorded.
+
+Decision: addContentToBookshelf be made optional
+
+
+'''Service Models Section:''' Do we really need it? Does it make any difference to a person implementing either a Service or Reading System? This seems to be irrelevant in the light of the removal of RequiresReturn, there is no current differentiation between Lending model and Purchasing model, and many Services use both models.
+
+'''Recommendation''': Remove Service Models Section from the protocol.
+
+Claudio – The old protocol essentially had 2 models, the lending model and the purchasing model. There was a description of the different requirements based on the model they serve, but we believe much of that is irrelevant in the new 2.0 model, since we have change things like the required return. Furthermore we live in a world in which a lot of libraries operate in a hybrid way, offering purchasing and loaning, and we think that having these two defined models actually adds confusion to someone trying to start a new service, and don’t really contribute anything. Therefore our proposal is to remove the Service Models section from the protocol, and all libraries will operate under the same model with the same requirements.
+
+Fredrik – I agree, I think this can be removed.
+
+Takuro – I also agree. 
+
+Dave – any objections?
+
+No objections recorded.
+
+Decision: The Service Models Section will be removed from the protocol
+
+
+== Next regular  ==
+Monday 23 February 11am UTC.
+
+
+
