@@ -15,6 +15,11 @@ There will be a dinner on the Monday evening 7pm at [http://www.bustersbeachhous
 == Where? ==
 The meeting will be held in the [http://www.manchestergrand.hyatt.com/ Manchester Grand Hyatt Hotel] in San Diego, which is also the venue for the Conference. We will be meeting in the '''Cove meeting room''', on the third floor of Harbor Tower (near the Kin Spa).
 
+== Agenda ==
+An agenda will be circulated to attendees, and shaped on the days. This meeting is to:
+* review and respond to feedback from the public review, making appropriate edits to the specification.
+* conduct a detailed pass through the specification to make final edits.
+* time permitting - develop guidance for implementing the specification.
 
 === Attendees: ===
 Dave, George, Fredrik, Per, Claudio, Andrew, Takuro, Edmar, Solutions Radio (Werner Haan).
