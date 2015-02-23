@@ -1,24 +1,21 @@
 ___NOTOC___
 = DAISY Online Working Group Face to Face Meeting =
-This page contains information about the DODP face to face meeting, and will be updated with more information as we approach the event.
+This page contains information about the DODP face to face meeting.
+
 
 == When? ==
-Monday and Tuesday 2-3 March 2015. Just prior to the [http://www.csunconference.org/ CSUN conference]. Many people are travelling a long way to attend this meeting and the conference, so to make best us of everyone’s time the meeting is likely to run all day for both days. We will have a group meal on the Monday night, and as many people have indicated they are staying for the conference there is an opportunity for additional gatherings throughout the week.
+Monday and Tuesday 2-3 March 2015. Just prior to the [http://www.csunconference.org/ CSUN conference]. 
+Monday 9:30 am to 5 pm.
+Tuesday 9 am to 4 pm.
 
+There will be a dinner on the Monday evening 7pm at [http://www.bustersbeachhouse.com/ Buster's], which just outside the rear of the hotel.
 
 == Where? ==
-The meeting will be held in the [http://www.manchestergrand.hyatt.com/ Manchester Grand Hyatt Hotel] in San Diego, which is also the venue for the Conference.
+The meeting will be held in the [http://www.manchestergrand.hyatt.com/ Manchester Grand Hyatt Hotel] in San Diego, which is also the venue for the Conference. We will be meeting in the Cove meeting room, on the third floor of Harbor Tower (near the Kin Spa).
 
-
-== Why? ==
-The primary remit for the face to face will be to review, reply to, and edit the protocol based on feedback from the public review which closes the weekend before the meeting. Subject to time we will also be performing a detailed review of the specification and guidance documents, with a view to making final edits and signing them off as "Proposed Final Draft". If time is limited we will be identifying the final edits, with a view to completing the document soon after the meeting. 
-
-
-== Who? ==
-Any members of the Working Group are welcome to attend the meeting, but we ask that you are familiar with the protocol, documentation and working group meetings held to date. People wishing to attend the meeting must confirm with Dave as soon as possible.
 
 === Attendees: ===
-Dave, Fredrik, Per, Claudio, Andrew, Takuro, Edmar, Solutions Radio (Werner Haan).
+Dave, George, Fredrik, Per, Claudio, Andrew, Takuro, Edmar, Solutions Radio (Werner Haan).
 
 
 == FAQ: ==
@@ -26,4 +23,4 @@ Dave, Fredrik, Per, Claudio, Andrew, Takuro, Edmar, Solutions Radio (Werner Haan
 === Will I be able to join by phone or Skype? ===
 
 Because the meeting will be running for two days it will not be practical for people to participate by phone for the duration, and it would be disruptive to the meeting if people connect and disconnect by phone or skype. 
-It may however be possible to schedule time within the meeting when people can remotely connect, but this will only take place if it is useful for the meeting, and will be confirmed in the agenda prior to the event.
+
