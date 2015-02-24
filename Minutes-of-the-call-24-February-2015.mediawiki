@@ -1,0 +1,121 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 23 February 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Fredrik Schill, Takuro Shiroki, Per Sennels.
+
+Regrets: Jelle Martijn Kok
+
+== Actions: ==
+'''Action Dominic''': provide further content for the guidance topics identified.
+
+Update: Dave to contact Dominic to request content ahead of the face to face.
+
+'''Action All''': encourage partner organisations who are not active on the working group to submit feedback to the public review.
+
+Update: Last chance to speak to partner organisations. Please do encourage people to submit feedback.
+
+
+== Topics for discussion: ==
+=== Face to face meeting ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/DAISY-Online-Face-to-Face-Meeting-Information https://github.com/daisy/DAISY-Online-Refresh/wiki/DAISY-Online-Face-to-Face-Meeting-Information]
+
+Dave – I’ve updated the wiki page with details of the face to face meeting, including the meeting room “Cove” which is on the third floor near the spa. I’ve also added a rough agenda, and will be able to confirm a tighter agenda prior to the meeting once the public review period closes and we see what feedback we have to work through, and then shape the agenda during the meeting. You’ll see on the wiki page that the primary purpose of the meeting is to review and respond to feedback and make appropriate edits to the specification, after that we will conduct a sift through the specification hopefully making final edits and seeing if there is anything else which we’ve missed, and if time permits we will work on the guidance. I have booked a table at Buster’s Beach House which is restaurant just out the back of the hotel, so we will have enough space if everyone would like to come along to a dinner on the Monday evening. I’ve spoken to the Hyatt about the costs of supporting our meeting, and the meeting room catering options do not fit our budget so we’re going to be a little more creative about refreshments and catering, visiting the coffee shop on the ground floor rather than having it delivered. I’ve spoken to George who has confirmed that the DAISY budget will be picking up the costs for refreshments and lunch during the meeting, but the dinner at Buster’s will need to be a split bill. George has indicated he hopes to join us on the first day, and Richard Orme hopes to visit at some point. I’ll everyone with any feedback as it comes in, and send updates on the face to face meeting to people attending the meeting so we can then communicate on that list while we’re out there. 
+
+
+=== Requirement 11 – referencing time in UTC or xs:dateTime ===
+Continuing the discussion from last Tuesday.
+
+Claudio – I was hoping that there would be more participants this week. There’s not a big change to the protocol. Perhaps Takuro investigated further the impacts on the Shinano Kenshi devices of using the method proposed by Jelle.
+
+Takuro – from the client player view, using UTC or the local time with time difference information, both do not have a big difference. Because even using UTC we have to maintain the local time also, because when the player only has UTC it has disparity providing the current time and date to the user. In UTC we need to have the functionality to maintain local time, and when going to local time we require different information in the DAISY Online Protocol that means we need to maintain also the time difference for local time information. The changes in DODP2 already require the client player to support UTC and local time, so the result is in the player it makes no difference between supporting local time or UTC.
+
+Claudio – so it appears the simple way would be to provide the dateTime with time zone difference if I understood correctly? 
+
+Takuro – yes that is the simpler because of the xml dateTime type also mirrors the expression of the UTC by representing the time difference information. So when going to the xs:dateTime there is a change to support both UTC and local time format, both are possible in this type. For the client side when we support the xs:dateTime type we can achieve both formats. 
+
+Claudio – ok, with that information, from memory last week we were also reaching the conclusion that the dateTime as proposed by Jelle with a mandatory time zone information was the way to go. I think we are moving to propose that all of the dialogue between the server and the player is done in that format as opposed to UTC.
+
+Fredrik – I think what you wanted to accomplish was for a book to expire at the same time in different time zones, for example midnight in multiple time zones. Those are different times, not the same time. That means that different recipients should receive it at different times. 
+
+Claudio – and that is all managed by the server.
+
+Fredrik – I think the server has to manage that somehow, and if so I think it is better in the dateTime format proposed, so we have the time zone information included. You can than communicate in UTC if you want.
+
+Claudio – I agree I think the xs:dateTime is the way to go. 
+
+Dave – thinking back about how we got here, in the previous discussion several months ago we talked about moving to UTC primarily for security reasons, to prevent people from manipulating local time to delay content expiring. So just to check that this move doesn’t undo anything we aimed to achieve in the earlier discussion.
+
+Claudio – I think it doesn’t, essentially as pointed out the key point is that the player must keep an independent internal clock, and whether that is stored in UTC or any other format it doesn’t matter, because the player would be getting information it can then translate back into a format it prefers, but the key for that functionality to be achieved is simply that the player has an internal clock that is not modifiable by the user. The format of that clock is not important.
+
+Fredrik – I agree with this, if there is an independent clock in the players it doesn’t matter which time code we communicate time in.
+
+Dave – do we feel like we have enough people on the call to deal with this now?
+
+Claudio – I think so, from the point of view that the people who have to deal with this, player manufacturers, it’s a lot harsher on them than on the service. I can process time in whatever format I prefer, it’s computationally really easy, it’s up to the reading system to interpret this. I have Jelle favouring this format in the issue tracker, Fredrik and Shinano Kenshi also agreeing with this. Therefore I’m fairly confident that this is the best way to do it. 
+
+Dave – ok, so are there any objections to making this change?
+
+No objections recorded.
+
+Decision: all communications between the server and the reading system will happen in xs:dateTime with a mandatory attribute of the time zone.
+
+
+=== Bookmark Operations Revision ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/53 https://github.com/daisy/DAISY-Online-Refresh/issues/53]
+
+Claudio – the Bookmark operation was circulated earlier in the week, but I’ve had zero feedback on the issue tracker, when I had hoped to have a lot more comments to this relatively large change. We’re proposing to eliminate 7 operations from the optional list, but this produced no comments. I discussed this internally with my team and also with Fredrik. Have others on the call read the issue tracker, or should I go through the proposal?
+
+Takuro – I already checked the issue tracker, and I have some comments. I agree with the basic idea of combining the 9 operations into get and update. However I remember that the reason why we discussed these in the API was that we wanted to use the transaction between the server and the client when only the lastmark or only a few bookmarks needed to be activated. We didn’t want to activate or send all bookmarks between the client and the server. With this design we can activate only the necessary bookmark, including the lastmark, only the bookmarks to be added, so only the limited bookmark set can be activated by this design. However with getBookmarks under this design it requires the whole bookmark set to be retrieved in one API call, so if we can add a parameter to indicate which bookmarks the client wishes to retrieve, might be the parameter is lastmark or hilite or all, such selection can be used in the transaction between the client and the server which is effective when the last playback position is to recover. Other than this I think this design is good.
+
+Fredrik – I think you have a very good comment. We were thinking about this and the idea was that the lastmark position will already be available now in the contentlist since we have it there. That is why we didn’t add it, but it’s possible that we still should and I’m in favour of that idea that we could add some parameters to getBookmarks.
+
+Claudio – yes, I think it’s a very good idea. To address the comments from Takuro, the first was around the ability to update a bookmark without the entire set. That is provided by the attributes specified in the issue tracker. We have three attributes Replace, is the only one which will send the entire Bookmark Set. Add which can send one to many bookmarks, and Remove which can send one to many bookmarks of any type. The idea is when you’re updating lastmark which is the more standard operation, you will use the attribute of Add and then a bookmark Set with only the lastmark for the service to process. That way the entire bookmark Set is kept, but the lastmark is modified with the XML fragment sent with the Add command. We’re not replacing the entire Bookmark Set when the replace is sent. So that operation I believe is already supported. The second part of your comment was around the getBookmark command which would currently get all of the bookmarks when you’re requesting the lastmark, and that’s probably not ideal as it’s a huge payload for a small piece of actionable information, so I think it’s a good idea to add attributes to the getBookmark command. The best way would be to call for the bookmarks that you want. If we’re trying to perform an operation that is a sync between two bookmarks sets, wouldn’t it make sense to call for a getBookmarks update and for the server to send you only what has changed before your previous logon. I understand this relies on the service keeping track of sets which is a more complex operation, but it is more elegant. 
+
+Fredrik – I think that sounds too complicated
+
+Claudio – it is complicated from a service point of view, it would have the functionality of sending a much smaller set of bookmarks, but the xml files are not huge. So I think sending it replicating the old commands is probably the best solution for simplicity. So we could add the three previous parameters of getBookmarkHilite, getBookmarkBookmark, getBookmarkLastmark. So those should cover all of the information we wanted.
+
+Fredrik – that sounds good.
+
+Per – I’ve had a poor connection, so missed some of that, so you may have covered my question. On the issue tracker your suggestion appears to be a simplification in the number of operations, do you also expect this to impact on performance in communications between client and server when it comes to bookmark handling?
+
+Claudio – I don’t expect this will cause any significant increase in performance complexity for the server. From our perspective it isn’t any more complicated than it used to be, you just need to process the attributes, which is one more overhead than we used to have but I don’t expect it to be significant. Essentially what we’re doing is wrapping old operations into a single operation with multiple attributes. The basic mechanics of what happens behind the scenes are basically the same.
+
+Dave – any objections to this proposal?
+
+No objections recorded.
+
+Decision: Bookmarks to be changed as summarised below.
+
+Dave – Claudio are you able to just summarise that for us.
+
+Claudio – we’re going to reduce the 9 original bookmark operations into 2 simplified operations, getBookmarks and updateBookmarks. getBookmarks will have an attribute of lastmark, bookmark or hilite or all, and return a Bookmark Set containing the specified bookmarks. UpdateBookmark will have attributes of add, replace and remove, where replace replaces the entire Bookmark Set on the service, add adds the specified bookmarks to the Bookmark Set, and remove removes the specified bookmark from service.
+
+Takuro – about getBookmark it returns bookmark object, it does not return bookmark set but returns bookmark object in the current draft, which is why we added the last modified date attribute. In the issue tracker it mentions the attributes will be bookmark set however for getBookmark we can change the bookmark object.
+
+Claudio – The documentation on the issue tracker mentions the bookmark object, so that’s already specified, but sorry I didn’t mention it in my summary, it passes the bookmark object not the bookmark set. 
+
+Takuro – thank you for that.
+
+
+=== Updates to the specification ===
+Claudio – there is a current version of the document which incorporates all the discussions from last week and all of the feedback thus far. I expect to circulate the new document towards the middle of this week.
+
+Dave – we won’t be issuing multiple versions this week, there will just be one version which we will start with at CSUN and work from there.
+
+
+== AOB ==
+-
+
+
+== Next meeting ==
+Face to face 2-3 March San Diego
+
+
+== Next call ==
+Monday 9 March 11am UTC.
+
+
+
