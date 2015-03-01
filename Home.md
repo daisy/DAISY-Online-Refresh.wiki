@@ -1,7 +1,7 @@
 # Working Group for the DAISY Online Delivery Protocol update
 
 ## Current activity
-Many thanks to those who contributed to the public review. This process has now closed and all feedback in being considered by the working group.
+Many thanks to those who contributed to the public review. This process has now closed and all feedback is being considered by the working group.
 
 
 ## Meeting minutes
