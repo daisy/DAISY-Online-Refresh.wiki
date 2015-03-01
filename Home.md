@@ -1,8 +1,7 @@
 # Working Group for the DAISY Online Delivery Protocol update
 
 ## Current activity
-Public review period for the draft specification is now open. For further details please see the
-[[DAISY Online Protocol V2.0 Public Review]] page.
+Many thanks to those who contributed to the public review. This process has now closed and all feedback in being considered by the working group.
 
 
 ## Meeting minutes
