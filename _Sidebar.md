@@ -1,5 +1,4 @@
 **Current Topics**
-* [[DAISY Online Protocol V2.0 Public Review]]
 * [[DAISY Online Face to Face Meeting Information]]
 
 **Meeting Notes**
