@@ -18,3 +18,4 @@ EPUB3 is supported in the 2.0 specification.
 Discussed as part of a conversation on returning loaned and purchased content on the call Working Group Call 8 December 2014:
 https://github.com/daisy/DAISY-Online-Refresh/wiki/Minutes-of-the-call-8-December-2014#requirement-26-clarification-of-returncontent-for-purchased-vs-borrowed-content
 
+6. Logging user activities with timestamps including offline activities in the reading system for analysis of user behavior by the service.
