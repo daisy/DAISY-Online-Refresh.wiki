@@ -1,0 +1,115 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 9 March 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Fredrik Schill, Per Sennels, Jelle Martijn Kok.
+
+Regrets: Claudio Montalban, Andrew Furlong
+
+== Actions: ==
+-
+
+== Topics for discussion: ==
+=== Email list status ===
+Dave – A technical problems with the company hosting the DAISY email lists has taken all the DAISY email lists offline for the last week, and they are slowly coming back online but it is taking the company longer than anticipated. Currently the DODP list is down, but it will hopefully be back up in the next few days. 
+
+=== Public Review – update ===
+Dave – The public review closed just over a week ago, and the only items of feedback were submitted through the issue tracker, so everyone has had a chance to see them. At the face to face meeting last week we discussed all the issues in detail, and have reflected appropriate changes in the latest version of the draft.
+
+=== Issue 82: Add lastModifiedDate also for package? ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/82 https://github.com/daisy/DAISY-Online-Refresh/issues/82]
+
+Fredrik – this was a question from Takuro about adding a lastModifiedDate for the package note not just the resource notes. I think this is a great idea because the package note is also a resource which is downloaded, and there needs to be a way to know if that has been updated, so I would suggest that we add in the same manor we do the others, and we should probably write that the lastModifiedDate that is on the resources note should be the last one of the resources and the package note – the very last one. Any comments?
+
+Jelle – I think this is a good idea.
+
+Per – yes I agree, it makes sense.
+
+Dave – it sounds like we’re all agreed, so we can consider that accepted as proposed. 
+
+Decision: Issue 82 accepted.
+
+=== Issue 81: Can we add a comment of "When timezone did not defined in xs:datetime, vale of xs:datetime is assumed as UTC." ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/81 https://github.com/daisy/DAISY-Online-Refresh/issues/81]
+
+Fredrik – when you look xs:datetime up in the documentation it seems it is not mandatory to include the time zone information in that format, so we might get datetime where a time zone is not included, and then it becomes a matter of how this should be interpreted. The suggestion here is to write in the documentation that where not specified we should assume UTC, and I also think that is a good idea, and that we document clearly where time zone information is omitted it is UTC.
+
+Per – the alternative could be to require in the specification that a full version of xs:datetime is used. 
+
+Fredrik – yes, but omitted the time zone it is an allowed value for that data type, so what if something comes without it. That’s all I was thinking of, because then it becomes about interpretation. I think we have already written that the time zone is required, but perhaps we still need to write something if it is still not included that we interpret it as UTC. 
+
+Per – yes.
+
+Jelle – I think that’s fine, it’s not common sense to not set a time zone, but if it is not specified by the client or server then both parties should assume UTC. I see no problem with this.
+
+Dave – it seems everyone is agree on this as well.
+
+Jelle – I just looked through the xs:datetime spec, and is mentions that time zones which are not specified are considered undetermined, I think it might be wiser to always have it set to UTC, so the client and server are required to specify the time zone, because otherwise we might break with the xml scheme. I guess that if it isn’t specified it could be determined as UTC, but it might be better if we say that the datetime should always contain a time zone. If that is an issue, we can fall back that it is required to set a time zone.
+
+Dave – I think that’s where we are, I think we are requiring people to set a time zone. 
+
+Fredrik – yes, I think so, but perhaps we are not explicit in all places we mention datetime. 
+
+Jelle – I can imagine that it is mentioned only once, because the xml scheme says it’s optional, but we might require it, and I guess we then don’t need to mention an unspecified time zone because it is required. If it is not specified by the submitting party, the receiving party will decide something, and it might be wise to say UTC, but it should not be specified because it allows for lazy implementations. 
+
+Fredrik – you have a point there, we shouldn’t support lazy implementations, I think that is correct.
+
+Per – this is probably just better clarification, as it’s really not a change.
+
+Jelle – indeed, I really only suggest not allowing people to leave this undefined, and if you want to connect you need to specify a time zone.
+
+Fredrik – I am fully ok with that. I cannot find it in the document right now, but will look and add it in where necessary.
+
+Dave – so it sounds like we’re saying that to discourage lazy implementations we will not be defining a fallback where a time zone is not defined because we require a time zone?
+
+Fredrik – yes, exactly that. 
+
+Jelle – yes, I think it’s better.
+
+Per – absolutely.
+
+Decision: time zone information is required when specifying xs:datetime, and as a result no fallback will be defined. 
+
+
+=== Issue 80: Remove last paragraph from 1. Introduction? ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/80 https://github.com/daisy/DAISY-Online-Refresh/issues/80]
+
+Fredrik – the final one is about removing a paragraph from the introduction, which states “One feature of the protocol is the discovery of DAISY Online Delivery services. The DAISY Consortium has developed a system and specification for tracking and locating online services.” And we had a long discussion on this in San Diego, but I can’t recall what we decided.
+
+Per – my view is that this is one new features, and an important one, but there are several other new features just as important so why highlight this one? I would prefer to have this removed and add it to another document which would be new functionality in version 2.
+
+Fredrik – I think that makes sense. Either we remove this or add much more, but it seems strange to pick out this one feature. For existing systems there will probably be other more important features to highlight.
+
+Dave – I agree, and I think that’s where we got to last week. My notes recorded that we held the discussion but were not clear on the outcome, however I’m fairly confident that we decided we should remove it.
+
+Per – so am I.
+
+Fredrik – then I’m also ok with that.
+
+Dave – ok, then let’s remove it.
+
+Decision: text highlighting the service discovery feature removed from the introduction.
+
+
+=== Patent Review Process ===
+Dave – there is a requirement for us to do a patent review to identify if there is any outstanding intellectual property conflicts with the content of the specification. We don’t believe there to be any, but we need to go through this 45 day process anyway. This is only within the working group, so we don’t need to go outside to explore external conflicts of IP. The mailing list currently being down presents a slight issue, that we can initiate the process but can’t publicise it. Hopefully our mailing list will come up in the next couple of days, but I’m not sure we can start this process until the list is back up, but as soon as it is that process will start. I think it is fine for us to continue to work on that draft to clarify text, since we’re not adding new features, so we’re not anticipating making any significant changes to the document from here on.
+
+
+== Next steps ==
+=== Changed feature list (not a full change log)  ===
+A list of changes from the previous version to help someone approaching this fresh, explaining why this is a good step forward and listing the significant changes. This will simply make it easier for people to engage with what we’ve done.
+
+=== Guidance ===
+Guidance is likely to be an ongoing thing from here on out.
+
+
+== AOB ==
+-
+
+
+== Next call ==
+Monday 16 March 11am UTC.
+
+
+
