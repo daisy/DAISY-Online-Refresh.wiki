@@ -1,0 +1,166 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 16 March 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Fredrik Schill, Per Sennels, Claudio Montalban, Andrew Furlong, Takuro Shiroki.
+
+Regrets: Jelle Martijn Kok
+
+== Actions: ==
+'''Action Shinano Kenshi''': update the draft dynamic menus guidance for v2.0 and to include examples.
+
+'''Action Fredrik''': start an issue with proposed topics in the specification which would benefit from guidance.
+
+'''Action ALL''': review draft 21 and suggest where additional examples should be inserted.
+
+'''Action Claudio''': create a draft “Changed features list” as a Github Issue for people to comment and contribute.
+
+
+== Topics for discussion: ==
+=== Email list update ===
+Dave – as most people will be aware there have been some problems with the email list which went down around 3 weeks ago, and has only recently come back to live, being manually rebuilt on yesterday (Sunday 15 March). I have reviewed the rebuilt list and identified several people who were missing, so I suggest everyone just check with colleagues to ensure everyone who expects to be signed up to the list is actually receiving messages again now, then people can sign up again if they need to. Apologies for this inconvenience, the external company who run the DAISY lists have had a series of problems with their hosting service.
+
+=== Patent Review Process ===
+Dave – we discussed this last week, when I said just as soon as the list comes back up I will circulate the current version (21) of the draft. I have tried to circulate the draft several times, but the list is not currently supporting messages with attachments, so I’ve been unable to circulate the current draft, which means the patent review process hasn’t been initiated as the message needs to go to all members. Hopefully that process will be initiated today, and if attachment support is not possible I’ll find another way to send it. This process will run for the next 45 days for people within the Working Group to disclose where there are existing intellectual property overlaps with elements within the specification. There are no known IP conflicts, so we’re not expecting anything to surface, but if there are any please feel free to contact me and we can work through that process.
+
+
+=== Issue 83: Bookmarks in metadata ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/83 https://github.com/daisy/DAISY-Online-Refresh/issues/83]
+
+Dave – this is a topic we discussed at the face to face and closed, but it has since been added again to the issue tracker, so we’ll review it again.
+
+Claudio – This regards adding bookmark indicators to metadata and was raised by Pyxima, we discussed this on a previous call, and again in San Diego. There were questions raised over what value is being added by introducing this feature, given that it introduces load on the server. This would mean that every time we create a content list we need to pass through the bookmark items for all of the contents included in the contentList for that user and pass information about bookmarks and hilites that may be present in that title. There are two potential benefits to introducing this information: that you do not have to call getBookmarks if the metadata indicates that there are not any bookmarks, which is of marginal benefit because it only reduces one call potentially; the other benefit being the use case that Pyxima mentions where an app wants to display the existence of bookmarks on the UI. For their use case it means they need to call getBookmarks for the entire contentList which is very reminiscent of what was going on before with getContentMeta command, and it’s not the ideal way of operating. However in our previous discussion we questioned the value of displaying such information to the user, is it really relevant to display in the UI if something has bookmarks on it or not?
+
+Also Pyxima was requesting something around lastmark, but this is already covered as a piece of information passed anyway with contentMeta as it is right now, so you always know if something has a lastmark and what it is from the contentMeta. All that is being asked here is about adding actual bookmarks and hilites to the contentMeta. I don’t think there is anyone from Pyxima on the call, so there is nobody here to explain this use case. Is there anyone here to champion this who has an interest in this use case and seeing the availability of bookmarks displayed in the contentMeta like we do with lastmark.
+
+Per – in our app which is supplied by Pyxima we have this feature which indicates a flag if there are bookmarks in titles on the bookshelf, and also text indicating if a book is new, and that text is removed if it contains a lastmark. The lastmark is important to us, but I think you said that is covered already. The feature about displaying bookmarks being present for books I can’t see that it’s very important. If there is a choice between efficiency and bookmarks, I certainly prefer efficiency. 
+
+Fredrik – I probably have the same opinion as I had in San Diego, I feel it is probably a bit of a strange thing and not so necessary to have this bookmark information included, because you need the bookmark when you decide to read a certain book, I don’t feel that it provides important information in the list. What I agree is important is lastmark which we have covered. I would probably suggest that we stay with what we’ve decided on previous calls and in the meeting in San Diego, and that we are satisfied with what we have now.
+
+Per – I found the bookmark display when we did some testing, just to test that bookmarks are transferred between devices, but I think that’s not a reason for keeping it, this was testing not regular use. I agree with you it is certainly ok for us to skip bookmark displayed in the bookshelf.
+
+Claudio – it sounds very much like a repeat of the conversation we held in San Diego, and my opinion hasn’t changed. I think the use case is marginal, we do have lastmark which is the important item informing if the book has been accessed before, and that is information which is covered. The use case for bookmarks in the bookshelf appears to be very marginal. I propose that we pass this function to the future ideas bucket.
+
+Dave – any objections to us proceeding to us with this approach.
+
+Decision: the suggestion of including bookmarks in contentMeta will be added to the ideas list for future development, but not implemented in DODP 2.0. Lastmark information is already shared within contentMeta in the 2.0 spec, so no additional changes are required.
+
+
+=== Sample implementation update ===
+Dave – we’ve spoken before and identified that there are several pieces of work which are progressing sample implementations of the specification, and this item is just to update people around the table on progress.
+
+Fredrik – we have started and the current situation is that we have a joint effort between Textalk and Vision Australia and other people are welcome to join. The very first step is that we have created a WSDL file for the spec so that we can create the service. Currently Vision Australia has started that work, and we at Textalk might help, so that’s the first step. After that we will try to setup the service in both places. We also have an app in which we intend to implement the new protocol. That may not be able to test the recovery process of user credentials, since that was mostly targeted with hardware in mind, but most other features we should be able to capture. It might be valuable for one hardware manufacturer to take part in the sample implementation work, but I guess there needs to be some kind of service first.
+
+Claudio – as Fredrik mentioned we have a test implementation at Vision Australia that involved the creation of the WSDL and we have an XSD completed for that. There are some features that are missing, most of which were the recent changes made in San Diego around bookmarks etc. but we expect to have those implemented very soon. Once we have that we will release the first version of the XSD, and expect to work with Textalk on polishing that XSD prior to the release of the protocol itself. There is also a test tool we have implemented to test the function calls in between the server and a client, which is also going to be enhanced soon before being released to the wider group.
+
+Dave – Takuro I believe you mentioned a Windows based test system?
+
+Takuro – I said before that we would prepare a Windows based test system however this work is not started yet. 
+
+Dave – and Per you mentioned an app?
+
+Per – yes I think so, that is something we have to discuss with Pyxima, but definitely the goal for NLB is to be version 2 compatible as soon as possible.
+
+Dave – that’s wonderful. I think that’s everyone on the call. Does anyone know of other sample implementations which we should be tracking?
+
+No response.
+
+Andrew – I met with a couple of people at CSUN who don’t currently support the spec and are very keen to implement the protocol into their software. We could encourage them to do something soon than later if it was seen as important. 
+
+Dave – for me I think that’s good to know, but I don’t have the sense that we need more sample implementations, we will probably learn enough from those around the table, and while it is good for us to encourage support sooner rather than later it doesn’t feel like something which is required.
+
+Andrew – my concern is around resource available in supporting them in implementing the specification. 
+
+Dave – so it sounds like we’re best continuing on this path, to learn lessons and develop the documentation to hopefully help them in working through their processes in time.
+
+Andrew – yes.
+
+
+=== Guidance ===
+Dave – we’ve spoken about this guidance on a regular basis, and there have been pockets of activity progressed, but now we’re at the perfect time to develop further guidance. So I wanted to bring it back here to see if there were areas of the specification individuals wanted to take away and develop further, or if people had better suggestions on how we progress this?
+
+Per – I have a question, what is the use case for the guidance, why type of content?
+
+Claudio – basically the main purpose of the guidance is to put in things which are too specific to put in the specification, such as samples of how features could be implemented. For example there might be information about implementing the automatic configuration feature with a sample implementation. Similarly Shinano Kenshi wrote guidance on the dynamic menus feature, which is complex and generally quite poorly understood. So the use case is for someone who is new to the protocol and implementing a service or reading system, to have the additional information which is too specific to be included in part of the spec itself, and is more around sample implementations and best practices, kind of the information we took away from the protocol when it felt too specific.
+
+Dave – we know from the first version of the protocol that many people read the same document and ended up with slightly different results, so hopefully the guidance will help consolidate and clarify the information in the specification so that implementations are much more consistent.
+
+Per – and there is defiantly a need for that. It seems to me we are talking about quite in depth technology stuff.
+
+Dave – I think that’s a great description, which is why I’ve been leaning more towards breaking this down to functionality rather than looking at this as a whole where it might appear as a scary task. It’s quite a sizable activity, so if we break it down hopefully people will feel able to contribute to smaller elements. Does this sounds like a reasonable approach?
+
+Takuro – we prepared a document to explain the dynamic menus, however the document is not clear with xml examples and based on the version 1 API, so we at Shinano Kenshi would be prepared to update this with version 2 examples. 
+
+'''Action Shinano Kenshi''': update the draft dynamic menus guidance for v2.0 and to include examples.
+
+Dave – that sounds really good. This actually overlaps with another area we had discussed, where we talked about adding some examples into the specification document itself, so I guess it’s about weighing up where examples need to live in the specification and where we might benefit from more detailed information in the guidance, and it may be that for dynamic menus we would benefit from a bit of both. So as a working group we’re saying thank you Takuro for your offer which we accept. If we break down the areas into other topics and identify the highest priority areas for guidance would that be a good way forward?
+
+General agreement.
+
+Dave – do we have any volunteers to start splitting it up?
+
+Fredrik – I am happy to make a suggestion, and perhaps people can respond with feedback.
+
+Claudio – perhaps we could use the issue tracker and have the comments section for people to add other potential areas of guidance.
+
+Fredrik – absolutely I can do that.
+
+'''Action Fredrik''': start an issue with proposed topics in the specification which would benefit from guidance.
+
+Dave – thanks Fredrik for offing to progress that. As a parallel activity I’m going to suggest that everyone takes an action to review the latest draft of the specification (version 21) and provide general feedback, but primarily to identify where it would benefit from additional examples.
+
+'''Action all''': review draft 21 and suggest where additional examples should be inserted.
+
+
+=== Changed features list ===
+Dave – so this is not a change log, but more of a sales pitch about what has changed in the specification, Claudio you mentioned earlier a piece of work which might help in this area.
+
+Claudio – I’m already preparing such a document, so am happy to share this. I think the best idea is to put it as an issue on Github and allow people to comment if they think I missed a particular feature which is important to highlight. As Dave mentioned this is not about creating a detailed changelog, but a document to highlight what’s new and exciting about the protocol, new features, functions and new possibilities. I’ll upload that to Github.
+
+'''Action Claudio''': create a draft “Changed features list” as a Github Issue for people to comment and contribute.
+
+
+== Next steps ==
+Guidance – discussed above.
+
+Changed feature list – discussed above.
+
+
+== AOB ==
+=== Change in meeting schedule ===
+Dave – just to highlight the slight change in meetings over the next month. We will have a call as usual next week, but there then won’t be calls for the following two weeks. The call after that will be Tuesday the 14 April, after which the calls will revert to their usual time on Mondays. Hopefully we can use this time for people to take away focused areas of activity on guidance so when we meet on the 14 April we will have a body of guidance to review.
+
+
+=== Preparing for the discovery service ===
+Andrew – do we know if George has spoken to Avneesh about the hosting of the discovery service files on DAISY?
+
+Dave – I’m not aware of any discussions taking place yet.
+
+Andrew – is this something George is progressing or do we need to be involved?
+
+Dave – I think once we have the process and sample documents ready it will enable that discussion, but until then it’s a task which isn’t accurately defined. So I think it is something we can help progress, but I’m not sure now is the right time to do so.
+
+Andrew – I wonder if it’s worth giving Avneesh the heads-up, I know he has a lot on his plate so at least he can file it away as something to think about. 
+
+Dave – I guess my concern is that I don’t believe this to be a big task, but without the process to back that up it will be difficult to give others confidence that it’s not a big task. I’ll try and convey that, but as soon as we have the test documents ready to host it will make things easier.
+
+Andrew – and is that feature something we have to test as part of the test implementations?
+
+Dave – yes, and I think it was something we’ve previously discussed, but I’ll look to Claudio and Fredrik will correct me here if necessary.
+
+Fredrik – it will be good to test this definitely. 
+
+Claudio – I believe as George mentioned in San Diego every feature needs to be tested, so that needs to be tested as well. Currently the approach we’ve taken is that we’ve hard coded a list in a different location. Since this is simply a matter of hosting a file, we’ve hosted the file and will change the address when the file is available at DAISY. Because it’s a simple function the testing can be performed without the real hosting being available, but of course that would be a great thing to have.
+
+Dave – would it be helpful to migrate the test file onto the DAISY servers now?
+
+Claudio – if that’s possible, sure.
+
+Dave – Ok Claudio if you can send me the file I’ll coordinate having it located somewhere sensible, and it will give me the hook for the discussion with Avneesh. Thanks Andrew for highlighting this.
+
+
+== Next call ==
+Monday 23 March 11am UTC.
+
+No calls on 30 March or 6 April, with the following call on Tuesday 14 April.
