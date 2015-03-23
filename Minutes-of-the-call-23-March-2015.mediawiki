@@ -1,0 +1,197 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 23 March 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Fredrik Schill, Jelle Martijn Kok, Claudio Montalban, Takuro Shiroki, Hiro Fujimori.
+
+Regrets: Per Sennels
+
+== Actions: ==
+Complete - Action Fredrik: start an issue with proposed topics in the specification which would benefit from guidance.
+
+'''Rolled Action ALL''': review draft 21 and suggest where additional examples should be inserted.
+
+'''Rolled Action Shinano Kenshi''': update the draft dynamic menus searching guidance for v2.0 and to include examples.
+
+'''Rolled Action Claudio''': create a draft “Changed features list” as a Github Issue for people to comment and contribute.
+
+'''Action all''' – review the guidance topics listed on Issue 84 and comment with suggestions of other areas guidance should cover.
+
+
+== Topics for discussion: ==
+=== Issue 83: Bookmarks in metadata ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/83 https://github.com/daisy/DAISY-Online-Refresh/issues/83]
+
+Claudio – we discussed this issue last week which was centred around the issue Pyxima raised for creating a bookshelf that displayed the when titles had bookmarks. In discussion that use case appeared to be rather weak. However on further thinking both Fredrik and I came to the conclusion that there was some benefit to this change from another angle. Currently according to the content retrieval process the reading systems would always have to call getBookmarks to determine if content has any bookmarks, and given that the majority of content, at least in Vision Australia’s library, does not contain any bookmarks except from lastmark which is provided within contentMeta anyway, I think that for the majority of cases this will lead to the reduction of 1 call in the content retrieval process if we implement the change suggested. What this will mean is the inclusion of a boolean in the contentItem to indicate if it has any bookmarks or not, and based on that the reading system can choose not to call getBookmarks as part of the content renewal process, thus saving us a call.
+
+Fredrik – I think this needs to be optional, for services which do not support bookmarks. I’m thinking instead of Boolean would an integer be better, with 0 for no bookmarks, or 42 for 42 bookmarks, possibly with 2 parameters for bookmarks and hilites.
+
+Claudio – that idea crossed my mind. I think there is no value in distinguishing between bookmarks and hilites given that we now pass a bookmarkSet object, so from the content retrieval process it doesn’t make it simple to specify which. Having an integer creates and additional calculation on the server to create that metadata which I would prefer to avoid. It also doesn’t seem to add much value. For services which do not support bookmarks, I feel they should pass a “has no bookmarks” null Boolean, to prevent a reading system from performing a getBookmarks call, and having to get an operation not supported returned, making the transaction smoother. 
+
+Fredrik – I agree that there’s not much value to the integer over Boolean. It is correct to send, because if the system doesn’t support bookmarks returning false is the correct value because there are no bookmarks. I think the reading system should not call getBookmarks anyway if the service does not support bookmarks because that is being handled by the service attributes anyway, so that shouldn’t be a problem. I’m fully ok with using Boolean and sending false when not supported.
+
+Dave – this is now it’s fourth airing, and on the previous three visits we concluded that it wasn’t necessarily something we needed to implement, and now we’ve found an alternate suggestion. Any other views before we put this to a call?
+
+Fredrik – I think this would be a good thing to do because the other things we have done to getContentLists have been to reduce the number of calls, that’s why we have removed the getContentMetadata so that it doesn’t have to be one call for each item on the list, and the getBookmarks would actually still have been one call per item. So this is actually quite an important improvement. As Claudio said most items probably don’t have bookmarks, which means this is an improvement. 
+
+Claudio – I completely agree, this is an important upgrade, it just wasn’t apparent in the calls before because we didn’t think about the alternative use case, just the originally proposed use case which wasn’t as useful. Thinking about the actual change, it does help.
+
+Dave – any objections to us going with this revised approach?
+
+No objections recorded. 
+
+Decision: Issue 83 accepted in revised proposal.
+
+
+=== Guidance Topics ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Dave – we have spoken about guidance on several occasions, and identified that it will be important to many people, especially to those coming to the specification fresh, and this is to support people with examples and content beyond those examples we can fit within the specification. So we still want to keep the specification document fairly manageable, but this additional guidance allows us to go into a lot more detail to help people implement their services. Fredrik you helped us come up with this list.
+
+Fredrik – the list below is based on areas of the spec which I thought were most complex, and I suppose one action for everyone is to comment if this is an accurate list, or if something else should be added. Some topics have been split to allow different people to write sections, and reduces the workload on any individual. 
+
+* Automatic Reading System Configuration
+** Service Discovery
+** Reading System Configuration
+* Content Retrieval Sequence
+* Downloading and Streaming of Content
+* Service Announcements
+* Bookmarks
+* Dynamic Menus
+** General Usage
+** Search
+** Content Discovery
+** User History
+
+Dave – Thanks Fredrik, so as you’ve just suggested I think everyone has an action to review the guidance topics to see if they are appropriate and suggest any additional topics.
+
+'''Action all''' – review the guidance topics listed on Issue 84 and comment with suggestions of other areas guidance should cover.
+
+Dave – Just to clarify the previous action listed above, Shinano Kenshi had offered to update the guidance drafted on searching using dynamic menus, was that your understanding Takuro or were you proposing to develop more guidance than just searching?
+
+Takuro – we will build on the document we prepared already, but there are differences with the topic today, so we can adjust the document to fit the topics discussed today.
+
+Dave – so if we say the first draft of the Dynamic Menu guidance will come from you, then other people can contribute once that has been circulated.
+
+Takuro – guidance for the dynamic menus related to these four items will be prepared from our draft and then we can discuss the content in the working group.
+
+Fredrik – I think some of this guidance exists from the first version of the spec which links to dynamic menu advice. Perhaps not everything needs to be written from the beginning.
+
+Takuro – ok I will refer to version 1 dynamic menu document and combine our draft together.
+
+Fredrik – I think you can do because we’ve not changed the syntax of dynamic menus in v2.
+
+Dave – so looking at the other guidance topics would anyone else like to volunteer to start drafting guidance for a topic?
+
+Fredrik – I could consider Content Retrieval Sequence and Downloading and Streaming of Content, I’ll think but perhaps they should be combined.
+
+Jelle – I can pick up the Reading System Configuration but I have some questions about open ends which need to be defined in that area.
+
+Dave – if we get time today we can look at that email in a few minutes, but I think you working through that guidance will help focus our attention on those questions, so thank you.
+
+Jelle – for almost any operation I can send in examples, because we have a working system using almost all operations except bookmarks so I could make examples available as needed including dynamic menus.
+
+Dave – that’s good to know, we discussed previously that the guidance document would contain examples and have space for examples that wouldn’t fit in the specification, so I guess as people are writing the different areas of guidance if they don’t have examples I’m sure they will take up your offer. We’ll certainly be coming back to you on that one.
+
+Claudio – I can take on the Bookmarks topic. While none of us have really implemented bookmarks I guess through writing the document I learned a lot about them, so could take on this one.
+
+Dave – thank you all. So I’ll leave the ongoing action for people to review the list and see if there are any other areas which would benefit from guidance, and leave it open if people would like to volunteer for topics people have not taken yet.
+
+
+=== Issue 85: updateBookmarks should take bookmarkObject as parameter  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/85 https://github.com/daisy/DAISY-Online-Refresh/issues/85]
+
+Fredik – I was reading through the document and realised one thing which I think is simply a mistake. As one part of the work we have done we have introduced a wrapper around the bookmarks set which we call the bookmarkObject and the only thing we have added is the timestamp which we need to have synchronisation of bookmarks. What I realised is that we are not using that type in the updateBookmarks operation, we are using the bookmarkSet where we don’t have a mechanism for supplying the timestamp. I think this was just a typo when we wrote this section. So my question here is if the group can consider it ok to change this operation to use the bookmarkObject instead of bookmarkSet? And if we don’t have it here there would be no point having it in the getBookmark and we could remove the whole type because there would never be a way for a reading system to supply this type.
+
+Claudio – I think this is simply something we forgot to change when we introduced bookmarkObject.
+
+Fredrik – because we had a large set of bookmark operations before and we simplified it into the single update operation, and I think it was simply lost in that update. Is anyone against changing this?
+
+No objections recorded.
+
+Decision: Issue 85 accepted as proposed.
+
+
+== Next steps ==
+=== Patent Review Process ===
+Currently open, closes on 1 May 2015.
+
+
+== AOB ==
+=== Questions from Jelle Martijn on getUserCredentials: ===
+* Is an active session (of any kind) required ?
+
+Fredrik – no it’s not required. I think it doesn’t matter, it’s ok to have an active session, but it’s not required. If it was required it would not be possible to call this, as the intention of this method is to be called from a new reading system which is without user credentials, which cannot perform a logon operation and create a session. So it may not be clear in the specification, but my understanding is that a session is not required to call this operation, but it is ok if you have one.
+
+Claudio – yes, I agree with that assessment.
+
+Jelle – yes, this was my idea also.
+
+Fredrik – do we need to clarify this in the spec?
+
+Jelle – no, I think it is quite obvious that a session is not required, but I was just ensuring everyone was thinking the same thing as me.
+
+* May it be called on multiple times ? (eg. after a device has been reset)
+
+Claudio – the background on that, initially we were going to have the call without encryption so had discussed it only happening once as a security precaution. Now that we are encrypting the information there is no requirement for a service to hide that information. They can do this if they want, and it might be in the guidance, but it is not a requirement. It can be called multiple times or a single time, but that would depend on the service.
+
+Fredrik – one thing I could add here is that it clearly depends on the service and it depends how the service stores the user credentials. The password is encrypted which means we cannot return it afterwards because we simply don’t have it. If we were to return this again we would need to reset the user credentials and create a new password. This is up to the service, but what would happen if the service automatically is someone could hijack an account, not necessarily be able to login as they wouldn’t be able to decrypt but the password would still be reset preventing the genuine user from logging in. We need to be clear in the guidance that the service needs to take care when resetting user credentials, and may need a manual operation to establish a reading system as new or in reset state is probably necessary. But to answer to question of being able to call this multiple times, the answer is definitely yes.
+
+Jelle – I agree.
+
+Claudio – in the case of Vision Australia we only present this information once, so if a reading system is to be configured we know the serial number that the reading system has, that gets considered and is consumed once a reading system is automatically configured. If it is to be reviewed again then we need an intervention from the server side for us to present that information again. This is precisely to prevent the kind of attack that Fredrik describes. This is up to the service, they might choose to protect that information whatever way they choose.
+
+Jelle – so care has to be taken calling this operation multiple times, the next question takes it one step further, asking if it can be called on every logon
+
+* May/should it be called on every logon ? (eg. this may make the credentials more dynamic)
+
+Jelle – you could imaging a scenario where the player doesn’t store the credentials, but simply requests them on every startup.
+
+Claudio – that would be a very odd use case for the system. It almost sounds like using the serial number of the player as the credentials to login to the service, but I would advise against from a security standpoint because it is a single piece of information being passed, and while it is encrypted I think you will find that type of security not adequate. While there is nothing in the protocol to stop you from doing that, I see it as a very odd use case.
+
+Jelle – it might be, but I guess it is not less safe because the response is encrypted, so there is no chance of any party in the middle getting access to the content, so I guess it is not an issue that it is less secure, but more as Fredrik mentioned the password could be changed creating failed logins.
+
+Fredrik – I would suggest it is less secure because it’s a first rule of security that the password is not said unencrypted, so a service that can return this on every call is by definition less secure, so I would advise against it.
+
+Jelle – we are currently thinking of a user who has one username and password on their iPad, but the system generates a dynamic username and password which is mapped onto the same user, so when the function is called then the service generates a username and password which is specific to this serial or device, so at that time the original authentication is not being sent, but instead a secondary credential is being sent to the reading system. At that time it might not matter if the password is reissued every time because it is only used by that device. This is something I could describe in the guidance if you like. 
+
+Claudio – there is nothing in the protocol that would forbid session operation, and was one which I considered when I was looking at the automatic system configuration idea. The only thing that is stopping you from getting access to a service is that bit of encryption, because then by definition the credentials become the serial number of the player. As credentials a single serial number is a poor thing to be using, usually you want at least 2 factors for authentication. But if security is not a concern in the service which you mention then it is a valid example and there is nothing in the protocol to stop you from doing it.
+
+* The credentials response encryption is not yet defined. Should we use "XML Encryption Syntax and Processing" (http://www.w3.org/TR/2002/REC-xmlenc-core-20021210/Overview.html) ? (similar to PDTB2)
+
+Jelle – I can send an example of this encryption.
+
+Claudio – I think we specified base64 for the encryption, but would need to check.
+
+Jelle – I couldn’t find it, it mentions that the credentials would simply be returned in the document, so I was missing out the encryption. Base64 is an encoding but not an encryption. If you can find something specified we can use that.
+
+Fredrik – I looked this up and we wrote “the public key listed for that manufacturer will be used to encrypt the user credentials passed on to the reading system, the text content is encoded using base64 before being passed on to the reading system” so we have specified that we will apply the public key to the credentials, but we have not actually defined the algorithm or kind of keys. I’m not sure if the intention was for different systems to be used by different manufacturers.
+
+Jelle – I guess we never specified it because it is much more complex than we are currently thinking. When you’re using public and private keys in asymmetric encryption it cannot be freely used to encrypt arbitrary length of content. What you see is a public key generates an AS key and that AS key is used to encrypt the content. This is the same way it is done in PDTB2, so I think it is not as simple as running the public key over the password and returning it because it requires fixed length data. This is processed by the “XML Encryption Syntax and Processing” and it might be wise to follow their process for encrypting XML content, otherwise we may end up creating our own encryption scheme with all the pitfalls that come with that.
+
+Fredrik – this is probably a good idea, but perhaps we should come back to this.
+
+Dave – I was thinking the same thing. It certainly appears to be a sensible proposal, but possibly best raised as a discrete issue on the issue tracker, then everyone can see it and have the next couple of weeks to process it before we look to make a decision on the next call.
+
+Fredrik – one reflection from me is that we should be careful here because the encryption method needs to be stated here, and I think it would be a bad idea in the spec to specify the algorithm as we may end up in the same place as we did for the https that we end up forcing old and potentially less secure system in the long run, so I think it’s good if we think about it in the way we are, that it is possible to update this somehow when new algorithms come out.
+
+Claudio – it may be something that can be done in guidance.
+
+Jelle – the XML Encryption Syntax and Processing specifies encryption being used, it’s quite a large specification and is being used in PDTB2 and it has the liberty of using all kinds of encryption schemes, but it is important to leave the system open for implementation of future expansion.
+
+
+* We could decide that the <credentials> encryption is optional, which could be very helpful at design time. In production, a library should of course always encrypt their credential responses.
+
+Jelle – there is only one reason for this, and that is to make it easier for libraries to implement. So if a player received an unencrypted credentials response it will simply use that, making it easy for the library to build an implementation seeing every response, and then implement encryption later if they want.
+
+
+* Store the public key itself inside the readingSystemList as a base64 encoded DER representation, instead of as a link to the DER file ? Example: <publicKey>MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCiNx3yfxli4o2Kp86JSWD5pD6fasx5vmRjF5/LSQCYuEmBDQ53/75j/pJGa7Qp1axXAv7OHbtJhdQ2EaYpOX9Qrz8sZbIkiArKufAMdP4d689c6/q7dUV3rLP2/OqPhLMYvpQWSiK2C1zz9crIQf8Qt4+cPrNk0byJYxwWcjkCvwIDAQAB</publicKey>
+
+Jelle – would it be wiser to embed the public key itself inside the readingSystemList so if any service requests the readingSystemList it already has access to the public keys, making access a bit easier.
+
+Dave – ok, we can continue these discussions on the Issue Tracker.
+
+
+== Next call ==
+No calls on 30 March or 6 April, with the next call taking place on Tuesday 14 April 11am UTC.
