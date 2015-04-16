@@ -1,0 +1,132 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Tuesday 14 April 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Fredrik Schill, Takuro Shiroki, Per Sennels.
+
+Regrets: 
+
+== Actions: ==
+'''Rolled Action ALL''': review the current draft and suggest where additional examples should be inserted.
+
+'''Rolled Action Claudio''': create a draft “Changed features list” as a Github Issue for people to comment and contribute.
+
+'''Action ALL''' – review the current draft to identify any final changes, errors and missing examples which need to me implemented in these final weeks of editing.
+
+
+== Topics for discussion: ==
+=== Test implementations  ===
+Dave – this is just to give everyone an update on where we stand with the various pieces of work to implement test versions of the specification. Vision Australia is one of those, but not currently on the call. Fredrik perhaps can you update us from your side.
+
+Fredrik – we are also creating a test service right now. Claudio has been working with a WSDL which is due to be updated this week, and we have already started to implement a service here as well. It is very basic at the moment, but the structure is in place so we can add more operations which we plan to do as a high priority in the coming weeks. We are also planning to create a client for it, but plan to create the service first. As I understand it Claudio is also working on a service at their end. During my work I have discovered two small issues (87 and 88 below). It is obviously very valuable when we create these test implementations, because you realise these kind of minor tweaks which need to happen to the protocol, so it’s a valuable part of the work.
+
+Dave – I completely agree. Takuro, we spoke with Claudio earlier on the Editors call and he mentioned he had been in contact with you about the test implementation at Vision Australia and you had been supportive.
+
+Takuro – we have not yet progressed the client implementation, and we are talking with Claudio about their server side implementation.
+
+Dave – Per, from memory you suggested there were no developments with you, but you were talking to Pyxima about their app?
+
+Per – yes, we will, and I also discuss with Edmar because Dedicon developed out back-end and will probably be the partner with further development, and I think Edmar say in San Diego that they would probably develop a new version of their back-end which we would show interest in. It’s a long term plan which depends on Dedicon’s response when it comes to time planning.
+
+Dave – we know that Visiaon Australia are very busy on their test implementation at the moment and hope to share some resources. Fredrik, is there anything else you can share on the work you have been doing with Claudio directly?
+
+Fredrik – there is not much more, we will also make our service publicly available as soon as possible which I think will also be the case in Vision Australia, so if we can have some cross tests that would be really valuable. Per if you talk to Pyxima for example and would like to test it with our service that would be possible. 
+
+Per – yes, I have a meeting with them this week so will discuss it with them then.
+
+Fredrik – the Pyxima app which is used by MTM is probably quite similar to the one you are using, and that is already in use on our live service so I would not foresee a big problem with that, using a guest account for testing. 
+
+Per – that would be nice.
+
+Fredrik – we don’t have the service yet, but within a few weeks I think it will be available.
+
+
+=== logOn should be allowed to return invalidParameterFault #87 ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/87 https://github.com/daisy/DAISY-Online-Refresh/issues/87]
+
+Fredrik – when implementing the logOn and logOff operations I realised we were lacking on fault on each operation that probably should be allowed. This may be a typo but it would be good to talk about it here. This one is logOn which needs to be able to return invalidParameterFault because we are not returning faults anymore, we are just returning the service attributes or a fault currently, so I think we must be able to return invalidParameterFault in case of bad parameters. Is there anyone against adding this?
+
+Per – what kind of parameters are you talking about, is this user credentials?
+
+Fredrik – yes, the parameters that are given to the logOn operation, username, password, and reading system attributes. They could be in error because other operations that take parameters can return that fault, so I think that is just a mistake and it makes sense for an operation that takes parameters to be able to return invalidParametersFault. 
+
+Per – this sounds good, but I wonder if that is enough, because if you are using a device where you need to enter you passcode but enter in incorrectly, you should get a notification from the server.
+
+Fredrik – the ones you can get today are internal server error, invalid operation, operation failed and unauthorised, so I think we should complement this with in invalidParameters. Basically if there is something wrong with the parameters, because the reading system attributes are a fairly complex structure then it’s possible that the client has the wrong format.
+
+Per – I agree.
+
+Fredrik – Any obections?
+
+No objections recorded.
+
+Decision: Issue 87 accepted as proposed.
+
+=== logOff should be allowed to return noActiveSessionFault #88 ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/88 https://github.com/daisy/DAISY-Online-Refresh/issues/88]
+
+Fredrik – The logOff operations doesn’t take any parameters so this is different to 87, however what is not in place is the noActiveSession fault. If the operation is called when there is no active session then noActiveSession should be returned, and that is the case for all other operations. Currently we have internal server error, invalid operation and operation failed. Since we have this fault noActiveSession it would be good if we could return it when a session is not active, which would be more informative. It is possible to return invalid operation but it is much more clear to inform that there is no session active.
+
+Per – these are minor changes and shouldn’t really upset anyone.
+
+Dave – any objections to us accepting this proposal?
+
+No objections recorded.
+
+Decision: issue 88 accepted as proposed.
+
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Update on progress since the last call:
+
+* Automatic Reading System Configuration
+* Service Discovery
+* Reading System Configuration (Jelle Martijn working on first draft)
+* Content Retrieval Sequence (Fredrik working on first draft)
+* Downloading and Streaming of Content (Fredrik working on first draft)
+* Service Announcements
+* Bookmarks (Claudio working on first draft)
+* Dynamic Menus (Shinano Kenshi working on first draft of all Dynamic Menu guidance)
+* General Usage
+* Search
+* Content Discovery
+* User History
+
+Dave – there were a number of topics which people volunteers to progress some draft content for on our last call, and the action was for everyone to produce the draft and then circulate it to the group. I haven’t seen anything circuited yet, so I’m going to take it that people are active and still progressing their topics. This is the guidance so this isn’t required in the documentation and specification which is being submitted to the Board, this is the additional supporting material, so it takes a back seat to the specification, but will prove to be incredibly useful in the long run. With so few of us on the call this week there doesn’t appear to be any value in going through these in detail today.
+
+
+=== Issue #86: getUserCredentials response encryption  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/86 https://github.com/daisy/DAISY-Online-Refresh/issues/86]
+
+When a reading system performs a "getUserCredentials()" request, the service should encrypt the response. Continuing the discussion from the last call:
+
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/Minutes-of-the-call-23-March-2015#questions-from-jelle-martijn-on-getusercredentials https://github.com/daisy/DAISY-Online-Refresh/wiki/Minutes-of-the-call-23-March-2015#questions-from-jelle-martijn-on-getusercredentials]
+
+Dave – this topic was raised by Jelle Martijn and discussed on the last call, but I’m not sure we can progress this to conclusion without Claudio and Jelle Martijn.
+
+Fredrik – I think it makes more sense to wait until next week.
+
+Dave – ok, we’ll roll that item to next week.
+
+
+== AOB ==
+-
+
+
+== Next steps ==
+=== Timeline ===
+Dave – The Patent Review Process is still active and closes on 1 May. We haven’t had anything back yet, and aren’t necessarily expecting anything to surface, but there are a couple of weeks left in the process for people to come forward.
+
+The pressing topics is around ensuring the specification is ready to submit to the Board, which needs to be sent on 15 May which is surprisingly close, so we need to progress the test implementations, reflect any lessons learn back into the documentation and wrap that up ready to be submitted, which realistically means we need to be aiming for the week before, with a target of Friday 8 May to have that ready. The actual Board meeting is 9-10 June when hopefully it will be signed off and accepted. For now our focus needs to be on progressing the test implementations and ensuring the current draft spec is reviewed as soon as possible for any remaining changes to be agreed and implemented in time.
+
+Per – and I guess additional examples should be in place then.
+
+Dave – the core examples within the specification document need to be in place, but we can then add additional examples into the guidance material. So there’s an action for everyone to review and provide feedback on the specification, which is now really pressing, otherwise there simply won’t be time to implement any recommendations.
+
+'''Action ALL''' – review the current draft to identify any final changes, errors and missing examples which need to me implemented in these final weeks of editing.
+
+== Next call ==
+Monday 20 April 11am UTC.
