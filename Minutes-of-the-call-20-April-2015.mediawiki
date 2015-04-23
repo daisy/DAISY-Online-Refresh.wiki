@@ -1,0 +1,185 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 20 April 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Fredrik Schill, Keith Creasy, Per Sennels, Takuro Shiroki, Hiro Fujimori, Jelle Martijn Kok, Claudio Montalban.
+
+Regrets: 
+
+== Actions: ==
+'''Rolled Action Claudio''': create a draft “Changed features list” as a Github Issue for people to comment and contribute.
+
+'''Rolled Action ALL''' – review the current draft to identify any final changes, errors or missing examples which need to me implemented in these final weeks of editing. '''Update''': This is the final week and last chance for people to contribute feedback on the draft to identify missing content or changes required to ensure we have time to make any changes, deadline is end of Sunday 26 April.
+
+
+== Topics for discussion: ==
+=== Issue #86: getUserCredentials response encryption  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/86 https://github.com/daisy/DAISY-Online-Refresh/issues/86]
+
+When a reading system performs a "getUserCredentials()" request, the service should encrypt the response. Continuing the discussion from a previous call:
+
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/Minutes-of-the-call-23-March-2015#questions-from-jelle-martijn-on-getusercredentials https://github.com/daisy/DAISY-Online-Refresh/wiki/Minutes-of-the-call-23-March-2015#questions-from-jelle-martijn-on-getusercredentials]
+
+Claudio – there was some discussion around the method used for encrypting the xml and Jelle Martijn correctly identified that we hadn’t specified exactly what method is used for the encryption itself. The method we’re using is implied but not specified, asymmetric keys which is supplied by the public key and private key being held by the manufacturer. The method utilised is xmlenc which is the xml encoding and securities specification that is part of W3C ([http://www.w3.org/TR/2002/REC-xmlenc-core-20021210/Overview.html http://www.w3.org/TR/2002/REC-xmlenc-core-20021210/Overview.html]). Essentially this comes down to a clarification in the spec about the method utilised. As far as I’m aware this is the only method to deal with asymmetric key encoding in xml. What I propose we do is add this information to the specification with a link to that particular W3C specification for reference.
+
+Jelle – I was thinking about it and posted a message about bypassing the username and password, which is quite a large change but might simplify this and make it easier to implement further, simply by not making the library send the credentials to the player but let the player authenticate itself and sign the requests. It prevents the libraries from storing the usernames and passwords in an unencrypted method. Has anyone seen the mail I sent? (email bounced)
+
+Jelle – up to now we were talking about encrypting the username and password and sending it to the player so it can login. The base of that is the private key, the libraries have the public key so can encrypt any content, which can be decrypted by the private keys so only the players can decrypt it. Another maybe simpler scenario might be that simply the player signs the requests and the library lets the device logon, because it is signed it is as safe as the user credential, but the user doesn’t need to disclose the credentials to the player. So the player says I’m device 12345 signed with the corporate key, so the library knows it is a request from the player and manufacturer and the library that trusts that manufacturer knows it is truly device number 12345, and that probably simplifies the whole system in that there is no complex encryption, merely signing which is more of less the same but simplifies the structure. I know it’s quite a change at this last moment, but it might truly be worth looking at.
+
+Claudio – this is quite a large change, and I’ve not fully wrapped my head around it, I’ll need to draw some sort of workflow to fully understand. You are proposing that the players logon to the services using some sort of known username and password for that manufacturer. How do the service providers know those user credentials?
+
+Jelle – the whole idea is that the manufacturers each have their private key, the libraries have the public key. If you encrypt or sign in all occasions this is the base setup, that there is a public key known by the libraries. So there is not a predefined username and password, it is more the public key which is known to the library. So if the player logs on it simply says I am device 12345 and with the name of the manufacturer, and it also attaches a signature and the signature is a calculation of the serial number, so the library can verify by checking the signature that it is truly a request from an authorised device. This is asymmetric signing, and the message can only be signed by the owner of the private key, it can be checked by the public key but not signed.
+
+Claudio – so you’re proposing we move the encryption from the data that is being sent to the serial number of the player?
+
+Jelle – yes, and this is already defined because the library must know that a specific serial number is attached to a specific user, so if that serial number requests the username and password for a user there must be a link between the two at the library. So taking a step back we are saying the player logs in not as the user but as the serial number and at that time the library can match that to the user, so the player will never know the username and password of the user, it simply says I’m serial 12345 log me on, and the library matches the serial to a user and logs them in.
+
+Claudio – you’re proposing that every player now logs on in an encrypted fashion utilising its own serial number on the logon method, not on the autoconfigure. 
+
+Jelle – indeed, it’s a big change but probably adds up to the same result, so any user can use a username and password, or can login using a signed serial number. This is not possible for a non-hardware player, but it will probably simplify the whole thing around storing encrypted passwords, because the hardware players would not need to know the username or passwords. 
+
+Fredrik – and what about the apps, because they don’t have a serial number?
+
+Jelle – they could generate a serial number if they wish, but I guess that an app is more likely to have users capable of receiving a mail message or are capable of entering a username and password in that situation, but they are not limited to that. A developer could create an app which generates a unique ID for that app, and the user would send the ID to the library so the user is matched to the ID and activated for that user. 
+
+Fredrik – so are you proposing that we have two login methods, one with username and password, and one with encryption?
+
+Jelle – yes, and it is more signing than encryption. So it’s an alternative.
+
+Claudio – can I just indicate that this is a really large change to be added at the 11th hour. This would ideally have been discussed prior to the meeting at CSUN and to get wider approval than the small group on the call. It would be good to hear from the other hardware developers before we make a decision. It’s a very large change at the last minute.
+
+Jelle – I created a set up message and nobody reacted, I guess there are a lot of open issues, and the last call a lot of people said we don’t have the passwords encrypted so we should really prevent a specification which nobody will implement, because we are very willing to implement it but if no library is ready to implement it it’s a waste of all our resources. It may be better to take a look at a moment and make a good choice rather than leave it like this, I concerned that if we don’t make any changes it probably won’t be used.
+
+Dave – I think we still have a bit of time, not much, only 4 weeks remain for us to edit this document before it needs to be submitted, which makes things very very tight. Especially when we have activities around sample implementations happening at the same time. That said, I do want to ensure that any ideas which surface within the next week have a proper airing, so I think this suggestion is something we should reflect on, but it sounds like it is not a replacement for issue 86, rather an alternate method to login, so can I suggest we focus of resolving issue 86 first, we document the proposal and circulate it, and then we can debate it through the week with a view to making a decision next week, how does that sound?
+
+Jelle – that’s fine, I’ll send something round maybe with an example, and I fully agree other parties like Humanware and Shinano Kenshi should take a look at it. I think that we should prevent just dropping this idea, I think it might truly be a good step forward.
+
+Dave – I agree, I think the door isn’t quite closed on new ideas, but it is closing and we have a very limited window to review suggestions like this. If you are able to circulate your suggestion we can hopefully find an amicable resolution before the door closes. Back to Claudio’s suggestion to concluding issue 86.
+
+Claudio – what I’m proposing is that we clarify in the documentation that we’re using the XML encryption and security standard publishing by W3C around encrypting the XML with asymmetric keys and link back to that specification.
+
+Dave – any comments on that proposal?
+
+Keith – I’d just say we need to consider this carefully, we don’t need to over engineer and would like a solution which would work for all types of players.
+
+Dave – thank you Keith, I think your comment is perhaps more on the previous comment on Jelle Martijn’s updated proposal, we’re talking about issue 86 which is the encryption of the response to getUserCredentials. 
+
+Keith – well both, we need to look at encryption very carefully. I think using the W3C standard makes sense of course.
+
+Dave – this has been a topic circulated in the minutes and was first document prior to our Easter break, so it has been around for 4-5 weeks. Jelle Martijn the summary which Claudio just gave I think matches the proposal you put forward with W3C, is that correct?
+
+Jelle – yes, that’s correct, and it’s the same as used in PDTB2 encryption, so I guess that’s a good base.
+
+Dave – so it feels like this topic has had sufficient airing, so in the spirit of moving things forward within the limited timeframe we have, I’m keen to ensure people have sufficient time to discuss and reflect on these proposals, but it feels like this proposal has been on the table long enough for review. Are there any objects to us accepting the proposal for issue 86.
+
+No objections recorded.
+
+Decision: Issue 86 accepted as proposed.
+
+Claudio – I’d just like to add that the automatic system configuration which we’ve discussed but has been on the table for a long time and has been implemented at Vision Australia for over a year now, with thousands of players being configured with usernames and passwords utilising Shinano Kenshi players and utilising a modified version of DODP1 with a system similar to what we described in the current draft, so it has been proved to work and used, so it may not be as bad as people think. The authenticating proposal is a variation on this but may complicate things, with potential differences in authentication methods between hardware, software and apps. It’s something we need to think through very carefully with comments from all parties. It is something we could look for in future updates to the specification, but I’m afraid it’s a big change and I wouldn’t want to have two methods to achieve the same objective.
+
+Dave – I’m keen to ensure your comments aren’t lost, but at the same time this is a topic I think we need to progress next week, and throughout the week on the issue tracker, but not something we can do justice to today. I’m glad we’ve closed issue 86, and we can now park this topic and return to it next week.
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Update on progress since the last call:
+
+* Automatic Reading System Configuration
+* Service Discovery
+* Reading System Configuration (Jelle Martijn working on first draft)
+* Content Retrieval Sequence (Fredrik working on first draft)
+* Downloading and Streaming of Content (Fredrik working on first draft)
+* Service Announcements
+* Bookmarks (Claudio working on first draft)
+* Dynamic Menus (Shinano Kenshi working on first draft of all Dynamic Menu guidance)
+* General Usage
+* Search
+* Content Discovery
+* User History
+
+Dave – There were a number of areas of guidance which live in a separate document to the specification, and people have taken topics to work-up a first draft and circulate. None of these drafts have been circulated yet, and that’s just fine as the guidance document doesn’t need to be circulated to the board. The document we need to focus on is the specification document, so I’m happy for this work to be progress down the line. For topics listed above which do not currently have names attached to them, if people would like to volunteer for any of those they would be welcome to join this piece of work. Everything will be circulated for review and enhancement from the wider group.
+
+=== Issue #89: Examples in the specification  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/89 https://github.com/daisy/DAISY-Online-Refresh/issues/89]I think it would be very helpful for the reader if we are able to give at least one example of typical use, for each of the operations described in the sections5.1 Required Operations5.2 Optional Operations
+
+And similar for Chapter 6. Type reference There are some very good examples for many of the types defined in this chapter, but there should be one example for each type.
+
+Dave – Per thank you for reviewing the document and making these suggestions, 89 is about examples in the specification.
+
+Per – I looked through the two subsections about operations and I think it would be very good if all the operations could have examples with a short snippet of code, which would be very helpful for anyone using the specification, and potentially also for the Types, maybe one example for each Operation and for each Type if we have time.
+
+Fredrik – would it be possible for you to help us with suggestions of the topics?
+
+Per – yes, are you asking where to add examples? My answer to that is more or less everywhere.
+
+Claudio – one of the things we’re developing is a testup which passes XML fragments between a fake client and a 2.0 service. This generates a whole heap of XML code which is visible within the App. One of the things we can do is pull in the XML fragments and paste them in the specification.
+
+Fredrik – good idea.
+
+Per – if someone can send the code to me I can format it into the document.
+
+Fredrik – or should we have one place for a sequence of calls instead of spreading it out?
+
+Per – that would be even better if it was clarified by text in between to explain what was going on, e.g. as a response to that call the service issues… that would be better.
+
+Claudio – does this belong in the appendix?
+
+Dave – or does this belong in a guidance document?
+
+Claudio – it could be beneficial to have this in the main specification, and appendices could be modified after publication, so it wouldn’t bulk up the main specification but people can easily refer to it.
+
+Per – I like that idea, it won’t mess up the specification itself, but would make it clear, so it could be in an appendix or separate document.
+
+Dave – in terms of concluding the document in the next 4 weeks, if this lives in an appendix it needs to be complete within the next 4 weeks, if it is in a guidance document it could be completed in the next 4 weeks but doesn’t have to be. So I guess it depends how tight we get with time as to where this might go. We have the luxury of deciding this later now we have resolved it is not going to be within the main document. In terms of how this happens, Claudio you’ve suggested you can provide code from Vision Australia?
+
+Claudio – yes I can generate code for most operations now, with some minor exceptions. But by the end of this week I will have code for pretty much all operations, so it would be very easy to provide code for examples.
+
+Dave – in which case Per are you happy to take that code and create the appendix which would cover these examples.
+
+Per – yes, and I think it could be a good learning exercise for me as well, I’m sure it would be necessary for someone to look over it, but I can do that.
+
+Dave – time is limited obviously, but if this can be concluded within the next 2 weeks we can still have time for it to be reviewed and amended.
+
+Decision: Agreed Claudio to provide Per with sample code to create an appendix.
+
+
+=== Issue #90: Element Reference as a separate chapter  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/90 https://github.com/daisy/DAISY-Online-Refresh/issues/90]
+
+Currently the information about all the elements is a seubsection (6.17) til Chapter 6. Type Reference. It should be placed in a separate chapter. And perhaps all the elements should be described in separate sections:7.1 accessConfig7.2 accessPermission7.3 additionalTransferProtocolsetc
+
+Per – this is a much more straightforward thing because it might simply be a wrong heading level within the document. It seems to me that section 6.17 should be a chapter on its own, so chapter 7, and the various elements within that chapter would then be subchapters of that section. 
+
+Fredrik – we talked through this on the Editors call before this meeting, and agreed it seems sensible. The only thing to consider is that it could introduce typos into the document, otherwise it would be sensible. I could be the one to restructure it, but would you be able to proofread for possible errors introduced? I’m just thinking about the Word links which could present errors after changes.
+
+Per – yes, because in my head this is just about changing heading levels.
+
+Fredrik – hopefully it is, but we need to check that the links are working.
+
+Per – yes, I can contribute to that piece of work.
+
+Fredrik – in that case probably we should make this change before we add any further information to the document, as it could impact the remainder of the document.
+
+Per – so Fredrik you will do the change and I will check it?
+
+Fredrik – yes. Claudio is currently working to finalise the WSDL, which I need to finish out service here, so I’m free to take care of this right now.
+
+Dave – ok, so Fredrik is going to make the structural changes to draft 24 before bouncing it to Per to check. If you can then forward it to me I’ll circulate it to the group. Thank you for raising those Per.
+
+
+== Next steps ==
+=== Timeline ===
+Patent Review Process closes on 1 May.
+
+Documents need to be complete for Board submission on 15 May.
+
+
+== AOB ==
+-
+
+
+== Next call ==
+Monday 27 April 11am UTC.
+
