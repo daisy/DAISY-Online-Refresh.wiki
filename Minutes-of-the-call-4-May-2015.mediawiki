@@ -1,0 +1,91 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 4 May 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Fredrik Schill, Claudio Montalban, Jelle Martijn Kok.
+
+Regrets: Per Sennels, Takuro Shiroki.
+
+== Actions: ==
+== Topics for discussion: ==
+=== Patent Review update ===
+Dave – the Patent Review process concluded on Friday, and nobody has come forward with any IP conflicts at all, so we are clear on that front. This is as anticipated, but always good to have confirmed.
+
+=== Update on sample implementations ===
+Claudio – We’ve had our test implementation running for over a week now, however there were some changes being done around Dynamic Menus that we discussed last week. This week we’ve had a few call with others on the Working Group regarding a possible a solution to the problem highlighted by Takuro last week, which unveiled a variety of different problems what we worked through to arrive at an implementation that we’re all a lot happier with, and those were implemented on the test service which is now up and running with all the changes to the specification. Fredrik has also been actively creating both a service and a client, and during that process we have discovered some problems on the XSD primarily around spelling mistakes and capitalisation problems, but it has been good to identify them at this stage and modify the XSD accordingly. We will continue in the next 2 weeks to fully implement all the features in the specification and confirm them, and we will be actively doing that every day now.
+
+Fredrik – We have a test service also which is currently covering all the features we supported in the version 1 servers here, we might add some features. We are putting most of our effort into the client right now, testing on our service but also Claudio’s service because it is most interesting if we can have an exchange between us. As Claudio said we have been working quite hard on this the last week, and I expect us to continue this work for the next two weeks. We have noticed some important small implications for the spec, small errors, so it has proved to be very valuable.
+
+Jelle – we aren’t doing version 2 development right now, but if others could open their servers to us then we can test against those services.
+
+Claudio – no problem from our perspective. I can send some credentials for our test server and I can also send you the XSD and WSDL if interested.
+
+Jelle – that would be great, then we could immediately start to test your service.
+
+Fredrik – if you want credentials here as well that’s possible. We use the same WSDL so that would work for both of us, and our system is not a test service but is connected to the live service, but there are some features that we haven’t implemented. As we are working on the client at the same time I’m not sure we will have time to finalise all the features, but you will be able to test with the features we have. I think that the most interesting features that we lack are bookmarks, but Claudio has that.
+
+Jelle – bookmarks is probably one feature we will not be using anyway because we have internal system which is much wider than the proposed bookmark functionality. I see that there’s a lot of fine tuning in the details of titles samples all kinds of things, so if you can send me the URL and connection details we’ll have a look at it.
+
+Fredrik – certainly.
+
+
+=== Issue 96: Dynamic Menu Update  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/96 https://github.com/daisy/DAISY-Online-Refresh/issues/96]
+
+Claudio – this is a continuation of the 3 issues we discussed last week. Essentially we were implementing the dynamic menus feature and we saw an opportunity for a few changes around issues with the previous version of the specification. We noticed that it was impossible to ask a question about an object, about a content item. The entire dynamic menus structure was set out around asking a question and then getting to a content item to consume it. We wanted to be able to have a more powerful dynamic menu system, especially because Apps will be using this. We wanted a standardised way for Apps to communicate with services, otherwise they would have needed their own code to do some basic things like subscribing to a newspaper or magazine. All of those started with the question “what newspaper do you want to subscribe to?” and then derive a content item from that item, which is not the ideal way to do this, because you might want to perform more than one action on that item, or to review the options for that item. What we now have is a simple way to reverse that paradigm and move from a question driven environment to an object driven environment. You start with the content item, you find the content you want and then get asked questions about what you want to do with that content item. For example you can find the newspaper you are looking for and decide if you want to consume an issue, subscribe to it or purchase it, all of those options are now possible under the new system. In principle we have three options for implementing a system without breaking the spec, however Takuro raised a couple of questions that we couldn’t answer, as we decided to go offline and do some work to resolve the issues presented. After a short brainstorming session with Fredrik, Takuro and other Vision Australia staff we arrived at three very simple changes that will achieve the changes that we were looking at initially without significant changes to the spec. The three are: We added an optional question type to contentItem to the content model which is used to support menus within dynamic menus as I was describing, allowing us to ask questions of the contentItem. We added defaultValue as an optional attribute to InputQuestion type which also enables these operations, and we added contentItemRef as a new complexType which contains both Id and Label child elements as a dynamic menu end point. This addresses the point raised by Takuro around defining the end point which was previously the command add to bookshelf and labels. This change is to fix that problem and define an end point within the new system, and that instructs the reading system when and how to proceed with the content, but also when an action has succeeded or not can be communicated to the user. This means also that we can have multiple choice questions which previously weren’t well explained in the previous protocol, we now define how to respond to multiple response questions allowing all kinds of dynamic menu driven options via the protocol rather than a custom interface. All of these operations have been enabled by these three simple changes to the protocol and have been implemented on the test service and we’re in the process of testing that to ensure there are no issues. I predict there is still more talk to have around this implementation with those who have already implemented dynamic menus, but the test implementation works and we believe these changes achieve the objective.
+
+Jelle – this sounds like a lot, has this been documented? I’m concerned about last minute changes.
+
+Fredrik – we are just about to finalise the next draft of the specification which contains these.
+
+Jelle – we are also using dynamic menus with Dedicon and have been for the 2 years, achieving listen to samples, add to bookshelf, remove from bookshelf, so there are some small flaws in the current system but it is workable. I missed the meeting last week so am probably a bit out of sync, but I would like to see the changes and know what this involves. 
+
+Fredrik – I think it is also important to say that this is fully backwards compatible, nothing has been removed so any existing implementations will work, this just adds new possibilities.
+
+Jelle – backwards compatibility only works one way, always for the libraries, never for the reading systems because if we don’t implement something it will break. Libraries have the option to implement partial systems, reading systems are always required to implement full, which is why I’m wary of changes.
+
+Fredrik – the documentation will come round very soon.
+
+Claudio – we just had a few discussions prior to this meeting to finalise the detail of the specification, XSD and WSDL which will describe what has been done here. Unfortunately you missed the conversation last week otherwise we would have been happy to include you in the conversations as well. You’re more than welcome to have a conversation offline after reading the specification or checking the XSD and WSDL, we can set aside some time to discuss any concerns or questions you have.
+
+Jelle – it more worries me that parties that have implemented dynamic menus, like Dedicon are not in this discussion, because they have a working server side system already. It looks like parties who have not implemented dynamic menus are changing the protocol and that’s a bit dangerous even if you think that it is backwards compatible, it is very important to have libraries in the discussion who have implemented it. If you can send the paper I will take a look and it might be less changes than I think so I’ll wait for the paper.
+
+Claudio – ok, I’d just like to clarify that Shinano Kenshi have been part of the discussion and they have certainly implemented dynamic menus in both their service in Japan and their players, so it’s not like this is being done by people who have not implemented dynamic menus before, and they certainly don’t have any problems with backwards compatibility, that was one of the crucial aspects that we discussed from the beginning, that we didn’t want to make any big changes to the spec or anything that would break dynamic menu implementations, again I would have been happy to include you or Dedicon in that discussion but sadly they have not been here for the past few weeks, so we can only do what we can with the participation on the group.
+
+Dave – just to add that this is the implementation of something which was discussed last week and agreed in principle on the call. The minutes of that discussion are available on Github. As soon as the updated specification comes around please do have a look at it, and we would welcome your comments. Hopefully we can then agree this quite quickly because we are rapidly running out of time to have these discussions. We need to ensure this has a proper airing and that everyone agrees with the changes, so getting the latest draft circulated is going to be key. There was a comment in the message from Takuro suggesting he was going to circulate something on dynamic menus also, how does this relate to the changes in the latest draft.
+
+Claudio – I believe what Takuro was suggesting is that we are in need of more examples, the dynamic menus area of the spec is paper thin, we’ve always relied heavily on the primer for understanding dynamic menus and Takuro is the author of that, so he will need to integrate those changes into that primer and potentially insert some of those things into the spec. I will have more conversations with him, but he was off today so I couldn’t run the latest update past him around resolving the end point issue, but I believe that the conversation will be had soon, and hope he will be happy with the outcome because it is exactly what he was asking for in the last meeting. 
+
+Dave – so there’s nothing for us to sign off this week, so it will need to roll to next week, but hopefully it is something which can be agreed in the week when the draft is circulated. Hopefully on the call next week it will be a straightforward process and there will be no further editing.
+
+=== Discovery file reference  ===
+Should the Service Discovery and Client List be one or two files?
+
+Fredrik – we talked about this on the Editors call and identified one possible problem that we have defined one file to be hosted by DAISY which contains both the services and client list. The question to this call is if it would be better to separate this into two lists because it is typically different users of the files, services would use the client list, and clients using the service list. The question is should be split this list into two files?
+
+Claudio – I think we went with the single file simply because we were having a hard time hosting the file somewhere, so went with a simple single file. If that is not a problem for DAISY it is easier to have two files to meet the needs of the two audiences, where is doesn’t make sense to download the two fragments by both audiences.
+
+Dave – I don’t see there being a problem with the hosting of two files. 
+
+Jelle – I think it’s best to have in two files. I always envisaged it as two separate files.
+
+Decision: Service Discovery and Client List to be two separate files.
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Dave – everyone is rightly focused on completing the specification and sample implementations so we will skip guidance for now.
+
+== Next steps ==
+=== Timeline ===
+Documents need to be complete for Board submission on 15 May, which means this is the last week to identify typos and errors in the specification.
+
+Dave – this is the last week for people to be reviewing the document, we’re really looking to fine tune things here, not any big changes. Hopefully we can get the updated draft out quickly to give people time to review it. On the call next week we’re going to have a discussion about suitability for submission. If there is anything that comes up in the call next week indicating it is not suitable we will need to schedule another call in the week where we can hopefully sign it off, but it all needs to be done next week. It’s a tight deadline, but we’ve come this far with tight deadlines and I think we can do this.
+
+== AOB ==
+Jelle Martijn raised a question about getUserCredentials which is currently optional, with a concern that libraries will not see the benefit of implementing it, and suggesting it could be required. In discussion it was agreed that while important there was no justification for making it a requirement as services could choose to function without it, and there are no other suitable terms for operations which can only be required or optional. However several libraries have already indicated that they are already planning to implement it, and in the promotional and guidance material for the specification the benefits of implementing it will be highlighted, especially for those using hardware players. At the end of the discussion Jelle Martijn withdrew his proposal for change.
+
+== Next call ==
+Monday 11 May 11am UTC.
+
