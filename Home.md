@@ -1,8 +1,7 @@
 # Working Group for the DAISY Online Delivery Protocol update
 
 ## Current activity
-Many thanks to those who contributed to the public review. This process has now closed and all feedback has been considered by the working group.
-
+Many thanks to those who contributed to the draft specification which will be reviewed by the DAISY Board in June. For those interested in what has changed from version 1 of the protocol you may want to review the [[New Features]].
 
 ## Meeting minutes
 
