@@ -1,0 +1,125 @@
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 18 May 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Fredrik Schill, Claudio Montalban, Jelle Martijn Kok, Per Sennels, Takuro Shiroki.
+
+Regrets: 
+
+== Actions: ==
+'''Jelle Martijn''': to develop draft framework for Automatic Reading System Configuration guidance.
+
+'''Fredrik''': to develop draft framework for Content Retrieval Sequence, Downloading and Streaming guidance.
+
+'''Claudio''': to develop draft framework for Service Announcements and Bookmarks guidance.
+
+'''Takuro''': to develop draft framework for Dynamic Menus guidance.
+
+'''Per''': to develop draft framework for Workflow guidance.
+
+
+== Topics for discussion: ==
+=== Update on the specification and submission to the Board ===
+Dave – Last week was a very busy, we agreed the specification on the call last week and that it would be submitted to the board by the end of the week, and that took place but not before there were some discussions on and off the list to help refine the final bits of the specification so that it was ready to submit. 
+
+Fredrik – The major thing we applied to the document last week was around dynamic menus and encryption of user credentials. For the dynamic menus we decided on the call last week how to simplify what we had. For the user credentials we decided last week on the call to go with a more complete method of encryption, which was number 3 from the suggestions from Jelle Martijn. However when we started to implement this in practice we identified it was a very complex task which required a library to handle it, there was no way a vendor could implement all possible encryption algorithms to make it work. In discussion we came to the conclusion that number 4 was a better solution, where we picked the RSA encryption algorithm and also picked the padding scheme, which was more practical. We also made different tests to ensure this could be done on different platforms. Together we have covered the platforms we are using, verifying Windows CE by Takuro, Windows by Claudio, the Linux command line by Dominic, and we have tested it in PHP, Android and iOS. So that means we have covered the important platforms we need to cover. There were a lot of discussions around this but essentially this is what we changed this week.
+
+Dave – thanks to everyone who participated in that fairly rapid testing last week to ensure sure we could have that refined in the specification document in time for submission.
+
+Dave – a paper has now gone to the Board which recommends acceptance of the specification from this Working Group, and outlines some of the key things which have changed, which is an edited version of the draft change list Claudio circulated a couple of weeks ago. At the meeting Andrew will deliver a presentation to describe what we have done, why we have done it and to encourage the Board members to accept it. We have now done everything we needed to do to meet our deadline, so I think we’re in a good place.
+
+=== Update on implementations of the spec ===
+Dave – this item is no longer about test implementations, it’s about real world practical use. This wasn’t going to be on the agenda today, but Fredrik and Claudio were talking on the topic earlier on the Editors call and I thought it would be useful to share.
+
+Claudio – we have implemented the service on our Windows platform and it has been running for a while now. What we’re no doing is working to make that service fully operational, moving it from the test environment where it currently sits. So far it has been working fine and we have implemented all of the features of the protocol, including the automatic player configuration, however until vendors can provide a key the key is hard-coded for the samples. When we start getting some keys from manufacturers we will implement the full version. The service is stable, so if anyone would like credentials to test against it can get in touch. I have already provided some. We hope to have the service in production very soon, so it functions as an alternative to the DODP1 with the same content. 
+
+Fredrik – ours is a similar situation. At the end of last week we made our service live, so we are now running a version 2 service which has the same features as our version 1 service with our live material, so anyone who has a compatible client can log into it. We have also tested and implemented the getUserCredentials operation as well, but as Claudio said at the moment the keys are hard coded just for testing purposes. We are also not returning any real user credentials at the moment. We have also implemented the version 2 protocol in our Android App, and are finalising testing of our app with the Vision Australia service. I will be in Paris so I hope I can demo the App there communicating with the service in Australia, which will be a nice proof of concept. As Claudio said if someone would like login credentials for here I can fix that.
+
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Dave – this has been a topic which has floated around several times over the last few months, and we’re now ready to get stuck in to this. As indicated in the email reminder for this call, the guidance is going to become very important, arguably as important as the spec itself because without the guidance on how to implement the spec properly we won’t be able to achieve the goals of this group. On previous calls the high level list of guidance topics were identified and names were put against some of these topics, and I’ve left guidance off the agenda for the last few weeks so we could focus on the specification. Now this is all about the guidance. I guess the first question is do we have the correct structure for the guidance moving forward?
+
+Fredrik – have you included the workflow into the guidance topics now?
+
+Dave – The Workflow was added based on the Issue raised by Per a few weeks ago where we talked about having full workflow examples and descriptions, and I think Per took an action to develop a draft of that based on some code which Claudio was going to generate. 
+
+Per – one comment, in the coming 3-4 weeks I’m very busy with other things here, so I may have a time problem with this. I’m not sure what kind of deadline we had for this work.
+
+Dave – The question of a deadline is a good one. I don’t think we have a firm deadline for the guidance, but the longer this process goes on the harder it will become for us to conclude any guidance, and it’s going to be in the interests of the working group for us to author this guidance while the decisions we made in the specification are still fresh. I think there is a very real risk that if we don’t push ahead with the guidance it might fall off the agenda completely and risk the work we have conducted on the specification coming to fruition.
+
+Jelle – is there anyone leading the guidance? I can generate examples, but where should we send them?
+
+Fredrik – I think the best scenario is if the text development could be divided within the group, and then supplied to myself or Claudio as the Editors and we could compile and edit it. So I guess Claudio and I are leading this.
+
+Dave – I think that’s going to be very helpful to ensure the guidance is consistent and the terminology is appropriate throughout, but also to enable everyone to contribute to the guidance, people don’t necessarily need to author content on a major topic, they can contribute to smaller areas. In terms of the deadline, we’re approaching the summer and everything is going to slow down, making this quite difficult to progress. To help keep momentum perhaps we should work to some short deadlines just to get the structure in place with initial content, then maybe other people can contribute. Currently with topic headings it makes it difficult to move forward. What I suggest is that in the next week people attempt to progress the structure of their assigned areas, and if they can do more than structure that would be great, but at least we have the framework in place. Does this sound reasonable?
+
+Takuro – are we talking about the guidance deadline?
+
+Dave – yes, we don’t need to submit the guidance anywhere for approval, so we don’t have a deadline in the same way as we did for the specification. I think it’s in the interest of the working group to progress the guidance as soon as possible.
+
+Takuro – I thought that the deadline for the guidance is after the board meeting?
+
+Dave – our deadline is really as soon as people start engaging with the specification. We don’t need to author the guidance ahead of the board meeting, however in theory as soon as the specification is approved at the meeting people will start looking at it in more detail and become more engaged in attempting to implement it. So I think it’s in the interests of the working group to have some guidance ready as soon as possible to support those people. The only deadlines are the ones this working group sets. 
+
+Dave – for Automatic Reading System Configuration, Jelle Martijn your name was previously against the Reading System Configuration, but we didn’t have anyone to cover the Service Discovery. Would you able to cover the topic of Automatic Reading System Configuration including Service Discovery?
+
+Jelle – yes, that’s fine I’ll take it.
+
+Dave – the next section is Content Retrieval Sequence, Fredrik that was with you, as was Downloading and Streaming of Content. Are you still happy with those?
+
+Fredik – yes that works.
+
+Dave – Service Announcements doesn’t have any names against it. Any volunteers to write this?
+
+Claudio – we have implemented them in Vision Australia so we can take care of them.
+
+Dave – thanks Claudio, and you’re also down to do Bookmarks as well.
+
+Dave – Dynamic Menus are with Shinano Kenshi, and I know you’ve already produced a draft of that. Takuro are you still ok to continue this work?
+
+Takuro – yes, we’ll continue work in this area.
+
+Dave – and finally we have the Workflow examples which I believe Per was going to do some initial work on, although you said your time is tight.
+
+Per – I’ll do my best.
+
+Dave – so I believe Claudio was going to share some code to help this along?
+
+Claudio – I have a tool which will allow Per to generate all the code he wants, but there was a problem transferring it, it keeps being rejected, even to personal accounts. There is clearly some kind of problem, so I sent the same utility to Fredrik who can hopefully forward it on.
+
+Dave – the target for all of these areas for the call next week is to have a framework in place. We can decide if these are separate Word documents, or as Wiki pages. At this point it is probably easiest to use whatever is most straightforward for you.
+
+'''Actions for next week:'''
+
+'''Jelle Martijn''': to develop draft framework for Automatic Reading System Configuration guidance.
+
+'''Fredrik''': to develop draft framework for Content Retrieval Sequence, Downloading and Streaming guidance.
+
+'''Claudio''': to develop draft framework for Service Announcements and Bookmarks guidance.
+
+'''Takuro''': to develop draft framework for Dynamic Menus guidance.
+
+'''Per''': to develop draft framework for Workflow guidance.
+
+
+Dave – any other questions or comments on the Guidance topics?
+
+Fredik – I think we have selected the most important areas, like the Automatic Reading System Configuration which we know is complicated and Dynamic Menus, which are probably the two most complex areas. Together with Workflow examples and the others I think this is good.
+
+
+== Next steps ==
+=== Timeline ===
+Dave – the guidance really is our primary focus in terms of next steps. There will be a decision made at the Board meeting on 10 June, but we’ve got no reason to believe that the specification shouldn’t be accepted. I’ve circulated a version of the specification in the email attachment which is referenced in the Board document. WE do have an opportunity to correct any minor mistakes or typos in the next week. As soon as it gets approved by the Board it gets locked down, so it’s in our interest for everyone to look through this now to help identify any corrections which need to be made.
+
+Fredrik – and I could say that you have already found something critical, we are referring to the old XSD in chapter 6 from the 1.0 version of the protocol, which was updated in the appendix but that place was overlooked. That just needs to be updated.
+
+Dave – This is the type of thing which is easy for us to fix in the next couple of weeks, but after that it’s a problem. So just to reiterate it is in everyone’s interest to have another glance through the specification which was circulated, and if there is anything you spot which needs to be corrected we can change it now.
+
+== AOB ==
+Dave – just to pick up a couple of things we’ve mentioned before. Marketing and promotion of the specification has been raised before, and Claudio developed the change list which I’ve turned into a Wiki page on the site. I think that will be very useful going forward, and I’ve also flagged this as an area for attention by the Board in their sign off of the specification, and I’ve recommended that time is invested to raise awareness of the work we have done to ensure is adopted as widely as possible. So there may be some more work to enable that a little further down the line. The second area just to mention is around subsequent updates to the specification. We now have the separate wiki page which identifies things which may want to change in a 2.1 update. That is there for us to continue to build on as ideas develop, and if when reviewing the specification you spot something which would be good to do in a minor update we can add it to the list and review it at a later date.
+
+
+== Next call ==
+=== Monday 25 May 11am ===
