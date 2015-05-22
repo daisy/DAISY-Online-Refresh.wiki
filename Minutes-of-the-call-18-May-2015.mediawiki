@@ -1,4 +1,4 @@
-= DAISY Online Delivery Protocol (DODP) Refresh call =
+___NOTOC___= DAISY Online Delivery Protocol (DODP) Refresh call =
 Monday 18 May 2015 11am UTC
 
 == Introductions ==
