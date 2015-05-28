@@ -1,0 +1,125 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 25 May 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Fredrik Schill, Claudio Montalban, Takuro Shiroki, Hiro Fujimori, Andrew Furlong.
+
+Regrets: Jelle Martijn Kok, Per Sennels.
+
+== Actions: ==
+'''Fredrik''': develop draft framework for Content Retrieval Sequence, Downloading and Streaming guidance. (expected 15 June)
+
+'''Claudio''': develop draft framework for Bookmarks guidance. (expected 1 June)
+
+'''Takuro''': develop draft framework for Dynamic Menus guidance. (expected 5 June)
+
+'''Per''': develop draft framework for Workflow guidance.
+
+Complete Jelle Martijn: develop draft framework for Automatic Reading System Configuration guidance.
+
+Complete Claudio: develop draft framework for Service Announcements.
+
+
+== Topics for discussion: ==
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Dave – the guidance areas were divided up and people nominated themselves to take on authoring the first draft for the areas, and last week I suggested that everyone take an action to develop an initial framework for this week, just to start moving things forward. We also discussed on the call how important it is to have the guidance, and I think we all recognise that, and while there is no official deadline and no need to submit it for review anywhere we’re all very conscious that as soon as the specification is approved, people will start to look at it in more details and attempt to implement it, at which point they will benefit from having the guidance. If the guidance isn’t available relatively soon we run the risk of people implementing the specification in more creative ways which were not intended. I’m also conscious over the last week people have been active on other areas of work, so may not have been able to progress their actions.
+
+
+* Automatic Reading System Configuration (Jelle Martijn working on first draft for Service Discovery and Reading System Configuration)
+* Service Discovery
+* Reading System Configuration
+
+Dave – Jelle Martijn send a draft of his framework at the end of last week to the Editors for some initial feedback, so it’s great that he has been able to progress that. I believe Claudio will be sending some feedback shortly.
+
+
+* Content Retrieval Sequence (Fredrik working on first draft)
+* Downloading and Streaming of Content (Fredrik working on first draft)
+
+Fredrik – I was a little optimistic last week, and had a few other issues this week which I had to attend to. Unfortunately I was unable to write anything this week. I think because I’m away for the next two weeks I will be able to write on this after the DAISY meeting in Paris. After that I don’t think there will be any problem in writing this quickly, so nothing today unfortunately. 
+
+Dave – so for the minutes we’re looking at the week of the 15th June.
+
+
+* Service Announcements (Claudio working on first draft)
+* Bookmarks (Claudio working on first draft)
+
+Claudio – I have completed the framework for the Service Announcements, and would be happy to circulate it to the wider group. The Bookmarks I have not done yet, and will have it ready by next Monday 1st June.
+
+
+* Dynamic Menus (Shinano Kenshi working on first draft of all Dynamic Menu guidance)
+* General Usage
+* Search
+* Content Discovery
+* User History
+
+Takuro – we are working on this based on the document I prepared in February, but last time the document was based on version 1 of the protocol, which didn’t include examples. We are working to update it to include the discussions of the version 2 protocol, and also to utilise examples of existing dynamic menu best practice, so we are modifying the document based on current best practice for dynamic menus. It will be a bit different because we want to include the process from login to issuing titles, so to show the while process. The next draft will be release to the working group the end of next week 5th June and we would like to hear the views of the working group.
+
+Dave – that sounds great, we look forward to that coming around on the 5th June and we can encourage people to give feedback. 
+
+* Sample Workflow (Per working on first draft)
+
+Dave – Per is unable to join us today, but Fredrik I believe you met with him in the week?
+
+Fredrik – yes I met with him on Wednesday. We had some problems emailing the test client which Claudio had made which can generate xml, for some reason it couldn’t get through his mail server. I took it with me on a visit so he has this now and should be able to generate xml. He had this on Wednesday afternoon so I’m not sure if he has been able to do much work with it yet.
+
+Dave – and we know from the last call that his workload was fairly full meaning he may not be able to progress this immediately. I’ll check in with Per and establish what a realistic timeframe might be for him.
+
+Andrew – just anticipating a question at the Board meeting, it would be good to have some sort of indicative idea of when the guidance will be available just to give them a sense that this isn’t an ongoing project. I know this goes hand in hand with your availability to lead the group going forward. I had in mind saying something like “we anticipate that there is 3 months of work to come up with a draft of the guidance documentation”.
+
+Dave – I would agree with that. I was asked to submit milestone updates prior to the Board meeting, and in that I estimated that the guidance documents would be complete by the end of August, which would fit that timescale of 3 months work.
+
+Fredrik – we should be aware that the summer vacations may well impact that.
+
+Dave – I’m conscious that the holiday season is approaching, but hopefully by the end of August we can have a first pass at some guidance so supporting material is available for people implementing the specification. I’m not expecting it to be polished, but hopefully the majority of the content can be in place to allow refinement to happen at a slower pace.
+
+Claudio – we just need to be aware that with a large European contingent the holiday season may impact that timescale, so it may complete later, but I agree we should have a framework at least with some basic guidance ready for that.
+
+Dave – so I think we have that soft target for the end of August, obviously things will slow over the summer, but I think there are broader questions about how long these calls need to continue and when these discussions might shift to the email list. There might be a point when the majority of the guidance work has been progressed and then the weekly calls can perhaps stop. All of this we can look at and discuss in more detail when the guidance is more developed, and I don’t think currently the guidance could develop as well outside the weekly calls.
+
+Fredrik – a slightly different but related question, who is responsible for making the WSDL available? That is even more important than the guidance. We have created one internally, with Vision Australia doing most of the work, but there is no official WSDL. 
+
+Claudio – we will be sharing the WSDL and XSD that we created, which has been available to the working group for some time now. We expect to publish it when it is fully completed and debugged. Do people think the WSDL and XSD should live in the same place as the spec, or in a separate project space?
+
+Fredrik – checking this now, the version 1 XSD is hosted by DAISY in Projects, DAISY Online Delivery drafts. Living in drafts it doesn’t appear to be fully published.
+
+Claudio – I don’t think it was ever finalised. Perhaps it is something we should put on the specification page so people can have quick and easy access to it.
+
+Dave – perhaps we should add this as an agenda item for another week and share the drafts with the group?
+
+Fredrik – there is an estimated link in chapter 6 which would go to the future XSD, and that might need to be updated if changed from the DAISY site.
+
+Dave – ok, just to wrap this up, Claudio are you saying that you’re happy that the WSDL and XSD created by Vision Australia could form the basis of Working Group recognised versions.
+
+Claudio – absolutely, that was always the intention.
+
+Dave – great, thank you. I’ll add it to the agenda for next time and we can formalise where it lives and how we sign it off. 
+
+Fredrik – and when we’re ready we simply need to update the links in the specification.
+
+Claudio – we have the documents ready to go, 
+
+Dave – we might just need to circulate the document to the wider Working Group first before we can reference them in the spec.
+
+Andrew – could we at the Board meeting say we would upload that and the spec shortly after approval? That way we could buy ourselves the time for people to review it. We could then say pending approval at the Board it would then go live at a certain date. 
+
+Fredrik – I think it makes sense, otherwise we would upload the XSD for the spec of a specification which is not approved.
+
+Dave – ok, I’m fine with that. It sounds like there is an action for us to draw attention to the XSD for review. 
+
+Claudio – I suggest we need to send it to a few specific people, like Dominic and others more tech savvy. 
+
+Action Claudio – circulate the XSD and WSDL to the Working Group for review within the next 2 weeks. (completed)
+
+
+== Next steps ==
+=== Timeline ===
+Board meeting 10 June
+
+== Next call ==
+Due to limited availability there will be no meeting on Monday 1 June.
+
+The next call will be Monday 8 June 11am UTC.
+
