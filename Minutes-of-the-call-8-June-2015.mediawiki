@@ -1,0 +1,104 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 8 June 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Jelle Martijn Kok, Takuro Shiroki.
+
+Regrets: Fredrik Schill, Andrew Furlong, Per Sennels.
+
+== Actions: ==
+'''Fredrik''': develop draft framework for Content Retrieval Sequence, Downloading and Streaming guidance. (expected 15 June)
+
+'''Claudio''': develop draft framework for Bookmarks guidance (expected 11 June).
+
+'''Jelle''': circulate updated Automatic Reading System Configuration to the wider group (expected 12 June)
+
+'''Takuro''': continue to develop Dynamic Menu guidance.
+
+
+== Topics for discussion: ==
+=== WSDL and XSD feedback ===
+Review of feedback received on WSDL and XSD circulated on 26 May.
+
+Dave – Claudio sent around a message a couple of weeks ago asking for feedback on the WSDL and XSD to see if we could identify any corrections, or if they were suitable for us to accept as the first versions to place on the DAISY website. Claudio have we had any feedback on those?
+
+Claudio – I have not received any feedback.
+
+Dave – given that we’ve not had any feedback we can take it that people either haven’t looked or are happy with them. As I think you pointed out last week there may well be corrections which surface at a later date, but as this isn’t something which needs to go through the Board we can easily correct issues as they arise. Claudio are you happy that they have had sufficient airing and that we could proceed to place them on the DAISY website subject to the specification being accepted this week?
+
+Claudio – yes. We have been using them for a while now on the development servers and the clients that Fredrik has been working on, so I think they’re good enough to go on the DAISY website. I doubt many errors will surface in the future and if they do they will be minor corrections.
+
+Dave – subject to the specification being approved this week at the DAISY Board meeting, does anyone have any objections to us placing the circulated WSDL and XSD on the DAISY website?
+
+No objections recorded.
+
+Decision: the circulated XSD and WSDL reflect the draft specification and the work of the working group and will be posted on the DAISY website when appropriate. 
+
+
+=== Dynamic Menu minor amendments ===
+Dave – thank you Takuro for highlighting the issues below on the email circulated to the working group on Friday. 
+
+Takuro – during the writing of the Dynamic Menu guidance we noticed that the client was not allowed to support optional operations in the readingSystemAttributes, even though we discussed allowing reading systems to report if they supported these or not. In sections 7.12 and 7.59 related to supportedOptionalOperations in readingSystemAttributes, so when we added these to the specification we just needed to add these options for the reading system. 
+
+Proposal:In 7.12. config add a "supportedOptionalOperations" as a child of config. In 7.59. supportedOptionalOperations add a "config" in Parent(s) of supportedOptionalOperations. In 4.7.3. Content Item Question add A Reading System can inform a Service it supports the use of contentItem questions by including the ADVANCED_DYNAMIC_MENUS value in the supportedOptionalOperations element of its readingSystemAttributes.
+
+
+Takuro – another point which is a small mistake is that multipleChoiceQuestion is missing contentItem in Parent (in 7.34).
+
+Proposal: In 7.34. multipleChoiceQuestion, contentItem to be added in Parent(s)
+
+Dave – thank you again for highlighting these, which sound like fairly minor corrections to the specification. These don’t change the functionality of the specification at all, and are simply minor edits. The document which is referenced for the Board meeting doesn’t need to change this week, I have highlighted to Andrew that there are likely to be some minor corrections including these, and some other edits to the specification which we would want to implement ahead of the first public release, but that it doesn’t impact the Board meeting this week because the functionality isn’t changing. So I think we’re free to continue to highlight issues like this, and it’s not something we need to delay a decision about, we obviously wouldn’t want to publish a specification with known issues, so it’s in our interest to discuss and highlight these now and correct them. Does anyone have any objections to us proceeding as proposed by Takuro?
+
+No objections recorded.
+
+Decision: Minor edits to be made to 7.12, 7.59, 4.7.3 and 7.34 as proposed.
+
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Dave – Guidance is still the main area of activity right now. First up is Automatic Reading System Configuration, and on the last call we heard that Jelle Martijn had submitted the first draft, and then I believe Claudio sent you some feedback.
+
+Jelle – yes there were some comments and I didn’t have time to look at it further. 
+
+Dave – ok, and I think that the first draft only went to the Editors and myself for comment, so just in terms of us keeping this moving, do you know when you might be able to circulate an updated version to the wider group?
+
+Jelle – I’ll look at the comments and see what changes I can make then circulate to the wider group, and I’ll try and do it this week.
+
+Dave – by the end of this week would be great, thanks.
+
+
+Dave – the next two are with Fredrik, Content Retrieval Sequence and Downloading and Streaming of Content. Fredrik is in Paris right now on his second back-to-back conference and indicated that he expects to circulate those next week. 
+
+Dave – The next two were with Claudio, so the Service Announcements have been circulated, and Bookmarks are still with you.
+
+Claudio – I expect to circulate Bookmarks on Wednesday this week.
+
+Dave – thanks, and have you had any feedback on Service Announcements?
+
+Claudio – no feedback yet, so if anyone would like to comment, or if there is anything they would like to see I’m open to suggestions.
+
+Dave – and the draft of Dynamic Menus was circulated by Takuro on Friday, and I believe you highlighted that there was an area you were still working on. 
+
+Takuro – yes, I wanted to complete everything, however I couldn’t, and still need to include examples for multiplechoice questions in the content item, and for some of fault cases. But other areas are completed including examples. If anyone has comments I can include them, but basically I am continuing in this direction. 
+
+Dave – ok, and I think that goes for all the documents being circulated, we welcome feedback from everyone, but people will continue to develop them in the absence of any feedback in their current direction of travel.
+
+Dave – The last item on the list is the Sample Workflow which was previously down for Per to develop, and at the time he indicated his time was limited and he wasn’t sure what he would be able to do. In an email discussion last week he apologised for how busy he is, saying that realistically he wouldn’t be able to produce a draft until the end of July or early August, and that he understands that this is far from optimal, so if someone else would like to progress this he would agree it might be a good idea to keep this moving. I think this is perfectly reasonable, and it’s a shame that Per isn’t able to progress it, but I think the timescales for Per’s contribution aren’t terribly realistic, which means we now have an area for someone else to progress. Does anyone know of anybody who might be able to take this on?
+
+Dave – ok I’ll send a couple of messages out to other people to see if they can take this on, otherwise we may need to revisit this next week.
+
+
+== Next steps ==
+=== Timeline ===
+Dave – The Board meeting this week. Andrew is presenting to the Board tomorrow and we will have a decision by the end of tomorrow. I’ll send around a message to the list when we know the outcome. 
+
+
+== AOB ==
+-
+
+== Next call ==
+Please note the change of day for one week:
+
+Wednesday 17 June 11am UTC. 
