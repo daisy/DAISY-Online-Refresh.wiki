@@ -1,0 +1,83 @@
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 22 June 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Jelle Martijn Kok, Takuro Shiroki, Fredrik Schill, Andrew Furlong, Per Sennels.
+
+Regrets: 
+
+== Actions: ==
+'''Fredrik''': develop draft framework for Content Retrieval Sequence, Downloading and Streaming guidance (anticipated end of July)
+
+
+== Topics for discussion: ==
+=== Issue 97 comment on Draft Guidance getUserCredentials  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/97 https://github.com/daisy/DAISY-Online-Refresh/issues/97]
+
+“I don't fully understand encryption programming, however my initial thoughts are that this proposal is attempting to 'reinvent the wheel.' I think if you restrict this type of transaction over https, you do not need to program your own key exchanges. You will not restrict yourself to text limits, as well implemented https servers and clients handle this automatically.”
+
+Dave – the issue above was posted on the issue tracker after I circulated the draft guidance from Jelle Martijn on getUSerCredentials last week. 
+
+Jelle – when I saw the question I started the write and try to explain the difference between HTTPS and the getUserCredentials, and I guess that’s quite clear to us, because the question was why don’t we simply use HTTPS instead of something proprietary and it is primarily because it is a different way of encryption. HTTPS simply keeps prying eyes out so it is a private connection, and what we are doing is asymmetric encryption which allows for public key encryption, so I started to draft a response but I created a more complex answer than was perhaps necessary. I thought it might be wiser if someone else could help from a fresh perspective, otherwise it might remain unclear to everybody. 
+
+Dave – I think you have maybe just answered this enquiry with that response, outlining the difference between https and encryption. 
+
+Claudio – from my perspective this is not an issue, someone doesn’t understand how these things are handled. HTTPS and encryption have nothing in common, so the suggestion itself doesn’t work. We could give a simple response explaining that encryption is needed, and you couldn’t in good faith trust unencrypted user credentials, and I don’t think any library would like to operate that way. 
+
+Jelle – I agree.
+
+Dave – I think there is an additional point we also need to highlight around the use of “proposal” in the comment, we should be clear that the specification has now been approved by the DAISY Board and we are no longer looking at new concepts or proposals, we are simply looking at the guidance to implement the specification. 
+
+Fredrik – It might also be useful to add that HTTPS is used when you have the user credentials to login with them, because with HTTPS nobody else can see what details are being sent from the client to the server, but this use case is for sending out the user credentials and you need to be sure who you are talking to at the other end.
+
+Jelle – yes, getUserCredentials it is more about authentication. 
+
+Dave – I will summarise something into a response and point at this discussion.
+
+
+=== Timeline for publishing the specification ===
+Dave – at the Board meeting the other week the specification was approved with minor edits, giving us the flexibility to make corrections we have already identified, including those previous highlighted by Shinano Kenshi on Dynamic Menus. So the first public release will be version 2.0.1 which we have received pre-approval from the Board to do. We’re looking to make those final edits this week, which gives us one last opportunity to check for wording corrections we might want to make within the specification. We’re simply looking for tiny edits which don’t change the nature of the spec. If anyone has identified anything, please circulate it on the email list, issue tracker or send a message directly to me so that we can implement any small corrections prior to publication. After the corrections have been made this week the document needs to be converted from Word to HTML and then published on the DAISY site, which will happen in the following weeks. As discussed in previous weeks, there is a need for some guidance to be ready when we publish the specification. Ideally it would be fully formed guidance when we publish the specification so people can consume both at the same time. Realistically I don’t think we can afford to delay the specification until we have the guidance ready, as with European holidays in particular likely to impact the development of the guidance, we would realistically be looking at September before we could publish the specification and that feels like quite a delay. Are others happy if we simply reference any guidance we have when we publish the spec, or are people leaning more towards delaying the spec publication until we have more guidance?
+
+Jelle – no, I would publish it, guidance is an extra help for people where it is not clear, but I don’t think it is required enough to delay it. 
+
+Fredrik – I would agree. I think the spec itself is also quite good, it’s not like it is impossible to start implementing based on the spec alone, and we do have some of the guidance already. Dave do you see any problem with us updating the appendix where the list of guidance references are?
+
+Dave – no that should be fairly straightforward, because it is in the appendix we don’t need to get Board approval, which I think is why we placed it there in the first place. 
+
+Fredrik – I would agree it is better to publish what we have. But we need to have one standard of the guidance document so they all look the same. 
+
+Dave – we may choose in the first instance to publish the spec with a guidance link to a page which hosts links to all of the draft guidance documents. Because we’re likely to see a few updates to those documents in the first couple of months, we can then update the specification when the guidance is more settled. This would provide the flexibility to publish the specification in the next few weeks, without having the guidance published. If we reference a URL which is a guidance directory then we don’t need to change the specification every time there is a change to the guidance.
+
+Per – in the appendix which points to the various documents could we also have a statement which indicated that the work on guidance documents is a work in progress and there will likely to changes and improvements. When the guidance is complete we could remove that paragraph?
+
+Fredrik – sounds like a good idea.
+
+Dave – Yes, I like that. Ok it sounds like we’re on track to make any final edits this week, and the document conversion can take place the following week or two, so realistically we’re looking at early July to have the document published which will like through to any guidance which is available and indicate that the guidance is a work in progress. We might also want to say that feedback and contributions towards the guidance is welcome to help develop and shape it.
+
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+* Automatic Reading System Configuration (Jelle Martijn draft circulated)
+* Service Discovery
+* Reading System Configuration
+* Content Retrieval Sequence (Fredrik working on first draft)
+* Downloading and Streaming of Content (Fredrik working on first draft)
+* Service Announcements (Claudio - draft circulated)
+* Bookmarks (Claudio – draft circulated)
+* Dynamic Menus (Shinano Kenshi - draft circulated)
+* General Usage
+* Search
+* Content Discovery
+* User History
+* Sample Workflow – support requested from Humanware
+
+== Next steps ==
+=== Availability in the coming months ===
+A brief discussion was held to establish the availability of regular participants over the coming months. With the decision that calls will continue as usual until the middle of July when we may choose to take a 2 or 3 week break. 
+
+== AOB ==
+-
+
+== Next call ==
+Monday 29 June 11am UTC.
