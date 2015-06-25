@@ -60,18 +60,12 @@ Dave – Yes, I like that. Ok it sounds like we’re on track to make any final 
 [https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
 
 * Automatic Reading System Configuration (Jelle Martijn draft circulated)
-* Service Discovery
-* Reading System Configuration
 * Content Retrieval Sequence (Fredrik working on first draft)
 * Downloading and Streaming of Content (Fredrik working on first draft)
 * Service Announcements (Claudio - draft circulated)
 * Bookmarks (Claudio – draft circulated)
 * Dynamic Menus (Shinano Kenshi - draft circulated)
-* General Usage
-* Search
-* Content Discovery
-* User History
-* Sample Workflow – support requested from Humanware
+* Sample Workflow (support requested from Humanware)
 
 == Next steps ==
 === Availability in the coming months ===
