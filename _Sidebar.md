@@ -40,6 +40,7 @@
 * [[Minutes of the call 18 August 2014]]
 
 **Other Documents**
+* [[Guidance]]
 * [[New Features]]
 * [[Suggestions for DODP 2.1 updates]]
 * [[Future Changes to DAISY Online Delivery Protocol]]
