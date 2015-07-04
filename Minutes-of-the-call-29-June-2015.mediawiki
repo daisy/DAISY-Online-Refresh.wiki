@@ -1,0 +1,63 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 29 June 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Jelle Martijn Kok, Takuro Shiroki, Fredrik Schill.
+
+Regrets: 
+
+== Actions: ==
+'''-'''
+
+== Topics for discussion: ==
+=== Implementation of Dynamic Menu amendments discussed 8 June.  ===
+[https://github.com/daisy/DAISY-Online-Refresh/wiki/Minutes-of-the-call-8-June-2015#dynamic-menu-minor-amendments https://github.com/daisy/DAISY-Online-Refresh/wiki/Minutes-of-the-call-8-June-2015#dynamic-menu-minor-amendments]
+
+Dave – This was raised by Takuro a couple of weeks ago, when we discussed and agreed making changes to incorporate those amendments, and Fredrik can update us on this.
+
+Fredrik – so I have made those changes, when I looked at it I found it to be more severe than we first thought, and I have confirmed my solution with Takuro. What I have done is add a new element called supportsAdvancedDymanicMenus which can be found 7.61 and says:
+
+Specifies whether the Reading System supports dynamic menus attached to contentItems. If this element is set to false, the Service must not present dynamic menus attached to contentItems to the Reading System, and that is a Boolean value. This is being added to the config object and that is a problem because it didn’t exist in the config object before, so the config object element which is defined in 7.12 now also has a property called supportsAdvancedDymanicMenus. Our intention before was to allow the reading system to indicate to the service whether it can handle this or not, but what we ended up with was a half way solution without an indication from the service. Because of that I also removed an operation in the 7.36 which was the operation element, there we had defined AdvancedDynamicMenus which could be on or off, but the operations are used by the service attributes not the reading system attributes, so it was wrong when we introduced it there. So in summary I have created a new Boolean element which is added to the config object of the reading system attributes where reading systems can indicate yes or no to supporting advanced dynamic menus. There is also text about this in 4.7.3 and that text has been updated to reflect the change. There are also two places with examples of reading system attributes 5.2.7 and 6.10.1 and all of those examples have been updated. I think it is logical and makes sense according to our previous discussion. Takuro also looked at this and confirmed it was good. Besides this we have not make any further edits.
+
+Takuro – yes I can confirm I have reviewed this and it is good.
+
+Dave – As Fredrik said this was just implementing what we had agreed a couple of weeks ago, just in a slightly different way to that anticipated at the time. 
+
+
+=== Identification of minor amendments in the specification document ===
+Dave – You’ll recall from last week we indicated that this was the last chance to identify any typos or minor amendments required before the document goes into the conversion process for publication. I haven’t see anything being raised on the email list or issue tracker. So this is the last call, if anyone has anything which they believe need to be amended in the document before it goes for conversion, now is the time to say.
+
+Dave – ok, so we can take it that there were no other typos or issues identified, so we will be proceeding with the process.
+
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+* Automatic Reading System Configuration (Jelle Martijn draft circulated)
+* Service Discovery
+* Reading System Configuration
+* Content Retrieval Sequence (Fredrik working on first draft expected end of July)
+* Downloading and Streaming of Content (Fredrik working on first draft expected end of July)
+* Service Announcements (Claudio - draft circulated)
+* Bookmarks (Claudio – draft circulated)
+* Dynamic Menus (Shinano Kenshi - draft circulated)
+* General Usage
+* Search
+* Content Discovery
+* User History
+* Sample Workflow (contributor requested)
+
+== Next steps ==
+Dave – the main piece of work now is document conversion and publication. Now that we have confirmed that the document doesn’t have any additional typos or corrections, we can proceed with conversion. Claudio has indicated that Vision Australia might be able to help us in that process. 
+
+Claudio – I need to see if we have capacity to do this, but the idea is we would be aiming to convert it within a week.
+
+Dave – Thanks. We discussed last week about linking to a web page which lists all the guidance, both draft and published. Ultimately that will be updated within the specification with direct URLs to the guidance, so this is a temporary measure. I’m going to be updating that and creating a wiki page which can list the draft guidance we have. As the guidance gets to a form which we’re ready to make public we will need to find locations to host them, either as wiki pages, or as hosted files somewhere, it just needs to be a location we can reference. This is something we should probably be looking at next week. We will keep you all posted as the specification gets closer to publication and obviously let everyone know as soon as it is available.
+
+== AOB ==
+-
+
+
+== Next call ==
+Monday 6 July 11am UTC.
