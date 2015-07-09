@@ -6,6 +6,7 @@ Many thanks to those who contributed to the draft specification which will be re
 ## Meeting minutes
 
 The latest meeting minutes are available below: 
+* [[Minutes of the call 6 July 2015]]
 * [[Minutes of the call 29 June 2015]]
 * [[Minutes of the call 22 June 2015]]
 * [[Minutes of the call 8 June 2015]]
