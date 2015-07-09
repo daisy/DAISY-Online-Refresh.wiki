@@ -1,0 +1,72 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 6 July 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Jelle Martijn Kok, Takuro Shiroki, Fredrik Schill.
+
+Regrets: 
+
+== Actions: ==
+-
+
+== Topics for discussion: ==
+=== Preparing for specification publication ===
+Dave – the document is almost ready to go, as we confirmed last week that there were no further corrections or edits to be made. I just needed to add a couple of things around copyright and reference the guidance page, and that is now done. When we left the call last week Claudio was going to explore asking a team at Vision Australia to do the conversion, and they have now confirmed they are able to help and it should be turned around within a week. We are hoping to initiate that process tomorrow, so should get the HTML version of the file for checking by the end of the week. We then have all of next week to review the HTML document against the Word original to ensure nothing has been lost in the process, and fix any issues which may arise, with a view to publishing the specification the following week.
+
+Claudio – we did some preliminary testing of the conversion with the last draft, and that turned out quite well, so there shouldn’t be any problems with the conversion.
+
+Dave – that’s excellent news. Within the spec as discussed in previous weeks we now reference a guidance page which is located in the Wiki of our Github site. At the minute it’s just a holding page, but it will become a directory of all the guidance so we don’t have to continually update the specification whenever we update the guidance. We now need to start getting some of the guidance online somewhere, even in draft form, so that we can reference it. We can use Github and create Wiki pages for each guidance topic, or we can upload the Word document somewhere. At the moment I think it doesn’t really matter, and people can go with whatever is easiest until we’re happy with all the guidance, at which point we will publish everything on the DAISY website. In terms of timescales, we’re aiming for the specification to be published in 2 weeks, and ideally we would also have guidance available to reference at that point. 
+
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+* Automatic Reading System Configuration (Jelle Martijn draft circulated)
+* Service Discovery
+* Reading System Configuration
+
+Jelle – no progress this week, I’m planning on doing the Service Discovery and will aim to post that in the next two weeks.
+
+* Content Retrieval Sequence (Fredrik working on first draft expected end of July)
+* Downloading and Streaming of Content (Fredrik working on first draft expected end of July)
+
+Fredrik – I’m about to go on vacation and will work on this when I return. 
+
+* Service Announcements (Claudio - draft circulated)
+* Bookmarks (Claudio – draft circulated)
+
+Claudio – both my areas have been circulated, and they will be published in 2 weeks.
+
+* Dynamic Menus (Shinano Kenshi – updated draft circulated today)
+* General Usage
+* Search
+* Content Discovery
+* User History
+
+Takuro – today I circulated the updated version of the guidance. I just need to know the correct style or template to apply to the document.
+
+Dave – we’re happy for people to author guidance in their own style, and then the Editors will harmonise the templates when everything is ready to publish. At this point I don’t think you need to do anything else with the template.
+
+Fredrik – yes, we can go through all the guidance an make it consistent.
+
+Claudio – a lot of the document formatting is lost in the transition to HTML, so I wouldn’t worry about the template. We will make it match the spec when we prepare for the conversion to HTML. 
+
+* Sample Workflow (contributors requested)
+
+Dave – I had asked Dominic if Humanware were able to help with the Workflow, and it is still with him. I’ll follow up with him this week.
+
+
+== Next steps ==
+* Document conversion this week
+* Proofing HTML (next week) we will circulate both the HTML and Word versions for review.
+* Publication scheduled the week of 20 June.
+
+== AOB ==
+-
+
+== Next call ==
+Monday 13 July 11am UTC.
+
+Calls will continue for the next two weeks, when we will potentially break for a couple of weeks to allow for summer vacations.
+
