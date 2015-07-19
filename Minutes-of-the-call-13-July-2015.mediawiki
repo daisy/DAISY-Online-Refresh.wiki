@@ -1,0 +1,57 @@
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 13 July 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Jelle Martijn Kok, Keith Creasy. 
+
+Regrets: Fredrik Schill.
+
+== Actions: ==
+'''Action guidance authors:''' publish draft guidance and send the link to Dave.
+
+== Topics for discussion: ==
+=== Preparing for specification publication ===
+Conversion process
+
+Dave – last week when we left the call we were finalising the document ready for conversion, so the Word document went off to Claudio so a related team in Vision Australia could do the conversion. You’ve circulated something earlier today, which was the initial conversion coming back from that team.
+
+Claudio – so this was the first conversion, and it appears a lot of the formatting from the Word document has been lost and the styling is not as expected. In addition quite a few artefacts from the Word document appear in the HTML code so a lot more work needs to be done to tidy that up. I don’t know if that team will be able to take this much further, so it will probably have to be done by me or taken by someone else with expertise in this area. 
+
+Dave – so the conversion process wasn’t as smooth as we had hoped it would be. I’m sure everyone is aware of some of the issues of converting Word documents to other formats, especially when trying to keep it clean. Does anyone else have any suggestions for doing this conversion? Claudio and I spoke a little earlier and identified a couple of other routes to cleaner code, and we hope to be able to circulate a cleaner html version for review later this week. We’re hoping to agree the specification next week for publication, so we will circulate the html draft for people to glance at and ensure they are happy is a true representation of the Word document which has already been agreed and signed off by the Board. We’re working to a fairly tight timescale because of the summer holidays and people being away over the coming months, so if we don’t get this signed off in the next few weeks we could face lengthier delays. I’m confident we can produce a usable version of the document in the next week, which we may then choose to clean up further after publication. The outcome will be a message to the list with an updated html version of the specification to look through. 
+
+Publishing draft guidance 
+
+Dave – we spoke last week about making sure we had guidance in draft form available to reference when we publish the specification, and we are now at the point where we ask people to publish those drafts. If you have been working on a guidance area and had not had any significant feedback suggesting you should not publish, we can proceed in publishing them either as Wiki documents on Github or posted to any available web space, just somewhere we can reference it on the guidance page on Github which is listed in the specification, so I’m suggesting an action for everyone who has contributed to the guidance development to publish their drafts and send me the URLs to add to the guidance index page.
+
+'''Action - guidance authors:''' publish draft guidance and send the link to Dave.
+
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+* Automatic Reading System Configuration (Jelle Martijn updated documents circulated)
+* Service Discovery (Note: the process for adding services to the list needs to be resolved)
+* Reading System Configuration (Note: the process for adding reading systems to the list needs to be resolved)
+* Content Retrieval Sequence (Fredrik working on first draft expected end of July)
+* Downloading and Streaming of Content (Fredrik working on first draft expected end of July)
+* Service Announcements (Claudio – ready to publish)
+* Bookmarks (Claudio – ready to publish)
+* Dynamic Menus (Shinano Kenshi – ready to publish)
+* General Usage
+* Search
+* Content Discovery
+* User History
+* Sample Workflow (with Humanware to confirm)
+
+Dave – The draft guidance is anticipated to be living documents for the next few months until we are all happy with them, at which point the Editors will collate them into a single document which will be published on the DAISY site.
+
+== Next steps ==
+* Updated proof circulated this week
+* Sign off next week (Monday 20 June)
+* Publication aiming for the week of 20 June
+
+== AOB ==
+-
+
+== Next call ==
+Monday 20 July 11am UTC.
