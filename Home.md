@@ -7,6 +7,7 @@ The proposed specification was reviewed by the DAISY Board and has been approved
 ## Meeting minutes
 
 The latest meeting minutes are available below: 
+* [[Minutes of the call 13 July 2015]]
 * [[Minutes of the call 6 July 2015]]
 * [[Minutes of the call 29 June 2015]]
 * [[Minutes of the call 22 June 2015]]
