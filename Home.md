@@ -1,7 +1,7 @@
 # Working Group for the DAISY Online Delivery Protocol update
 
 ## Current activity
-The proposed specification was reviewed by the DAISY Board and has been approved for publication. For those interested in what has changed from version 1 of the protocol you may want to review the [[New Features]]. The documents are currently being prepared, and guidance is being authored to assist people implementing the specification.
+The proposed specification was reviewed by the DAISY Board and has been approved for publication. For those interested in what has changed from version 1 of the protocol you may want to review the [[New Features]]. The documents are currently being prepared, and [[guidance]] is being authored to assist people implementing the specification.
 
 
 ## Meeting minutes
