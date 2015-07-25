@@ -1,0 +1,55 @@
+___NOTOC___= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 20 July 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Jelle Martijn Kok, Keith Creasy. 
+
+Regrets: Fredrik Schill.
+
+== Actions: ==
+'''Action guidance authors:''' publish draft guidance and send the link to Dave.Update: guidance from Jelle and Claudio now published and linked on the Guidance page.
+
+
+== Topics for discussion: ==
+=== Preparing for publication ===
+* Update on conversion process
+
+Dave – I circulated a draft converted document with the agenda, so everyone will have seen that. Claudio perhaps you can update us on the conversion.
+
+Claudio – essentially we have done the conversion from Word to HTML, and as suspected it wasn’t a clean process and required some additional work. We managed to get it into a usable state, but there remains additional work to be done. I can still do a little bit more, but the majority of the cleaning has been done. It would be ideal if someone more experienced could link the original CSS to this and remove all the Word artefacts which relate to styles to make it cleaner. I suspect I will do some more this week to get it as close as possible.
+
+Dave – does anyone have any suggestions or proposals to clean the document?
+
+Keith – we have a couple of people in our department that do that kind of thing all the time. I can’t guarantee that they can spend a lot of time on it, but I can at least ask them about it and explore how hard it would be to convert. 
+
+Dave – Thanks Keith, I’ll send you the Word document and CSS to have a look at. Claudio I’m going to suggest we do this in parallel, so if you can continue to wrap up the document you have, and as a cleaner version becomes available we can swap it out.
+
+Dave – in terms of publishing the spec, we’re cleaning the document so it is ready enough to share. I think in its first publication it is probably ok to have a few remnants of the Word document remaining, and we can cleanse that over time. The main challenge we have at the moment is one of people being away over the summer. I had hoped it would be published this week, but because of availability that won’t be possible. This means the process will continue for a couple more weeks. I hope that we can tie up everything in terms of the document conversion this week so that we have a package ready to hand over for publishing in two weeks time. Other than that I think everything is ready to go other than the guidance. 
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Dave – thanks to Claudio and Jelle Martijn for publishing their draft guidance, I have now linked that through to the guidance page. As mentioned before the plan is for the draft guidance to develop as separate documents before being compiled into a single document by the Editors and published on the DAISY site. The guidance is coming together well, with Fredrik due back from his vacation shortly to progress his area, Shinano Kenshi ready to publish their draft, and Humanware are exploring how they can contribute to the Sample Workflow guidance. 
+
+* Automatic Reading System Configuration (Jelle Martijn – draft published)
+
+* Service Discovery (Note: the process for adding services to the list needs to be resolved)
+* Reading System Configuration (Note: the process for adding reading systems to the list needs to be resolved)
+
+* Content Retrieval Sequence (Fredrik working on first draft expected end of July)
+* Downloading and Streaming of Content (Fredrik working on first draft expected end of July)
+* Service Announcements (Claudio – draft published)
+* Bookmarks (Claudio – draft published)
+* Dynamic Menus (Shinano Kenshi – ready to publish)
+* Sample Workflow (with Humanware to confirm)
+
+== Next steps ==
+* Publication expected week of 3 August.
+* Further guidance development
+
+== AOB ==
+-
+
+== Next call ==
+Monday 10 August 11am UTC.Please note - we will not be holding calls for the next two weeks.
+
