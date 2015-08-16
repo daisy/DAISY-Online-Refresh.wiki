@@ -1,0 +1,70 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+Monday 10 August 2015 11am UTC
+
+== Introductions ==
+Dave Gunn (Chair & Scribe), Claudio Montalban, Per Sennels, Takuro Shiroki. 
+
+Regrets: Fredrik Schill.
+
+== Actions: ==
+'''Action - guidance authors: '''publish draft guidance and send the link to Dave.
+
+'''Action ALL:''' review the draft guidance and submit suggestions for corrections, improvements or missing areas of guidance: [https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance]
+
+== Topics for discussion: ==
+=== Update on publishing the specification ===
+Dave – before we took the 2 week break I indicated that we were hoping to publish the specification early August, so it would be up by now, unfortunately that hasn’t been possible for several reasons, primarily due to people taking holiday at this time of year both within the Working Group and within DAISY. We’ve just been ironing out some of the last details and the specification itself is ready to go, with the document itself has been converted from Word to HTML and as previously reported we were facing some challenges in cleaning up the code. Those challenges still exist, the HTML isn’t currently the cleanest because of its origins. It has had some cleansing, and will have further work before it goes live, but it will still contain some Word artefacts. It will be quicker for us to get it online with a few remnants of its Word heritage and then cleanse it further for the next update. In talking to DAISY staff we have agreed it can go live in that form so long as it is a valid HTML document, and most people are unlikely to notice the difference. The timeline that we are now on is a proposed submission of next week, so it could go live at the end of next week, but more likely the week after. I’ll send round a link for people to check the live version as soon as it is available. 
+
+Claudio – I believe Keith was exploring options for cleaning the document, is that still a possibility?
+
+Dave – after the call last week I send the documents to Keith and the team at APH indicated that it would be equally time consuming for them, and that they would need to fit it in around their existing work making the timescales not practical for this first release. So it may be something that they could help with the second version, but not the one we will be submitting next week. So I think the best place for them to start from would be the first release, so I’ll see how clean we can make that in the next week, and I’ll pick it up with Keith after that.
+
+
+=== Guidance  ===
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Dave – Some of the guidance is now published in draft form and ready for others to review it and highlight any issues or potential gaps where we need further guidance. 
+
+'''Action ALL:''' review the draft guidance and submit suggestions for corrections, improvements or missing areas of guidance: [https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance]
+
+* Automatic Reading System Configuration (Jelle Martijn – draft published)
+
+* Service Discovery (Note: the process for adding services to the list needs to be updated)
+* Reading System Configuration (Note: the process for adding reading systems to the list needs to be updated)
+
+Dave – I now have the details on the process for adding services and reading systems to the discovery process, and I’ll share that with Jelle Martijn.
+
+* Content Retrieval Sequence (Fredrik working on first draft expected end of August)
+* Downloading and Streaming of Content (Fredrik working on first draft expected end of August)
+
+Dave – Fredrik is still on holiday but has indicated that the guidance development is towards the top of his list when he returns.
+
+* Service Announcements (Claudio – draft published)
+* Bookmarks (Claudio – draft published)
+
+Dave – both Service Announcements and Bookmarks are published and ready for review.
+
+* Dynamic Menus (Shinano Kenshi – draft ready to publish)
+
+Dave – Takuro when we spoke before you suggested this was close publication ready?
+
+Takuro – I will upload it this week as a Word file and send you the URL. 
+
+* Sample Workflow (being developed by Humanware)
+
+Dave – I have been in touch with Dominic who has suggested that a member of his team could help progress this in a couple of weeks. I have indicated that other members of the working group could be available to assist, and certainly help review the material produced. Per I know this was originally with you so I’m tempted to suggest you as the first point of contact if Humanware would like some support with this if that is ok?
+
+Per – yes, that’s fine.
+
+
+== Next steps ==
+* Publication expected end of August.
+* Further guidance development, collation and publishing.
+
+== AOB ==
+-
+
+== Next call ==
+Monday 17 August 11am UTC.
+
