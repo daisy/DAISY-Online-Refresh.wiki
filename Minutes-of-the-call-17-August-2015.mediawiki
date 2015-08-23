@@ -1,0 +1,67 @@
+___NOTOC___= DAISY Online Delivery Protocol (DODP) Refresh call =
+
+Monday 17 August 2015 11am UTC
+
+== Introductions ==
+
+Dave Gunn (Chair & Scribe), Fredrik Schill, Keith Creasy.
+
+Regrets: 
+
+== Actions: ==
+
+'''Action - guidance authors: '''publish draft guidance and send the link to Dave.
+
+'''Action ALL:''' review the draft guidance and submit suggestions for corrections, improvements or missing areas of guidance: [https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance]
+
+== Topics for discussion: ==
+
+=== Update on publishing the specification ===
+
+Dave – the specification itself has been agreed and signed off by the Working Group and the Board, so the text itself is done, but the conversion of the document from Word to HTML has been a bit of a challenge, so we’re just ironing out the final details of that before submitting it to DAISY to publish later this week. Then it is purely a matter of resolving when it goes up on the website and initiation links, so I think we’re on track to publish in the next 2 weeks. On the call last week we agreed that this first version would still have some Word artefacts in the code, but it would be a valid HTML document, so most people wouldn’t notice. Keith one of the suggestions for taking the document forward was for us to explore if the team at APH might be able to further cleanse the document for the update we publish in a month or so with the guidance references.
+
+Keith – I can certainly explore that, we have people who do this kind of thing. 
+
+Dave – that would be great. So I’ll send across the version I submit to DAISY later this week, and that can form the basis for the version the cleansing. There would probably be a window of at least three weeks before we would be looking to publish the updated version with changed guidance links.
+
+
+=== Guidance  ===
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]* Automatic Reading System Configuration (Jelle Martijn – draft published)
+
+* Service Discovery (Note: the process for adding services to the list needs to be updated)
+* Reading System Configuration (Note: the process for adding reading systems to the list needs to be updated)
+
+* Content Retrieval Sequence (Fredrik working on first draft expected end of August)
+* Downloading and Streaming of Content (Fredrik working on first draft expected end of August)
+
+
+
+Fredrik – I’m planning to write these in the coming weeks.* Service Announcements (Claudio – draft published)
+* Bookmarks (Claudio – draft published)
+* Dynamic Menus (Shinano Kenshi – draft ready to publish)
+* Sample Workflow (being developed by Humanware, with support from Per as required)
+
+
+
+
+
+== Next steps ==
+
+* Publication expected end of August.
+* Further guidance development, collation and publishing.
+
+
+
+Dave – the publication is scheduled to happen very soon, and then our main focus is the guidance, ensuring it is fit for purpose, and people new to the specification have all they need to implement it in a consistent way.
+
+
+== AOB ==
+
+-
+
+== Next call ==
+
+Monday 24 August 11am UTC.
+
+
