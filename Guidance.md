@@ -15,3 +15,5 @@ Automatic Reading System Configuration - [getUserCredentials] (https://files.sol
 [Service Announcements] (https://daisyonline.i-accessonline.visionaustralia.org/Service_Announcements_draft_1.html)
 
 [Content Retrieval Sequence and Downloading and Streaming of Content] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance---Content-Retrieval-Sequence,-Downloading-and-Streaming)
+
+[Dynamic Menu - best practices] (http://www.plextalk.com/dl/media/daisygroup/Best_practice_of_DAISY_Online_menu_implementation_Rev03.doc)
