@@ -13,3 +13,5 @@ Automatic Reading System Configuration - [getUserCredentials] (https://files.sol
 [Bookmarks] (https://daisyonline.i-accessonline.visionaustralia.org/Bookmarks_draft_1.html)
 
 [Service Announcements] (https://daisyonline.i-accessonline.visionaustralia.org/Service_Announcements_draft_1.html)
+
+[Content Retrieval Sequence and Downloading and Streaming of Content] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance---Content-Retrieval-Sequence,-Downloading-and-Streaming)
