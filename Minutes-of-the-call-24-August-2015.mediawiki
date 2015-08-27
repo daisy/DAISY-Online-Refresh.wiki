@@ -1,0 +1,136 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+
+Monday 24 August 2015 11am UTC
+
+== Introductions ==
+
+Dave Gunn (Chair & Scribe), Fredrik Schill, Claudio Montalban, Takuro Shiroki.
+
+Regrets: Per Sennels, Keith Creasy.
+
+== Actions: ==
+
+'''Action - guidance authors: '''publish draft guidance and send the link to Dave.
+
+'''Action ALL:''' review the draft guidance and submit suggestions for corrections, improvements or missing areas of guidance: [https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance]
+
+== Topics for discussion: ==
+
+=== Minor typos in the Specification and XSD ===
+
+Dave – there are a couple of minor typos which Fredrik has identified and we’re going to fix, but we’ve brought them to the call so everybody is aware.
+
+Fredrik – I was writing my guidance and found two problems which we need to update. In the specification in 7.37. the definition of the package element, the content model is resourceRef and the intention is that there is one or more resourceRefs but we are missing the + sign so as it currently stands the content model can only have one resource, and that of course is not how it was intended. All examples in the spec explains that a package is where you can collect a number of resources to download, and that is the purpose of the package. This is just a typo which needs to be fixed and Dave has already made a new version to resolve this. Today going through this with Dave we found another error in the XSD which is related but different, where it defines the complex type of the package, the problem there is with the number of occurrences which are allowed for a package within resources, and what is written is there may be zero or 1 items in the package resources, which is wrong because it should be zero or unbounded because there is not a limit on the packages. Those are the two typos we have found. I think these should be fixed immediately and Dave has already edited both of these and I believe these are correct and ready to publish. I’ll share these with Vision Australia as I have also spotted another item in the XSD which I have questions about which may be left from version 1.
+
+Claudio – that may be the case, but we can check. Unlike the specification we have the flexibility to change the XSD as we need to.
+
+Dave – so just to summarise there is one minor typo on the specification which we need to address immediately, and we always knew the XSD might have corrections over time, and we can continue to address those as they arise. Both of the issues highlighted today have been fixed their documents and the updated versions will be available on the website before we publicise their availability (Note: these fixes have now been implemented on the live copy). 
+
+
+=== Update on publishing the specification ===
+
+The documents have now been uploaded for everyone to check:
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/DODP2-0-1.html http://www.daisy.org/projects/daisy-online-delivery/2-0/DODP2-0-1.html]
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/do-wsdl-20.wsdl http://www.daisy.org/projects/daisy-online-delivery/2-0/do-wsdl-20.wsdl]
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/do-types-20.xsd http://www.daisy.org/projects/daisy-online-delivery/2-0/do-types-20.xsd]
+
+[http://www.daisy.org/DODP/dodp-reading-system-list.xml http://www.daisy.org/DODP/dodp-reading-system-list.xml]
+
+[http://www.daisy.org/DODP/dodp-service-list.xml http://www.daisy.org/DODP/dodp-service-list.xml]
+
+Dave – As you’ll see the documents have been uploaded to the DAISY site for us to check before we publicise them and add connecting links. So it’s good that Fredrik identified the typo now so we can update that file before anyone downloads it, so we can address that without updating needing to change the version numbers. In terms of publishing the specification I hope it will happen this week, once we have written the content for the web pages and refreshed the links.
+
+Fredrik – just a question on the html file, in the examples there appear to be a few visual white line breaks between every line. There are a couple which look ok, but most have this problem.
+
+Dave – this is an unfortunate side effect of the document conversion from Word to HTML. 
+
+Claudio – it sounds like it, and it should be easy to fix in the code. 
+
+Fredrik – it should be a search and replace.
+
+Dave – the timeline and process is for us to publish a version and publicise that, and to continue working on the guidance and publish and updated version of the specification with the updated guidance link in a few weeks, and the plan was to continue working to cleanse the html in the second version. The question now becomes is this presentation issue something we need to resolve now, or something we can resolve over the next 3-4 weeks?
+
+Fredrik – this isn’t an error, so does not present a problem.
+
+Claudio – I agree it can be fixed later.
+
+Dave – it took me a while to knock the document into a valid html file and behind the scenes there is a lot of code which needs to be cleansed properly. It presented a few more headaches than anticipated, but this version is completely accessible and fit for purpose, just not ideal. So the entire document needs to be restyled to remove the remaining Word artefacts, which is better as a consistent process for someone to work through. Unless someone has a magic process to fix the document I’m going to suggest we proceed as planned with the minor update identified and work toward a fix in the next update.
+
+Fredrik – I agree.
+
+
+=== Guidance  ===
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]* Automatic Reading System Configuration (Jelle Martijn – draft published)
+
+* Service Discovery (Note: the process for adding services to the list needs to be updated)
+* Reading System Configuration (Note: the process for adding reading systems to the list needs to be updated)
+
+* Content Retrieval Sequence and Downloading and Streaming of Content (Fredrik – draft published)
+* Service Announcements (Claudio – draft published)
+* Bookmarks (Claudio – draft published)
+* Dynamic Menus (Shinano Kenshi – draft published)
+* Sample Workflow (being developed by Humanware, with support from Per as required)
+
+
+
+
+
+Dave – just as an update, Fredrik thanks for publishing your draft guidance, and Takuro thanks for your draft guidance, both are now linked through from the Guidance wiki page: [https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance]
+
+Dave – this is when we really need people to review the guidance to ensure it is a comprehensive as we need it to be, so I will highlight that action again in the next few messages to the list. The Sample Workflow is still with Humanware and I’ll check to see how that is going.
+
+Fredrik – is the guidance going to be a single html file, epub or something else?
+
+Dave – the plan is for it to be hosted on the DAISY site, so a single html file is probably best. Hopefully we can learn from our previous headaches with the specification and perhaps find an easier path.
+
+Fredrik – I was writing my guidance in markdown, which might be easier for conversion to html. Could we clean all the documents now and convert them to markdown?
+
+Dave – sure, we could start to transition them now. I think that’s entirely down to yourself and Claudio, so if you think via markdown is the best way, and it will continue to allow people to engage with it through the Wiki then that sounds very sensible.
+
+Claudio – I agree I think we will face the same problem if we go the Word route, so markdown could be easiest.
+
+Dave – in terms of the timeline, I’m been suggesting it will be at least 3-4 weeks before we update the guidance links, and even then it could be a draft version in html on the DAISY site. How practical does that feel in terms of collating the guidance, and filling in any gaps?
+
+Fredrik – I think Claudio and I will need to work on it together, so it’s not practical to start before he gets back from his holiday. 
+
+Claudio – yes, I won’t be able to do much on it until I’ve returned to Australia.
+
+Dave – ok, that still gives people 2 weeks to comment and contribute to the existing guidance. Fredrik if there is anything you can do to prepare for that process to start I think that would be great.
+
+Fredrik – I think it’s important that we take all the text in and review it to adjust the language. Because it has been authored by different people I know the language is quite different, so I hope we have the freedom to make slight language changes to make this feel like a single document. 
+
+Dave – Absolutely, and that would make it the best set of guidance that we could have so I hope that is something which can take place.
+
+Fredrik – that means the Editors would make small changes to the text, is that something we can decide today?
+
+Dave – I see that as perfectly fine and part of the job. It comes down to this being an additive process, rather than subtractive, so even if something is reworded you are unlikely to be removing the purpose of the content the author intended. 
+
+Fredrik – it would only be for language consistency or to clarify something. 
+
+Dave – so I don’t see that as something we need to decide, it is simply a required part of the editing process.
+
+
+== Next steps ==
+
+* Publication expected in the next week.
+* Further guidance development, collation and publishing.
+
+
+
+
+
+== AOB ==
+
+-
+
+== Next call ==
+
+Monday 31 August 11am UTC.
+
+
+
