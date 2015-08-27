@@ -5,15 +5,15 @@ If you identify any problems in the guidance please let us know via the [Issue T
 
 ---
 
-Automatic Reading System Configuration - [Service Discovery] (https://files.solrad.nl/dodp-v2/DODP%20guidance%20-%20service%20discovery.docx)
+* Automatic Reading System Configuration - [Service Discovery] (https://files.solrad.nl/dodp-v2/DODP%20guidance%20-%20service%20discovery.docx)
 
-Automatic Reading System Configuration - [getUserCredentials] (https://files.solrad.nl/dodp-v2/DODP%20guidance%20-%20getUserCredentials.docx)
+* Automatic Reading System Configuration - [getUserCredentials] (https://files.solrad.nl/dodp-v2/DODP%20guidance%20-%20getUserCredentials.docx)
 
 
-[Bookmarks] (https://daisyonline.i-accessonline.visionaustralia.org/Bookmarks_draft_1.html)
+* [Bookmarks] (https://daisyonline.i-accessonline.visionaustralia.org/Bookmarks_draft_1.html)
 
-[Service Announcements] (https://daisyonline.i-accessonline.visionaustralia.org/Service_Announcements_draft_1.html)
+* [Service Announcements] (https://daisyonline.i-accessonline.visionaustralia.org/Service_Announcements_draft_1.html)
 
-[Content Retrieval Sequence and Downloading and Streaming of Content] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance---Content-Retrieval-Sequence,-Downloading-and-Streaming)
+* [Content Retrieval Sequence and Downloading and Streaming of Content] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance---Content-Retrieval-Sequence,-Downloading-and-Streaming)
 
-[Dynamic Menu - best practices] (http://www.plextalk.com/dl/media/daisygroup/Best_practice_of_DAISY_Online_menu_implementation_Rev03.doc)
+* [Dynamic Menu - best practices] (http://www.plextalk.com/dl/media/daisygroup/Best_practice_of_DAISY_Online_menu_implementation_Rev03.doc)
