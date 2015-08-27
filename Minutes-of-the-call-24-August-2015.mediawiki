@@ -65,11 +65,11 @@ Fredrik – I agree.
 
 === Guidance  ===
 
-[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]* Automatic Reading System Configuration (Jelle Martijn – draft published)
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
 
+* Automatic Reading System Configuration (Jelle Martijn – draft published)
 * Service Discovery (Note: the process for adding services to the list needs to be updated)
 * Reading System Configuration (Note: the process for adding reading systems to the list needs to be updated)
-
 * Content Retrieval Sequence and Downloading and Streaming of Content (Fredrik – draft published)
 * Service Announcements (Claudio – draft published)
 * Bookmarks (Claudio – draft published)
