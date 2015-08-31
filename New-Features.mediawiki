@@ -1,5 +1,5 @@
 ___NOTOC___= DAISY Online Delivery Protocol 2 Features =
-This document highlights some of the new features and improvements which can be found in the draft version 2 of the protocol.
+This document highlights some of the new features and improvements which can be found in version 2 of the protocol.
 
 
 == More efficient log on procedure ==
