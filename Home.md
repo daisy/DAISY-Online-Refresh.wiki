@@ -1,7 +1,7 @@
 # Working Group for the DAISY Online Delivery Protocol update
 
 ## Current activity
-The proposed specification was reviewed by the DAISY Board and has been approved for publication. For those interested in what has changed from version 1 of the protocol you may want to review the [[New Features]]. The [specification is published](http://www.daisy.org/projects/daisy-online-delivery/2-0/DODP2-0-1.html) on the DAISY site with further details on the [project page](http://www.daisy.org/project/daisy-online-delivery). [[Guidance]] is currently being authored to assist people implementing the specification.
+The proposed specification was reviewed by the DAISY Board and has been approved for publication. The [specification is published](http://www.daisy.org/projects/daisy-online-delivery/2-0/DODP2-0-1.html) on the DAISY site with further details on the [project page](http://www.daisy.org/project/daisy-online-delivery). For those interested in what has changed from version 1 of the protocol you may want to review the [[New Features]]. [[Guidance]] is currently being authored to assist people implementing the specification.
 
 
 ## Meeting minutes
@@ -60,4 +60,3 @@ The latest meeting minutes are available below:
 * [[Minutes of the call 7 July 2014]]
 * [[Minutes of the call 30 June 2014]]
 * [[Minutes of the call 23 June 2014]]
-
