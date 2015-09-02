@@ -35,7 +35,8 @@ Dave – all the documents have been uploaded and updated following the discussi
 
 == Guidance  ==
 
-[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]* Automatic Reading System Configuration - Service Discovery and Reading System Configuration (Jelle Martijn – draft published)
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+* Automatic Reading System Configuration - Service Discovery and Reading System Configuration (Jelle Martijn – draft published)
 * Content Retrieval Sequence and Downloading and Streaming of Content (Fredrik – draft published)
 * Service Announcements (Claudio – draft published)
 * Bookmarks (Claudio – draft published)
