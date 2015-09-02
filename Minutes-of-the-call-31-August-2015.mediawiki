@@ -1,0 +1,83 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+
+Monday 31 August 2015 11am UTC
+
+== Introductions ==
+
+Dave Gunn (Chair & Scribe), Fredrik Schill, Takuro Shiroki, Jelle Martijn, Per Sennels, Keith Creasy.
+
+Regrets: 
+
+== Actions: ==
+
+'''Action ALL:''' review the draft guidance and submit suggestions for corrections, improvements or missing areas of guidance: [https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance]
+
+== Topics for discussion: ==
+
+=== Update on publishing the specification ===
+
+The documents have now been uploaded for us to check:
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/DODP2-0-1.html http://www.daisy.org/projects/daisy-online-delivery/2-0/DODP2-0-1.html]
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/do-wsdl-20.wsdl http://www.daisy.org/projects/daisy-online-delivery/2-0/do-wsdl-20.wsdl]
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/do-types-20.xsd http://www.daisy.org/projects/daisy-online-delivery/2-0/do-types-20.xsd]
+
+[http://www.daisy.org/DODP/dodp-reading-system-list.xml http://www.daisy.org/DODP/dodp-reading-system-list.xml]
+
+[http://www.daisy.org/DODP/dodp-service-list.xml http://www.daisy.org/DODP/dodp-service-list.xml]
+
+
+Dave – all the documents have been uploaded and updated following the discussion last week which identified a couple of very minor typos in the specification and XSD. Both have now been amended on the live version, so the links in the agenda are all to the current versions. The specification itself should go live in the next couple of days, and I’ll let everyone know when that happens.
+
+
+== Guidance  ==
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]* Automatic Reading System Configuration - Service Discovery and Reading System Configuration (Jelle Martijn – draft published)
+* Content Retrieval Sequence and Downloading and Streaming of Content (Fredrik – draft published)
+* Service Announcements (Claudio – draft published)
+* Bookmarks (Claudio – draft published)
+* Dynamic Menus (Shinano Kenshi – draft published)
+* Sample Workflow (being developed by Humanware, with support from Per as required)
+
+
+
+Dave – we’re aiming to move the guidance forward in the next couple of weeks, so we really need people to have a look and provide feedback. We have draft copies of everything with the exception of the Sample Workflow which is still with Dominic. I’ll check again how that is going. On the call last week we discussed moving the guidance forward when Claudio returns to Australia, when it will transition to a single guidance document, with edits to make it consistent throughout and not make it look like something authored by several people. As everyone will have seen I have been highlighting the action around guidance feedback each week, and I’m not necessarily looking to people who have been contributing each week, but I’m interested in any thoughts people have about engaging the wider group. They’re the ones who are not that close to it and may find it easier to spot issues and gaps in the guidance than those of us who are close to it.
+
+Fredrik – I think more people will have questions when they start implementing, so I’m not sure that we should expect that much right now. We may have to be open later on to get more feedback.
+
+Dave – I agree, and I think the guidance may need to be more of a living document, and because it doesn’t need to go through a formal process we are free to update it as we see fit. The only thing which may hamper the guidance updates is the continuation of these calls, so it may be something which takes place on the email list rather than something which gets moved forward on weekly calls. I’ll continue to encourage people to submit feedback over the next couple of weeks anyway.
+
+Takuro – when people start implementing they may have questions to Github, how will that work? Will they be assigned to people?
+
+Dave – that’s a good point. The specification encourages people to submit questions through the contact form and there are links through to the issue tracker as well. If the question is basic it will be handled by DAISY staff. If it has a more technical focus it will come out to Fredrik and Claudio, and depending on the nature of it, they might engage the wider group. My suspicion is that the majority of people likely to implement the specification will probably use the email list because they are already on it, so they know how to ask questions and highlight any problems. The Github site will remain so people can use the Issue tracker, and people can respond to them. Claudio, Fredrik and I get alerts when people raise issues, so we can answer them directly. 
+
+Takuro – when questions are assigned to me I can also respond to them.
+
+Fredrik – definitely, we all have different expertise. DAISY will do first line support, Claudio and I will do second line support, and we will then redirect questions if it is something we cannot answer, and depending on the load we may spread out questions to others.
+
+Dave – If the wider working group are available to help answer questions that would be great, however I’m not anticipating there being a large volume of questions. If anything there are likely to be a series of questions from individuals as they implement the specification, so questions may come in blocks, but I’m not expecting a stream of questions. There is a chance people will highlight things we don’t have an answer to, in which case it may come back round to the wider group for discussion. 
+
+Fredrik – we could also get feature requests for the next version. 
+
+Dave – absolutely, and we already have our wish list for the next version, and it’s good for us to keep collecting these ideas. 
+
+
+== Next steps ==
+
+* Publication expected in the next week.
+* Further guidance development, collation and publishing.
+
+
+
+
+
+== AOB ==
+
+-
+
+== Next call ==
+
+Monday 7 September August 11am UTC.
