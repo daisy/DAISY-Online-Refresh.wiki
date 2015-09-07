@@ -46,7 +46,9 @@ The following attributes are specified for a ```contentItem```:
 
 The ```id``` attribute holds the Content Identifier of the Content item. There are no reserved values for it. 
 
-```firstAccessedDate``` and ```lastModifiedDate``` is an indication to the Reading System whether this is a new Content item or if it has been consumed before.
+```firstAccessedDate``` is an indication to the Reading System whether this is a new Content item.
+
+```lastModifiedDate``` is an indication to the Reading System whether this Content item has been consumed before.
 
 ```lastModifiedDate``` should be used by the Reading System to check if its stored resources for this Content item needs to be refreshed.
 
