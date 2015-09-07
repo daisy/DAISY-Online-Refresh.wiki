@@ -48,8 +48,6 @@ The ```id``` attribute holds the Content Identifier of the Content item. There a
 
 ```firstAccessedDate``` is an indication to the Reading System whether this is a new Content item.
 
-```lastModifiedDate``` is an indication to the Reading System whether this Content item has been consumed before.
-
 ```lastModifiedDate``` should be used by the Reading System to check if its stored resources for this Content item needs to be refreshed.
 
 ```category``` and ```subCategory``` is a way to group Content items into an hierarchy of two levels.
