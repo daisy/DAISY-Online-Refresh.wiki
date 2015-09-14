@@ -1,0 +1,88 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+
+Monday 7 September 2015 11am UTC
+
+== Introductions ==
+
+Dave Gunn, Fredrik Schill, Jelle Martijn Kok, Keith Creasy, Per Sennels, Takuro Shiroki.
+
+Regrets: 
+
+== Actions: ==
+
+'''Action Guidance Authors''': make final edits to the guidance to incorporate feedback from Per and update published draft Guidance this week.
+
+'''Action Editors''': collate the draft guidance and begin editing next week.
+
+== Topics for discussion: ==
+
+=== Update on publishing the specification ===
+
+The specification is now live.
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/DODP2-0-1.html http://www.daisy.org/projects/daisy-online-delivery/2-0/DODP2-0-1.html]
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/do-wsdl-20.wsdl http://www.daisy.org/projects/daisy-online-delivery/2-0/do-wsdl-20.wsdl]
+
+[http://www.daisy.org/projects/daisy-online-delivery/2-0/do-types-20.xsd http://www.daisy.org/projects/daisy-online-delivery/2-0/do-types-20.xsd]
+
+[http://www.daisy.org/DODP/dodp-reading-system-list.xml http://www.daisy.org/DODP/dodp-reading-system-list.xml]
+
+[http://www.daisy.org/DODP/dodp-service-list.xml http://www.daisy.org/DODP/dodp-service-list.xml]
+
+Dave – the specification is now published on the DAISY site, and is connected throughout the site. We’ve had a little publicity in DAISY TechWatch and there will be more to draw attention to the new specification. Thanks once again to everyone who has contributed to this process throughout the last year, we still have a little way to go to round off this activity before we can look to future activities, but right now we have all the files live including the discovery system files so people can start to implement them in their services and reading systems. 
+
+
+=== Guidance  ===
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]* Automatic Reading System Configuration - Service Discovery and Reading System Configuration (Jelle Martijn – draft published)
+* Content Retrieval Sequence and Downloading and Streaming of Content (Fredrik – draft published)
+* Service Announcements (Claudio – draft published)
+* Bookmarks (Claudio – draft published)
+* Dynamic Menus (Shinano Kenshi – draft published)
+* Sample Workflow (being developed by Humanware, with support from Per as required)
+
+
+
+Dave – we have the majority of the guidance published in draft form, with the only outstanding item of guidance being the Sample Workflow, which is still with Humanware and I have asked for another update. Other than the feedback that Per submitted last week we’ve not received any further feedback.
+
+=== Guidance feedback – comments from Per ===
+
+Processing the feedback and advancing the guidance.
+
+Dave – a lot of the authors of the different guidance topics have seen the feedback and I know Takuro and Jelle Martijn responded to the feedback already. In discussion with Fredrik this morning and proposing the next phase of this week we are suggesting that the authors of the guidance work through the feedback this week and make any edits to their drafts, and from next week the Editors (Claudio and Fredrik) will start to collate all the guidance into the single guidance document we are working towards. They will make edits to make the guidance work as a single document, and ensure it is consistent and flows. That will then be available for review by the original authors and the wider Working Group before it gets published. If the guidance Authors can replace their existing files this week with the version accommodating the feedback the Editors can take those and work from there.
+
+'''Action Guidance Authors''': make final edits to the guidance to incorporate feedback from Per and update published draft Guidance this week.
+
+'''Action Editors''': collate the draft guidance and begin editing next week.
+
+Per – just before the call Jelle Martijn had a comment on the feedback, and I think there was simply a missing word: “If no serial number is given, the public corporate key for ??? is returned.” Perhaps just remove the word “for” to become “If no serial number is given, the public corporate key is returned.”
+
+Jelle – now I see it I can just remove the word.
+
+Dave – if in the next week anyone has any questions about the feedback from Per we can work through them on the email list. 
+
+
+
+
+== Next steps ==
+
+* Further guidance development, collation and publishing.
+
+
+
+
+
+== AOB ==
+
+-
+
+== Next call ==
+
+No call on 14 September.
+
+Next call will be the following week Monday 21 September 11am UTC.
+
+
+
