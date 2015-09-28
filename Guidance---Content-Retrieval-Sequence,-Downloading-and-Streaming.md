@@ -1,6 +1,4 @@
-# DODP v2 Guidance
-
-## Content Retrieval Sequence and Downloading and Streaming of Content
+## Content Retrieval Sequence and Downloading and Streaming of Content - Draft
 
 ### Introduction
 
