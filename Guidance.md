@@ -16,4 +16,4 @@ If you identify any problems in the guidance please let us know via the [Issue T
 
 * [Content Retrieval Sequence and Downloading and Streaming of Content] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance---Content-Retrieval-Sequence,-Downloading-and-Streaming)
 
-* [Dynamic Menu - best practices] (http://www.plextalk.com/dl/media/daisygroup/Best_practice_of_DAISY_Online_menu_implementation_Rev03.doc)
+* [Dynamic Menu - best practices] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Dynamic-Menus-Guidance)
