@@ -10,7 +10,7 @@ If you identify any problems in the guidance please let us know via the [Issue T
 * Automatic Reading System Configuration - [getUserCredentials] (https://files.solrad.nl/dodp-v2/DODP%20guidance%20-%20getUserCredentials.docx)
 
 
-* [Bookmarks] (https://daisyonline.i-accessonline.visionaustralia.org/Bookmarks_draft_1.html)
+* [Bookmarks] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Bookmarks-Guidance)
 
 * [Service Announcements] (https://daisyonline.i-accessonline.visionaustralia.org/Service_Announcements_draft_1.html)
 
