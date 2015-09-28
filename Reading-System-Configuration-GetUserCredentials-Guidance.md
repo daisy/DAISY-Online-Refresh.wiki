@@ -1,4 +1,4 @@
-## Reading System Configuration Draft Guidance
+## Reading System Configuration - GetUserCredentials Draft Guidance
 
 ### Introduction
 
