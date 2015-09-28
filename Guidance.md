@@ -12,7 +12,7 @@ If you identify any problems in the guidance please let us know via the [Issue T
 
 * [Bookmarks] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Bookmarks-Guidance)
 
-* [Service Announcements] (https://daisyonline.i-accessonline.visionaustralia.org/Service_Announcements_draft_1.html)
+* [Service Announcements] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Service-Announcements-Guidance)
 
 * [Content Retrieval Sequence and Downloading and Streaming of Content] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance---Content-Retrieval-Sequence,-Downloading-and-Streaming)
 
