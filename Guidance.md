@@ -7,7 +7,7 @@ If you identify any problems in the guidance please let us know via the [Issue T
 
 * Automatic Reading System Configuration - [Service Discovery] (https://files.solrad.nl/dodp-v2/DODP%20guidance%20-%20service%20discovery.docx)
 
-* Automatic Reading System Configuration - [getUserCredentials] (https://files.solrad.nl/dodp-v2/DODP%20guidance%20-%20getUserCredentials.docx)
+* Automatic Reading System Configuration - [getUserCredentials] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Reading-System-Configuration-GetUserCredentials-Guidance)
 
 
 * [Bookmarks] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Bookmarks-Guidance)
