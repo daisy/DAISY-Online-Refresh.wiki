@@ -1,0 +1,93 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+
+Monday 28 September 2015 11am UTC
+
+== Introductions ==
+
+Dave Gunn, Fredrik Schill, Claudio Montalban, Jelle Martijn Kok, Keith Creasy, Per Sennels.
+
+Regrets: 
+
+== Actions from previous meetings: ==
+
+'''Action Guidance Authors''': please contact Dave with any final edits to the draft guidance which has now been converted to Wiki pages.
+
+'''Action Guidance Authors''': you can now remove any locally hosted draft Guidance documents.
+
+
+== Topics for discussion: ==
+
+Dave – apologies for having to postpone the call last week, I know there are a few of us that connect via Skype which was down, making it unrealistic to continue with the meeting. 
+
+=== Guidance  ===
+
+[https://github.com/daisy/DAISY-Online-Refresh/issues/84 https://github.com/daisy/DAISY-Online-Refresh/issues/84]
+
+Dave – work on Guidance development remains our primary focus, and the draft guidance documents have now been updated on the Wiki. Fredrik did a conversion of all the documents, which I’ve uploaded to the site as separate Wiki pages, updating the links on the site, so the Guidance page points to the Wiki pages rather than the remotely hosted drafts. Hopefully the edits which were required for the drafts had all been applied in the three weeks prior to that conversion. If there is anyone who hasn’t been able to make their changes please contact me with the required changes.
+
+'''Action Guidance Authors''': if you have any final edits for your draft guidance (which has now been converted to Wiki pages) please contact Dave.
+
+'''Action Guidance Authors''': you can now remove any locally hosted draft Guidance documents.* Workflow guidance development.
+
+
+
+Dave – the Workflow guidance is something we had approached Humanware to assist with, and unfortunately they were unable to provide resource to help with that. Thankfully Per had offered to help with this, and I had approached Jelle Martijn to see if he might also be able to help out, but as people may have seen on the list today Jelle Martijn doesn’t currently have the time to contribute. In terms of how we move forward, I’ve spoken to Claudio and Fredrik who have both offered to support Per, but we also need to move forward with the editing of the broader guidance so ideally we wouldn’t be drawing on their time too much either. So we need to find the balance.
+
+Per – my idea would be to simply document the requests and responses with the test client from Vision Australia, and put that into context. Is that still the thing to do?
+
+Dave – that was my understanding of what we were looking for.
+
+Fredrik – yes exactly.
+
+Per – is there an updated version of the client I should be using?
+
+Claudio – there would be a newer version which I can make available to you, along with user credentials. 
+
+Per – so I’ll start doing that in the next couple of weeks, and if there is a problem I will reach out to Claudio or Fredrik.
+
+Dave – in terms of timescales, our next scheduled meeting is on the 12th October so it would be great if we could circulate a first draft prior to that.
+
+Per – in terms of a draft it should be ok, although I’m not quite sure how complete that will be until I get started.
+
+Dave – I think if we have a target of circulating something in 2 weeks for review that would be a good starting point. * Update on guidance collation and editing process.
+
+
+
+Fredrik – I have converted all the various guidance documents into markdown so there is a single file for each guide document, so those documents are with Claudio for language review, and Dave has updated the material on the Wiki. I think we’re in a good place, and we have quite good material in most parts except Service Discovery which overlaps quite a bit of content with Reading System Configuration, so when duplication is removed it becomes a very short document, so we may consider quite what we need here. The plan is we work with language of the document, add the content from Per into a single uniform Markdown document, and then convert to HTML. 
+
+Dave – so it may be that the Service Discovery section evolves over time, and as I believe you have previously mentioned it will probably grow as people start to implement this and ask questions. I am sure there will be things to add to the Discovery Process over time, so we might benefit from having a place holder in the guidance for later development. 
+
+Fredrik – when I look at the documents there is a difference in how people reference the specification, some like that in Dynamic Menus is very detailed. I wonder if we need the detailed references, or if it should be considered more of a standalone reference? In that case should be add references to the others?
+
+Claudio – when I wrote my guidance, rather than refer to the specification, I include the parts of the specification which are relevant and therefore references to the specification are redundant. 
+
+Fredrik – that is also how I wrote my sections. There is always an update problem if you have references going everywhere when something changes. From a maintenance perspective it is better if the documents stand alone. 
+
+Claudio – and it would be better for consistency to bring in the content from the links into the document. It is a lot easier to read within a single document rather than switch between them.
+
+Dave – at the same time, we’re not suggesting that people can read the guidance and not touch the specification. There’s definitely a balance here to ensure we are assisting people in implementing the specification rather than providing the contents of the specification in a different way. I’d suggest the guidance is not a standalone document, it’s a supporting document, so references are to be expected, but it is up to you as Editors to propose a balance of content and references, and apply consistency throughout the document. 
+
+Fredrik – ok we can think about this.
+
+Dave – thanks, so we can pick this back up in a couple of weeks.
+
+Dave – just a bit of background for why the guidance development is being encouraged at a reasonable pace is firstly that the specification is now published, so we need to support people considering implementation, but also my involvement in this working group is likely to come to an end around the end of October, so if I can assist in getting at least a draft of the guidance published that would be a great place.
+
+== Next steps ==
+
+* Further guidance development, collation and publishing.
+
+
+
+
+
+== AOB ==
+
+-
+
+== Next call ==
+
+No call on 5 October.
+
+Next call will be Monday 12 October 11am UTC.
