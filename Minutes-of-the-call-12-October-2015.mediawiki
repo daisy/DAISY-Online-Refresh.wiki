@@ -1,0 +1,75 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+
+Monday 12 October 2015 11am UTC
+
+== Introductions ==
+
+Dave Gunn, Fredrik Schill, Per Sennels, Jelle Martijn Kok.
+
+Regrets: Keith Creasy
+
+== Actions: ==
+
+'''Action All''': take a look at the collated guidance document and submit feedback. 
+
+
+== Topics for discussion: ==
+
+=== Guidance  ===
+
+* Workflow guidance development
+
+
+
+Per – I wrote a document trying to describe nearly all of the operations, but at the same time I saw the latest version of the guidance and I’m not really sure if Workflow guidance is really necessary since the other guidance is really very good. So I’m happy to continue work on it, but perhaps it would be good to discuss where it fits within the other guidance. 
+
+Fredrik – I agree it’s not obvious what we should add, but perhaps I can update on the other guidance. We have gone through all the other guide documents, Vision Australia has checked the language and made some updates and we have created an HTML output from it. When we discussed the workflow guidance last week we agreed it was very easy to create a copy of what already existed in the guidance now, what could be added is a typical example of what communications for a client connecting to a service, and this could be quite simple for a beginner and doesn’t need to cover dynamic menus for example. It could be a short section in the document, calling logon, getcontentlist, getbookshelf, getcontentresources, then actually download something and logout. A quick guide like this could be valuable. 
+
+Per – like a narrative description of the ordered sequence rather than examples?
+
+Fredrik – yes I think so because examples and explanations of various features are already covered in the guidance and the spec. This would be something for someone new to the spec, and would provide a very quick overview. 
+
+Per – ok I will try to do that in the next couple of days.
+
+Dave – I was just looking back at the Issue raised which started this work thread, and it was Per suggesting there should be more examples throughout, and ensuring people can reference the examples. Now it sounds like we’re saying that we have a lot of the examples already, so I’m now going to close that issue.
+
+Fredrik – it would be useful if we could decide where in the guidance this should go, first or last?
+
+Per – while you were talking I was thinking it might go between the current sections 2 and 3.
+
+Fredrik – yes that makes sense.
+
+
+* Collated guidance review:
+
+
+
+[http://www.outervations.com/dodp/guidance.html http://www.outervations.com/dodp/guidance.html]
+
+
+Dave – the collated guidance document is now available for review.
+
+Fredrik – we welcome any feedback, we’ve done quite a lot to markup the code but there could be places we have missed, and comments on the HTML version is welcome.
+
+'''Action all''': take a look at the collated guidance document and submit feedback in the next week.
+
+
+== Next steps ==
+
+* Further guidance development, collation and publishing.
+
+
+
+Dave – as mentioned previously we’re aiming to complete the guidance by the end of October, and it feels like we’re on track to for that. 
+
+== AOB ==
+
+-
+
+== Next call ==
+
+Monday 19 October 11am UTC.
+
+
+
