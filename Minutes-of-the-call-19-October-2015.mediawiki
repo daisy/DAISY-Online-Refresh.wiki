@@ -1,0 +1,51 @@
+___NOTOC___
+= DAISY Online Delivery Protocol (DODP) Refresh call =
+
+Monday 19 October 2015 11am UTC
+
+== Introductions ==
+
+Dave Gunn, Fredrik Schill, Per Sennels, Jelle Martijn Kok, Keith Creasy.
+
+Regrets: 
+
+== Actions: ==
+
+'''Action All''': take a look at the collated guidance document and submit feedback this week. [http://www.outervations.com/dodp/guidance.html http://www.outervations.com/dodp/guidance.html]
+
+
+== Topics for discussion: ==
+
+=== Guidance  ===
+
+* Feedback on collated guidance:
+
+
+
+[http://www.outervations.com/dodp/guidance.html http://www.outervations.com/dodp/guidance.html]
+
+Dave – last week Per was updating the Workflow guidance 
+
+Per – I updated the document to present the natural order of communications between a reading system and service without going into too much detail, so the logon, how to get content, bookmarks, announcements and logoff. I passed that to Fredrik who added some structure to make it easier to refer to.
+
+Fredrik – I added Per’s work to the collated guidance document, and have made some changed to a table in the dynamic menus section to improve accessibility, adding a second described version.
+
+Dave – in terms of the guidance development I think we’re very close now. The workflow guidance is now incorporated, which is now been uploaded in the link above. As a working group we have this version to review and hopefully sign off. The Editors and I had a discussion this morning about the suitability for signing this off now, or taking an extra week to sign it off next week. I think it is probably close enough to sign off now, but I’d prefer people take the time to review it thoroughly and give us feedback so that we can make edits this week, so that next week on the call we can agree to publish the guidance. 
+
+== Next steps ==
+
+* Sign off and publication of Guidance next week.
+
+
+
+Dave – this isn’t a document which needs to go through a formal process prior to publication, it doesn’t need to go to the Board, so once we as a working group are happy with it we can make it live, and then amend as we see fit. Once published the current function of this working group will have concluded, so if everything goes to plan the call we hold next week will be our last in this series, until the Board approve a future piece of work for this group. Activity will continue on the email list, and we’re still encouraging people to submit feedback to the specification and guidance, potentially raise issues on GitHub – so there will still be activity but no weekly calls.
+
+== AOB ==
+
+-
+
+== Next call ==
+
+Monday 26 October 11am UTC.
+
+
