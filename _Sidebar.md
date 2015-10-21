@@ -1,4 +1,5 @@
 **Meeting Notes**
+* [[Minutes of the call 19 October 2015]]
 * [[Minutes of the call 12 October 2015]]
 * [[Minutes of the call 28 September 2015]]
 * [[Minutes of the call 7 September 2015]]
