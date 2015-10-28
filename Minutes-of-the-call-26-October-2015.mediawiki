@@ -1,0 +1,83 @@
+___NOTOC___= DAISY Online Delivery Protocol (DODP) Refresh call =
+
+Monday 26 October 2015 11am UTC
+
+== Introductions ==
+
+Dave Gunn, Fredrik Schill, Per Sennels, Claudio Montalban.
+
+Regrets: 
+
+== Actions: ==
+
+-
+
+== Topics for discussion: ==
+
+=== Actions from the previous meeting ===
+
+Dave – there was an action for everyone to review the draft collated guidance and submit feedback. We had feedback from Per and Keith, and amendments were made to the guidance. 
+
+=== Guidance  ===
+
+Sign off of the Guidance as suitable for publication:
+
+[http://www.outervations.com/dodp/guidance.html http://www.outervations.com/dodp/guidance.html]
+
+Dave – The guidance document is an informal document, so it doesn’t need to go to the Board, it is something we can update as we see fit, and at this point it has been through several rounds of editing and has been available to the Working Group for comment for several weeks, and we now believe it is ready for publication. Are there any objections to us publishing the Guidance document as it currently stands?
+
+No objections recorded.
+
+Decision: the Guidance is suitable for publication.
+
+Dave – We will publish the Guidance in this next round of updates, and we can make edits to it as we get feedback over time, hopefully allowing it to evolve.
+
+
+=== Specification 2.0.2 ===
+
+Sign off of the Specification 2.0.2 revision.
+
+Updates:
+* Typo corrected in Section 7.47 – methodHint replaced with accessType
+* Guidance reference updated to point at the new combined document where it will be located on the DAISY server.
+* Amended front of the document for version number update and historical version references
+
+
+
+Dave – this again is something we have talked about previously. We knew that as we updated and published the Guidance we would need to change the reference within the specification, and there were a couple of other minor updates in the specification which go alongside that including a typo which needed fixing. There were no additional content updates to the document, and the text remains the same as version 2.0.1. On that basis are there any objections to us publishing specification version 2.0.2 with those updates?
+
+No objections recorded.
+
+Decision: version 2.0.2 of the specification is approved for publication.
+
+
+
+
+== Next steps ==
+
+* 2.0.2 Spec document conversion wrap-up
+* Future contact via the email list
+
+
+
+Dave – we have spoken previously about updating the HTML markup of the published specification from the current Word export which does not provide ideal code. We wanted to update the 2.0.2 document to provide cleaner HTML and that is well underway. The document is due for final amendments to the template and layout this week, and if everything goes to plan the document can be published next week. Again there are no content changes in this process, it is purely to do with improving the document markup. As soon as the remaining work on the document markup has been concluded we will publish the update, which will hopefully take place next week. I will make an announcement on the list as soon as it goes live.
+
+Dave – further communications of the Working Group will continue on the email list, but since this call has approved the publication of both the documents we have worked on to this point, there are no further calls scheduled and at this point I don’t see a need for any further calls to progress this work. So this phase of activity for the Working Group will conclude with the publishing of the 2.0.2 update.
+
+
+== AOB ==
+
+Dave – I just wanted to say thank you to everyone who has contributed to this work over the last 56 calls and nearly 18 months of work. It has been a fantastic collaborative team effort to get to this point, so thanks again to everyone involved.
+
+Claudio – I’d also like to say thanks again to everyone, it was great working in this Working Group. We’ve certainly had a really productive team, and it has been great to work with all of you and I look forward to doing so again in the future.
+
+Fredrik – I can say the same thing. I have not taken part in this type of work before, so I wasn’t really aware of how it would work, but it has been far more productive than I thought it would be. It has been really interesting and I would be willing to take part in the future activity. 
+
+Per – It has been a great thing to be a part of and a really good learning experience, and I fully support everything which has been said, it has been great to be part of the group.
+
+Dave – future work would probably be announced on the email list with a call for participation to let everyone know, but only after being initiated from the Board. But it is great to hear you are all willing to continue this work. 
+
+
+== Next call ==
+
+There are no further calls scheduled. 
