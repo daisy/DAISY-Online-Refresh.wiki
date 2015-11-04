@@ -1,19 +1,4 @@
-#Directory of guidance for DAISY Online Delivery Protocol V2
-The draft guidance listed below is a work in progress, and made available in this draft form to help people implement the specification. 
+#Guidance for DAISY Online Delivery Protocol V2
+As of November 2015 the Guidance is available on the DAISY Website and can be found at: http://www.daisy.org/projects/daisy-online-delivery/2-0/Guidance.html
 
-If you identify any problems in the guidance please let us know via the [Issue Tracker](https://github.com/daisy/DAISY-Online-Refresh/issues).
-
----
-
-* Automatic Reading System Configuration - [Service Discovery] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Service-Discovery-Guidance)
-
-* Automatic Reading System Configuration - [getUserCredentials] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Reading-System-Configuration-GetUserCredentials-Guidance)
-
-
-* [Bookmarks] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Bookmarks-Guidance)
-
-* [Service Announcements] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Service-Announcements-Guidance)
-
-* [Content Retrieval Sequence and Downloading and Streaming of Content] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Guidance---Content-Retrieval-Sequence,-Downloading-and-Streaming)
-
-* [Dynamic Menu - best practices] (https://github.com/daisy/DAISY-Online-Refresh/wiki/Dynamic-Menus-Guidance)
+If you identify any problems within the Guidance please let us know by raising an [Issue](https://github.com/daisy/DAISY-Online-Refresh/issues).
